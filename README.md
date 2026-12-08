@@ -12,7 +12,7 @@ with a small worker (`_worker.js`) that streams videos from R2. No build step.
 ## Player
 MP4 or HLS (with quality menu), chapter-split timeline with hover previews, soft subtitles drawn above the controls,
 "Skip intro", Up next with autoplay, wide mode, fullscreen, picture-in-picture, lock-screen controls,
-resume on every device it was watched on, gamepad/TV remote support.
+resumes where you stopped (saved per device), gamepad/TV remote support.
 
 Keys: Space/K play · J/L ±10s · ←/→ ±5s · ↑/↓ volume · M mute · F fullscreen · T wide · C subtitles ·
 P picture-in-picture · [ / ] previous/next chapter · S skip intro · , / . frame step (paused) · 0–9 jump · < / > speed · Shift+N next release
