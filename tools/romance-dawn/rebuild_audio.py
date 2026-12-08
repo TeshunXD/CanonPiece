@@ -46,9 +46,14 @@ lst.close()
 
 final = f'{W}/out/CanonPiece_Romance_Dawn_English_Subbed.mp4'
 fixed = f'{W}/out/CanonPiece_Romance_Dawn_English_Subbed.fixed.mp4'
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', final, '-f', 'concat', '-safe', '0', '-i', f'{W}/seg/audio_list.txt',
-                '-map', '0:v:0', '-map', '1:a:0', '-c:v', 'copy',
-                '-af', 'alimiter=limit=0.94:level=disabled:latency=1',
-                '-c:a', 'aac', '-b:a', '96k', '-ar', '48000', '-ac', '2',
+# Both streams get the same 2-frame lead-in (video: B-frame delay 2002/24000 s; audio: AAC priming 1024 + 2980
+# silent samples = 4004/48000 s). Players that honour the MP4 edit lists skip it; players that ignore them
+# delay both streams by the same 83.4 ms, so audio and video stay together either way.
+m4a = f'{W}/seg/audio_padded.m4a'
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'{W}/seg/audio_list.txt',
+                '-af', 'alimiter=limit=0.94:level=disabled:latency=1,adelay=2980S:all=1',
+                '-c:a', 'aac', '-b:a', '96k', '-ar', '48000', '-ac', '2', m4a], check=True)
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', final, '-itsoffset', '-0.0620833', '-i', m4a,
+                '-map', '0:v:0', '-map', '1:a:0', '-c', 'copy',
                 '-metadata', 'title=CanonPiece — Romance Dawn (English Subbed)', '-movflags', '+faststart', fixed], check=True)
 print(out(['ffprobe', '-v', 'error', '-show_entries', 'format=duration,size:stream=codec_name,duration', '-of', 'compact', fixed]))
