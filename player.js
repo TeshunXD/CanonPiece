@@ -1,4 +1,4 @@
-import { getProgress, saveProgress, clearProgress, markWatched, markLastPlayed, prefs } from './watch-library.js?v=27';
+import { getProgress, saveProgress, clearProgress, markWatched, markLastPlayed, prefs } from './watch-library.js?v=28';
 
 const svg = inner => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${inner}</svg>`;
 const speaker = '<path fill="currentColor" stroke="none" d="M3 9.5A1.5 1.5 0 0 1 4.5 8H7l4.4-3.6A1 1 0 0 1 13 5.2v13.6a1 1 0 0 1-1.6.8L7 16H4.5A1.5 1.5 0 0 1 3 14.5z"/>';

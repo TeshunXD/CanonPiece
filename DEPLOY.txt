@@ -2,7 +2,7 @@ CANONPIECE — DEPLOYING
 
 Videos live in the R2 bucket "anchorline-media" (public URL pub-7980573611334d78a20d72e29cfd7e4e.r2.dev).
 Files currently in the bucket root and used by catalog.js:
-   CanonPiece_Romance_Dawn_English_Dubbed.mp4
+   CanonPiece_Romance_Dawn_English_Subbed.mp4   (new; the old _English_Dubbed.mp4 can stay or be deleted)
    CanonPiece_Orange_Town_English_Subbed.mp4
    CanonPiece_Syrup_Village_English_Subbed.mp4
    Anchorline_Gaimon_Special_English_Subbed.mp4

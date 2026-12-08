@@ -15,7 +15,8 @@ async function streamPublicMp4(request, key) {
 
 const routes = new Map([
   ['/media/orange-town-sub.mp4', 'CanonPiece_Orange_Town_English_Subbed.mp4'],
-  ['/media/romance-dawn-sub.mp4', 'CanonPiece_Romance_Dawn_English_Dubbed.mp4'],
+  ['/media/romance-dawn-sub.mp4', 'CanonPiece_Romance_Dawn_English_Subbed.mp4'],
+  ['/media/romance-dawn-dub.mp4', 'CanonPiece_Romance_Dawn_English_Dubbed.mp4'],
   ['/media/romance-dawn.mp4', 'Anchorline_Romance_Dawn_English_Dub.mp4'],
   ['/media/orange-town.mp4', 'Anchorline_Orange_Town_English_Dub.mp4'],
   ['/media/syrup-village-sub.mp4', 'CanonPiece_Syrup_Village_English_Subbed.mp4'],

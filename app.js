@@ -1,7 +1,7 @@
-import { arcs, sagas } from './catalog.js?v=27';
-import { createPlayer, format, icons } from './player.js?v=27';
-import { getLastPlayed, prefs } from './watch-library.js?v=27';
-import { esc, metaParts, status, sagasHTML, updateBounty } from './cards.js?v=27';
+import { arcs, sagas } from './catalog.js?v=28';
+import { createPlayer, format, icons } from './player.js?v=28';
+import { getLastPlayed, prefs } from './watch-library.js?v=28';
+import { esc, metaParts, status, sagasHTML, updateBounty } from './cards.js?v=28';
 
 const byId = new Map(arcs.map(a => [a.id, a]));
 const aliases = { 'syrup-village-part-1': 'syrup-village', 'syrup-village-part-2': 'syrup-village' };
