@@ -46,14 +46,15 @@ lst.close()
 
 final = f'{W}/out/CanonPiece_Romance_Dawn_English_Subbed.mp4'
 fixed = f'{W}/out/CanonPiece_Romance_Dawn_English_Subbed.fixed.mp4'
-# Both streams get the same 2-frame lead-in (video: B-frame delay 2002/24000 s; audio: AAC priming 1024 + 2980
-# silent samples = 4004/48000 s). Players that honour the MP4 edit lists skip it; players that ignore them
-# delay both streams by the same 83.4 ms, so audio and video stay together either way.
-m4a = f'{W}/seg/audio_padded.m4a'
+# No lead-in and no MP4 edit lists, so every player starts both streams at exactly 0.000 s:
+#  * audio: the AAC encoder puts 1024 silent "priming" samples first; we drop the first 1024 samples of our
+#    audio instead, so sample n of the soundtrack is heard at exactly n/48000 s.
+#  * video: negative composition offsets, so the first frame is shown at 0.000 s with no B-frame delay.
+aac = f'{W}/seg/audio_noprime.aac'
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'{W}/seg/audio_list.txt',
-                '-af', 'alimiter=limit=0.94:level=disabled:latency=1,adelay=2980S:all=1',
-                '-c:a', 'aac', '-b:a', '96k', '-ar', '48000', '-ac', '2', m4a], check=True)
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', final, '-itsoffset', '-0.0620833', '-i', m4a,
-                '-map', '0:v:0', '-map', '1:a:0', '-c', 'copy',
-                '-metadata', 'title=CanonPiece — Romance Dawn (English Subbed)', '-movflags', '+faststart', fixed], check=True)
+                '-af', 'alimiter=limit=0.94:level=disabled:latency=1,atrim=start_sample=1024,asetpts=N/SR/TB',
+                '-c:a', 'aac', '-b:a', '96k', '-ar', '48000', '-ac', '2', '-f', 'adts', aac], check=True)
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', final, '-i', aac, '-map', '0:v:0', '-map', '1:a:0', '-c', 'copy',
+                '-use_editlist', '0', '-movflags', '+faststart+negative_cts_offsets',
+                '-metadata', 'title=CanonPiece — Romance Dawn (English Subbed)', fixed], check=True)
 print(out(['ffprobe', '-v', 'error', '-show_entries', 'format=duration,size:stream=codec_name,duration', '-of', 'compact', fixed]))
