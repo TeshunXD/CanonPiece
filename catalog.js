@@ -31,7 +31,7 @@ export const arcs = [
     source: bucket + 'CanonPiece_Romance_Dawn_English_Subbed.mp4',
     preview: false,
     introEnd: 111.028,
-    duration: 4545.3,
+    duration: 4545.29075,
     chapters: [
       [0, 'Opening'],
       [111.028, 'Shanks and the Straw Hat'],
