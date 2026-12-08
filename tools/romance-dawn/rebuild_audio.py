@@ -3,13 +3,10 @@
 Japanese-audio sync errors corrected.
 
 Sync correction
-  In the episode 1-3 source files the Japanese track is not aligned with the picture (it was laid onto the
-  video by hand, with a different error per part: the opening is 484 ms late, episode 2 is 325 ms early, ...).
-  The English track in those files is the video's own track, so every part is lined up against it:
-  OFFSETS[i] is how much earlier (ms) the Japanese audio is than the picture; the audio for a frame shown at
-  source time t is read from t - OFFSET. Episode 1 part B moves between 16 and 48 ms from shot to shot, so it
-  uses a per-shot schedule (seg03_schedule.json) and switches only at scene cuts, with a 5 ms crossfade.
-  Episode 878 (the flashback) is in sync in its source and is not shifted.
+  In the episode 1-3 source files the Japanese track plays early against the picture. The corrections in
+  OFFSETS were chosen by eye from labelled side-by-side test clips (tools/romance-dawn/sync_tests). A value can
+  also be a JSON schedule file of [source_time, ms] pieces for parts whose offset changes; pieces switch with a
+  5 ms crossfade.
 
 Sample lock
   Each segment's audio is exactly frames * 2002 samples (48000 Hz * 1001/24000 s per frame), so audio and video
@@ -28,9 +25,10 @@ SR = 48000
 SPF = 2002  # samples per video frame at 48 kHz / 23.976 fps
 XF = 240    # 5 ms crossfade where the per-shot offset changes
 
-# ms the Japanese audio runs EARLY versus the picture, per segment (measured against the English track)
-OFFSETS = {0: -484.3, 1: 0.0, 2: 47.8, 3: 'seg03_schedule.json', 4: 16.3, 5: 324.8, 6: 324.85, 7: 324.6,
-           8: 43.8, 9: 43.7}
+# ms the Japanese audio runs EARLY versus the picture in the source files, per segment. Set by eye from
+# side-by-side sync tests watched by the owner (opening: +700 ms; episode 1-3 bodies: +1200 ms). The audio for a
+# frame shown at source time t is read from t - OFFSET. Episode 878 (the flashback) is in sync and not shifted.
+OFFSETS = {0: 700.0, 1: 0.0, 2: 1200.0, 3: 1200.0, 4: 1200.0, 5: 1200.0, 6: 1200.0, 7: 1200.0, 8: 1200.0, 9: 1200.0}
 
 
 def out(cmd):
