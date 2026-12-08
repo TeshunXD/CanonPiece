@@ -1,58 +1,75 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Watch · CanonPiece</title>
-  <link rel="stylesheet" href="/css/style.css">
-  <link rel="stylesheet" href="/css/player.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0e12">
+<meta name="description" content="CanonPiece: One Piece cut to the manga’s pace, one arc at a time.">
+<title>Watch · CanonPiece</title>
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/styles.css?v=27">
+<script type="module" src="/app.js?v=27"></script>
 </head>
 <body>
-  <header class="site-header">
-    <a class="logo" href="/">Canon<span>Piece</span></a>
-  </header>
+<a class="skip-link" href="#player">Skip to player</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="brand" href="/" aria-label="CanonPiece home">
+      <img src="/mark.svg" alt="" width="34" height="34">
+      <span class="brand-name">Canon<span>Piece</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/watch" aria-current="page">Watch</a>
+      <a href="/about">About</a>
+    </nav>
+  </div>
+</header>
 
-  <main class="watch">
-    <div id="player"></div>
-
-    <div class="watch-layout">
-      <section class="arc-info">
-        <h1 id="arc-title">Loading…</h1>
-        <div class="meta" id="arc-meta"></div>
-        <div class="btn-row">
-          <button class="btn" id="mark-watched" type="button">Mark as watched</button>
-          <button class="btn" id="restart" type="button">Restart arc</button>
+<main>
+  <section class="theater" id="watch" aria-label="Now showing">
+    <div class="theater-inner">
+      <div class="stage">
+        <div id="player"></div>
+        <div class="now">
+          <div class="now-main">
+            <p class="eyebrow" id="now-no"></p>
+            <h1 class="now-title" id="now-title"></h1>
+            <ul class="now-meta" id="now-meta"></ul>
+            <p class="now-desc" id="now-desc"></p>
+          </div>
+          <div class="now-side">
+            <button class="btn btn-primary" id="now-resume" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5.4v13.2a1.2 1.2 0 0 0 1.84 1l10.4-6.6a1.2 1.2 0 0 0 0-2L8.84 4.4A1.2 1.2 0 0 0 7 5.4Z"/></svg><span>Resume</span></button>
+            <label class="switch"><input type="checkbox" id="autoplay-toggle"><span class="switch-track" aria-hidden="true"></span><span>Autoplay next release</span></label>
+          </div>
         </div>
-        <p id="arc-desc"></p>
-        <div class="kbd-help">
-          <kbd>Space</kbd>/<kbd>K</kbd> play ·
-          <kbd>J</kbd>/<kbd>L</kbd> ±10s ·
-          <kbd>←</kbd>/<kbd>→</kbd> ±5s ·
-          <kbd>↑</kbd>/<kbd>↓</kbd> volume ·
-          <kbd>M</kbd> mute ·
-          <kbd>F</kbd> fullscreen ·
-          <kbd>T</kbd> theater ·
-          <kbd>C</kbd> subtitles ·
-          <kbd>P</kbd> picture-in-picture ·
-          <kbd>Shift</kbd>+<kbd>N</kbd>/<kbd>B</kbd> next/prev episode marker ·
-          <kbd>&lt;</kbd>/<kbd>&gt;</kbd> speed ·
-          <kbd>,</kbd>/<kbd>.</kbd> frame step ·
-          <kbd>0</kbd>–<kbd>9</kbd> jump to %
-        </div>
-      </section>
+      </div>
 
-      <aside class="side">
-        <h3>Episodes in this arc</h3>
-        <ul class="chapter-list" id="chapter-list"></ul>
-        <h3>More arcs</h3>
-        <div class="nav-arcs" id="nav-arcs"></div>
+      <aside class="log" aria-labelledby="log-heading">
+        <div class="log-head">
+          <h2 id="log-heading">Voyage log</h2>
+          <span id="log-count"></span>
+        </div>
+        <ol class="log-list" id="log-list"></ol>
       </aside>
     </div>
-  </main>
+  </section>
 
-  <script src="https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js"></script>
-  <script src="/js/common.js"></script>
-  <script src="/js/player.js"></script>
-  <script src="/js/watch.js"></script>
+  <section class="paper" id="saga" aria-label="Releases">
+    <div class="paper-inner">
+      <div id="sagas"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="site-foot-inner">
+    <span class="brand-name small">Canon<span>Piece</span></span>
+    <p>An independent fan edit for private viewing. <cite>One Piece</cite> belongs to Eiichiro Oda, Shueisha and Toei Animation.</p>
+  </div>
+</footer>
 </body>
 </html>

@@ -5,9 +5,9 @@
 #   tools/build-arc.sh [--encode] [--title-prefix "Episode"] <arc-id> part1.mkv part2.mkv ...
 #
 # Parts are joined in the order given. Output goes to out/<arc-id>/:
-#   index.m3u8 + seg_*.ts   HLS stream (6-second segments)
+#   master.m3u8 + seg_*.ts  HLS stream (6-second segments)
 #   subs.en.vtt             first subtitle track of every part, merged & re-timed
-#   chapters.json           one marker per part (the "episodes" on the timeline)
+#   chapters.json           one marker per part, in catalog.js format [[seconds, 'Title'], …]
 #   thumbs/sheet_*.jpg      preview sprite sheets for timeline hover
 #   thumbs.vtt              sprite index used by the player
 #   poster.jpg              frame from ~10% in, used as card/poster art
@@ -45,7 +45,7 @@ for i in "${!PARTS[@]}"; do
   name=$(basename "${PARTS[$i]}"); name="${name%.*}"
   title="$PREFIX $((i + 1))"
   [[ $i -gt 0 ]] && CHAPTERS+=","
-  CHAPTERS+=$(printf '\n  {"start": %.3f, "title": "%s", "file": "%s"}' "$OFFSET" "$title" "${name//\"/}")
+  CHAPTERS+=$(printf '\n  [%.3f, "%s"]' "$OFFSET" "$title")
   OFFSET=$(awk -v a="$OFFSET" -v b="$dur" 'BEGIN{printf "%.3f", a+b}')
 done
 CHAPTERS+=$'\n]'
@@ -61,7 +61,7 @@ else
 fi
 ffmpeg -hide_banner -loglevel warning -stats -y -f concat -safe 0 -i "$LIST" \
   -map 0:v:0 -map 0:a:0 "${CODEC[@]}" \
-  -f hls -hls_time 6 -hls_playlist_type vod -hls_segment_filename "$OUT/seg_%05d.ts" "$OUT/index.m3u8"
+  -f hls -hls_time 6 -hls_playlist_type vod -hls_segment_filename "$OUT/seg_%05d.ts" "$OUT/master.m3u8"
 
 echo "==> Extracting subtitles"
 if ffprobe -v error -select_streams s:0 -show_entries stream=index -of csv=p=0 "$(realpath "${PARTS[0]}")" | grep -q .; then
@@ -73,7 +73,7 @@ fi
 
 echo "==> Generating timeline preview sprites (1 frame / 10s)"
 INTERVAL=10; TW=160; TH=90; COLS=10; ROWS=10
-ffmpeg -hide_banner -loglevel error -y -i "$OUT/index.m3u8" \
+ffmpeg -hide_banner -loglevel error -y -i "$OUT/master.m3u8" \
   -vf "fps=1/$INTERVAL,scale=$TW:$TH:force_original_aspect_ratio=decrease,pad=$TW:$TH:(ow-iw)/2:(oh-ih)/2,tile=${COLS}x${ROWS}" \
   -q:v 5 "$OUT/thumbs/sheet_%03d.jpg"
 awk -v total="$OFFSET" -v iv=$INTERVAL -v tw=$TW -v th=$TH -v cols=$COLS -v rows=$ROWS '
@@ -90,20 +90,20 @@ awk -v total="$OFFSET" -v iv=$INTERVAL -v tw=$TW -v th=$TH -v cols=$COLS -v rows
   }' > "$OUT/thumbs.vtt"
 
 echo "==> Grabbing poster frame"
-ffmpeg -hide_banner -loglevel error -y -ss "$(awk -v s="$OFFSET" 'BEGIN{print s*0.1}')" -i "$OUT/index.m3u8" \
+ffmpeg -hide_banner -loglevel error -y -ss "$(awk -v s="$OFFSET" 'BEGIN{print s*0.1}')" -i "$OUT/master.m3u8" \
   -frames:v 1 -vf "scale=1280:-2" -q:v 3 "$OUT/poster.jpg"
 
 rm -f "$LIST"
 cat <<EOF
 
 Done → $OUT
-Upload that folder to your bucket (e.g. R2) under "$ARC/", then fill in data/arcs.json:
+1. Upload the folder to the R2 bucket under the key prefix hls/$ARC/
+   (e.g. rclone copy $OUT r2:anchorline-media/hls/$ARC). The site's worker then serves it at /media/hls/$ARC/…
+2. Add to the release in catalog.js:
 
-  "src": "https://<your-media-domain>/$ARC/index.m3u8",
-  "poster": "https://<your-media-domain>/$ARC/poster.jpg",
-  "thumbnails": "https://<your-media-domain>/$ARC/thumbs.vtt",
-  "chapters": "https://<your-media-domain>/$ARC/chapters.json",
-  "subtitles": [{ "label": "English", "lang": "en", "src": "https://<your-media-domain>/$ARC/subs.en.vtt" }]
-
-Rename the chapter titles in chapters.json if you want (e.g. "Episode 1 – ...").
+   hls: '/media/hls/$ARC/master.m3u8',
+   thumbnails: '/media/hls/$ARC/thumbs.vtt',
+   subtitles: [{ label: 'English', lang: 'en', src: '/media/hls/$ARC/subs.en.vtt' }],   // only if subs.en.vtt was made
+   duration: $OFFSET,
+   chapters: $(tr -d '\n' < "$OUT/chapters.json"),
 EOF

@@ -1,0 +1,17 @@
+CANONPIECE — DEPLOYING
+
+Videos live in the R2 bucket "anchorline-media" (public URL pub-7980573611334d78a20d72e29cfd7e4e.r2.dev).
+Files currently in the bucket root and used by catalog.js:
+   CanonPiece_Romance_Dawn_English_Dubbed.mp4
+   CanonPiece_Orange_Town_English_Subbed.mp4
+   CanonPiece_Syrup_Village_English_Subbed.mp4
+   Anchorline_Gaimon_Special_English_Subbed.mp4
+   CanonPiece_Baratie_English_Subbed.mp4
+   CanonPiece_Return_to_Sabaody_English_Subbed.mp4
+
+HLS releases made with tools/build-arc.sh go in the bucket under hls/<release-id>/ and are
+served by the worker at /media/hls/<release-id>/… (add `hls:` to that release in catalog.js).
+
+1. Upload the site folder (or canonpiece.zip) as a Production deployment of the Cloudflare Pages project.
+2. Settings → Bindings: R2 bucket, variable name MEDIA, bucket anchorline-media (Production). Redeploy after changing it.
+3. MP4 routes fall back to the public R2 URL if the binding is missing; HLS routes need the binding.

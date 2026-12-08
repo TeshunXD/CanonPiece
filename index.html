@@ -1,35 +1,96 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CanonPiece</title>
-  <meta name="description" content="Every arc as one continuous, canon-only feature-length episode.">
-  <link rel="stylesheet" href="/css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0e12">
+<meta name="description" content="CanonPiece: One Piece cut to the manga’s pace, one arc at a time.">
+<title>CanonPiece</title>
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/styles.css?v=27">
+<script>
+  // Old links like /#orange-town go straight to that release on the watch page.
+  (function () {
+    var id = location.hash.slice(1);
+    if (/^(romance-dawn|orange-town|syrup-village(-part-[12])?|gaimon-special|baratie|return-to-sabaody)$/.test(id)) location.replace('/watch#' + id);
+  })();
+</script>
+<script type="module" src="/home.js?v=27"></script>
 </head>
-<body>
-  <header class="site-header">
-    <a class="logo" href="/">Canon<span>Piece</span></a>
-    <input class="search" id="search" type="search" placeholder="Search arcs…" aria-label="Search arcs">
-  </header>
+<body class="home">
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="brand" href="/" aria-label="CanonPiece home">
+      <img src="/mark.svg" alt="" width="34" height="34">
+      <span class="brand-name">Canon<span>Piece</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="/" aria-current="page">Home</a>
+      <a href="/watch">Watch</a>
+      <a href="/about">About</a>
+    </nav>
+  </div>
+</header>
 
-  <main>
-    <section class="hero">
-      <h1>Every arc. <em>One episode.</em></h1>
-      <p>Canon-only edits with filler, recaps and padding cut out, stitched into a single continuous
-        episode per arc. Press play once and watch the whole arc, with episode markers on the timeline
-        and your place saved automatically.</p>
-    </section>
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow" id="hero-eyebrow">East Blue Saga</p>
+        <h1 class="hero-title" id="hero-title">One Piece, at the manga’s pace.</h1>
+        <p class="hero-lede" id="hero-lede">Every arc cut into one continuous release: no recaps, no filler detours, just the story.</p>
+        <div class="hero-resume" id="hero-resume" hidden>
+          <div class="hero-resume-bar"><i></i></div>
+          <span></span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" id="hero-cta" href="/watch"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5.4v13.2a1.2 1.2 0 0 0 1.84 1l10.4-6.6a1.2 1.2 0 0 0 0-2L8.84 4.4A1.2 1.2 0 0 0 7 5.4Z"/></svg><span>Start watching</span></a>
+          <a class="btn btn-ghost btn-lg" href="#saga">Browse releases</a>
+        </div>
+      </div>
+      <a class="hero-frame" id="hero-frame" href="/watch">
+        <img id="hero-image" src="/romance-dawn.webp" alt="" width="1920" height="1080">
+        <span class="hero-tag" id="hero-tag">No. 01</span>
+        <span class="hero-caption"><b id="hero-caption-title">Romance Dawn</b><span id="hero-caption-meta"></span></span>
+      </a>
+    </div>
+  </section>
 
-    <section class="saga" id="continue" hidden>
-      <h2>Continue watching</h2>
-      <div class="grid" id="continue-grid"></div>
-    </section>
+  <section class="voyage" aria-labelledby="voyage-heading">
+    <div class="voyage-inner">
+      <div class="voyage-head">
+        <h2 id="voyage-heading">Your voyage</h2>
+        <span id="voyage-count"></span>
+      </div>
+      <ol class="route" id="route"></ol>
+    </div>
+  </section>
 
-    <div id="sagas"></div>
-  </main>
+  <section class="paper" id="saga" aria-label="Releases">
+    <div class="paper-inner">
+      <div id="sagas"></div>
+    </div>
+  </section>
 
-  <script src="/js/common.js"></script>
-  <script src="/js/home.js"></script>
+  <section class="pitch" aria-labelledby="pitch-heading">
+    <div class="pitch-inner">
+      <h2 id="pitch-heading">One arc.<br>One sitting.</h2>
+      <div class="pitch-body">
+        <p>CanonPiece follows the manga more closely by trimming recaps, repeated shots and anime-only detours, while keeping the dialogue and moments that matter. Each arc plays straight through, and your place is saved as you go.</p>
+        <a class="quiet-link" href="/about">More about the edit <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="site-foot-inner">
+    <span class="brand-name small">Canon<span>Piece</span></span>
+    <p>An independent fan edit for private viewing. <cite>One Piece</cite> belongs to Eiichiro Oda, Shueisha and Toei Animation.</p>
+  </div>
+</footer>
 </body>
 </html>
