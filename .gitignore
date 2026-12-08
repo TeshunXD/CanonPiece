@@ -1,0 +1,5 @@
+out/
+*.mkv
+*.mp4
+*.ts
+.DS_Store
