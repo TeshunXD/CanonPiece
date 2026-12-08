@@ -14,7 +14,7 @@ n=[int(run(['ffprobe','-v','error','-select_streams','v:0','-count_packets','-sh
 starts=np.concatenate([[0],np.cumsum(n)])*FD; worst=0
 for i,(s,a,b,label,*_) in enumerate(SEGS):
     ff=first_frame(E[s],a); L=n[i]*FD; crop='crop=960:720:160:0,'; row=[]
-    for x in (2.0,L*0.25,L*0.5,L*0.75,L-5.0)+((1373.038-ff+4, 1373.038-ff+50) if s==8 and b>1400 else ()):
+    for x in (2.0,L*0.25,L*0.5,L*0.75,L-5.0)+(()):
         x=round(x/FD)*FD; T=starts[i]+x
         fin=frames(FINAL,T,72,crop); sv=frames(E[s],ff+x-6*FD,84,'')
         fd=np.abs(np.diff(fin,axis=0)).mean(axis=(1,2))
