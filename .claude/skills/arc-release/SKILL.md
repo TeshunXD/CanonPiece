@@ -85,3 +85,8 @@ One Pace's own runtime includes about 2 minutes of title and credits per part; t
 - `-map 0:m:language:jpn` also matches subtitle streams tagged jpn; select audio with `0:a:m:language:jpn`.
 - Some cuts One Pace makes have no clean frame (every candidate splits a line or a word). Keep that material
   rather than force the cut; it costs seconds, not quality.
+- 300 MB over a long arc is a thin budget: at 2 h 47 min only ~133 kbps is left for video, so Syrup Village ships
+  at 960x540 (pillarboxed 720x540 picture). x264 overshot a 296 MB target by 2% at that rate; aim at 290 MB.
+  verify's crop must match the output size (720:540:120:0 at 540p).
+- verify can report errors in whole frames (126/166/251 ms) at single points inside still holds: that is the picture
+  match landing on the wrong identical frame, not audio drift (the same segment reads ±2 ms everywhere else).
