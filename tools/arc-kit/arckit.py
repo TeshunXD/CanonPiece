@@ -49,7 +49,7 @@ def audio(src, t0, dur, lang='jpn', sr=16000):
     if t0 < 0:
         pad = int(round(-t0 * sr)); dur += t0; t0 = 0.0
     raw = run(['ffmpeg', '-v', 'error', '-ss', f'{t0:.6f}', '-i', src, '-t', f'{max(dur, 0.01):.6f}', '-map',
-               f'0:m:language:{lang}', '-ac', '1', '-ar', str(sr), '-f', 'f32le', '-'])
+               f'0:a:m:language:{lang}', '-ac', '1', '-ar', str(sr), '-f', 'f32le', '-'])
     x = np.frombuffer(raw, np.float32)
     return np.concatenate([np.zeros(pad, np.float32), x]) if pad else x
 
