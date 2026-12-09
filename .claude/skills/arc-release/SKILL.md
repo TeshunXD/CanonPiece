@@ -1,0 +1,72 @@
+---
+name: arc-release
+description: Build a CanonPiece arc release (a One Pace-style cut of several anime episodes into one continuous subbed MP4 under 300 MB) and check its cuts, joins, pacing and Japanese-audio sync. Use when the owner hands over episodes for a new arc (Syrup Village, Baratie, …), asks to re-cut or fix an existing arc, or asks about cut points, transitions, recaps, runtime or audio sync.
+---
+
+# Arc release
+
+The owner's standards, learned the hard way (Romance Dawn, Orange Town):
+- **Manga accurate, One Pace pacing.** Aim at One Pace's runtime for the arc (ask or look it up). Cut recaps,
+  title cards, eyecatches, previews, anime-only scenes and repeats. Keep the opening at the start only; no
+  ending song (Orange Town was trimmed from 1:30 to 1:28:43 by dropping it).
+- **Sync must be exact** ("0.01 s or 0 s"). Never guess offsets; measure them (below).
+- **Under 300 MB**, H.264 High 720p (4:3 sources pillarboxed to 1280x720), AAC 96k, no AV1. Two-pass to ~296 MB.
+- **Get it right first time**: run the checks here before handing anything over, not after.
+
+## Tools
+`tools/arc-kit/arckit.py` (ffmpeg + numpy + Pillow; `pip install faster-whisper` for word timings, the model
+downloads from huggingface.co on first use). Thumbnails cache in `$ARCKIT_CACHE` (default /home/user/work/cache).
+
+| command | use it for |
+|---|---|
+| `scan EP --prev PREV_EP --subs EP.s4.ass` | first look at each episode: chapters, recap ranges, frozen holds, long silences |
+| `sync EP` | eng−jpn gap D in 20 s windows; spot where it changes |
+| `cutpoint EP T --side out\|in --offset MS --subs …` | choose the exact frame for a segment edge |
+| `listen EP T0 T1 --offset MS --subs …` | "hear" a stretch: word timings, levels, PNG spectrogram + frames + subtitle bars |
+| `joins SEGMENTS.py --png --suggest` | check every join as it will play; one PNG card per join |
+| `dups SEGMENTS.py` | footage that plays twice in the edit |
+
+Read the PNGs with the Read tool: that is how you see the sound. In a card the red line is the join; green bars are
+spoken words; the blue strip is loudness; a vertical silence band right after a join is a scene starting quietly
+(normal), a hard edge in a loud band means music or an effect is chopped.
+
+Treat flags as prompts to look, not verdicts. Known benign cases: a title card drawn over a moving shot (every cut
+there is "mid-shot"), deliberate freeze trims ("inside a still hold"), music running under a cliffhanger.
+
+## Workflow
+1. **Get sources.** Drive folders: `curl -L "https://drive.usercontent.google.com/download?id=ID&export=download&confirm=t"`
+   (gdown is blocked by the proxy). Put episodes in `/home/user/work/<arc>/src`, extract subtitle tracks and
+   fonts (`ffmpeg -dump_attachment:t ""`) into `subs/` and `fonts/`. Note which .ass track is full dialogue and
+   which is signs; burn both.
+2. **Scan** every episode (`scan --prev`). Recap = the "Part A" runs flagged RECAP; drop them. Check the first
+   seconds of each Part B against the previous episode's end too.
+3. **Plan against the manga.** List chapters → scenes; mark anime-only material. Write the edit module from the
+   template `tools/orange-town/segments_ot.py` (SEGS rows `(ep, start, end, label, fade_in, fade_out)`). Joins at
+   part boundaries are hard cuts; use a short fade (0.4 s) only where skipping a flashback inside a scene.
+4. **Place every edge** with `cutpoint` (pass the segment's offset). Prefer a shot change; never split a
+   subtitle line or a spoken word; an "in" edge must start after the previous line's last word *as heard*
+   (audio is offset, so a picture cut lands earlier in the sound).
+5. **Sync offsets.** In these releases the English track runs early by a constant **E = 1184 ms** (derived from the
+   owner's by-eye Romance Dawn picks: opening 700, bodies 1200). For each part: `jpn_offset = 1184 + D`, with D from
+   `sync`. D is very stable within a part (±2 ms) but can step between parts (Orange Town ep 7: −22 then −89)
+   and differs for the opening (≈ −464) and ending. Put per-segment values in OFFSETS; a list
+   `[[source_t, ms], …]` switches mid-segment. Re-derive E only if a new source group (different release) is used:
+   then make 3–5 labelled test clips and let the owner pick.
+6. **Loudness.** Match Romance Dawn: bodies ≈ −18 LUFS, opening ≈ −16.3 (ffmpeg `ebur128` on the jpn track).
+7. **Check before rendering:** `joins --png --suggest`, read every card that has a `!` or a `.` about sound, fix,
+   rerun until clean; `dups`; `python3 segments_x.py list` for runtime vs target.
+8. **Render / encode / rebuild audio / verify** with the Orange Town scripts (`encode_ot.sh`,
+   `rebuild_audio_ot.py`, `verify_ot.py`): segments at crf 10, two-pass to 296 MB, audio rebuilt sample-locked
+   (2002 samples/frame), AAC priming removed, no edit lists. verify must report worst error ≤ 3 ms.
+9. **Ship:** copy to `dist/`, update `catalog.js` (duration from frame counts, chapters, introEnd, runtime),
+   rebuild `dist/canonpiece.zip`, commit scripts under `tools/<arc>/`, push, send both files. After the owner
+   uploads to R2, compare size + a few byte ranges with the local file.
+
+## Pitfalls already hit
+- Aligning jpn to the English track instead of the picture moved the opening sound the wrong way (RD).
+- Clips cut at non-frame-aligned times start a frame late on MP4s with negative CTS: snap to the frame grid.
+- Mismatched clip audio/video lengths drift at concat joins: give each segment exactly frames × 2002 samples.
+- Bookkeeping: OFFSETS/D lists must line up with SEGS indices; print the per-segment table before encoding.
+- `listen`/`cutpoint --subs` take this episode's files only; pointing them at a whole folder mixes episodes.
+- Orange Town ep 6 starts ~70 ms into the tail of the line "でかっぱなー!" (found afterwards by `joins`);
+  start ≥ 148.98 would avoid it.
