@@ -2,7 +2,7 @@
 # Join the rendered segments and encode the final release to a size target (H.264 + AAC, MP4).
 set -euo pipefail
 cd /home/user/work/sv
-TARGET_BYTES=${TARGET_BYTES:-296000000}   # stays under 300 MB (decimal) with room for the MP4 index
+TARGET_BYTES=${TARGET_BYTES:-290000000}   # 2 h 47 min: x264 overshot a 296 MB target by 2%, so aim lower
 AUDIO_K=96
 OUT=out/CanonPiece_Syrup_Village_English_Subbed.mp4
 mkdir -p out
@@ -18,7 +18,7 @@ done
 VK=$(awk -v t=$TARGET_BYTES -v d=$DUR -v a=$AUDIO_K 'BEGIN{printf "%d", (t*8/1000/d)*0.994 - a}')
 echo "duration ${DUR}s  video ${VK}k  audio ${AUDIO_K}k"
 
-X264=(-c:v libx264 -preset slow -tune animation -profile:v high -level:v 4.0 -pix_fmt yuv420p
+X264=(-vf scale=960:540:flags=lanczos -c:v libx264 -preset slow -tune animation -profile:v high -level:v 3.1 -pix_fmt yuv420p
       -b:v ${VK}k -maxrate $((VK * 4))k -bufsize $((VK * 8))k -g 240 -keyint_min 24
       -x264-params "aq-mode=3:aq-strength=0.8")
 ffmpeg -hide_banner -v error -stats -y -f concat -safe 0 -i seg/list.txt -map 0:v "${X264[@]}" -pass 1 -passlogfile seg/x264 -an -f null /dev/null
