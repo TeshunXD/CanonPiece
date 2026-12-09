@@ -62,6 +62,16 @@ there is "mid-shot"), deliberate freeze trims ("inside a still hold"), music run
    rebuild `dist/canonpiece.zip`, commit scripts under `tools/<arc>/`, push, send both files. After the owner
    uploads to R2, compare size + a few byte ranges with the local file.
 
+## Finding One Pace's cuts (Syrup Village)
+One Pace's subtitles use the same English translation as these episodes, and subtitlecat.com has them
+(search "One Pace <arc>"; download links need `urllib.parse.quote`). Text-match every One Pace cue to the
+episodes' dialogue lines (story ranges only, difflib ratio >= 0.84). Then group the matches into runs of
+constant (source - One Pace) offset. That gives their edit list: offset jumps inside a run are cuts with their
+size, and runs out of order are scenes they moved. Before cutting a line as "unmatched", check that it isn't
+found elsewhere in their subs (a moved scene, or the same line in a replay). Working copies are in
+`tools/syrup-village/` (`optext.py`, `opedl.py`, `snap.py`).
+One Pace's own runtime includes about 2 minutes of title and credits per part; the owner's target figure is the one to hit.
+
 ## Pitfalls already hit
 - Aligning jpn to the English track instead of the picture moved the opening sound the wrong way (RD).
 - Clips cut at non-frame-aligned times start a frame late on MP4s with negative CTS: snap to the frame grid.
@@ -70,3 +80,8 @@ there is "mid-shot"), deliberate freeze trims ("inside a still hold"), music run
 - `listen`/`cutpoint --subs` take this episode's files only; pointing them at a whole folder mixes episodes.
 - Orange Town ep 6 starts ~70 ms into the tail of the line "でかっぱなー!" (found afterwards by `joins`);
   start ≥ 148.98 would avoid it.
+- Episode 17 (Syrup Village) puts full dialogue on subtitle track 3 and restyled signs on track 6, unlike
+  episodes 9-16 (tracks 4 and 3). Pick tracks by their title or line count, not by index.
+- `-map 0:m:language:jpn` also matches subtitle streams tagged jpn; select audio with `0:a:m:language:jpn`.
+- Some cuts One Pace makes have no clean frame (every candidate splits a line or a word). Keep that material
+  rather than force the cut; it costs seconds, not quality.
