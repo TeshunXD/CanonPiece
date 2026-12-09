@@ -4,7 +4,7 @@ Videos live in the R2 bucket "anchorline-media" (public URL pub-7980573611334d78
 Files currently in the bucket root and used by catalog.js:
    CanonPiece_Romance_Dawn_English_Subbed.mp4   (uploaded Dec 8; the old _English_Dubbed.mp4 can be deleted)
    CanonPiece_Orange_Town_English_Subbed.mp4    (new 1:28:43 cut, uploaded Dec 9)
-   CanonPiece_Syrup_Village_English_Subbed.mp4
+   CanonPiece_Syrup_Village_English_Subbed.mp4  (new 2:47:24 cut, 540p, Dec 9)
    Anchorline_Gaimon_Special_English_Subbed.mp4
    CanonPiece_Baratie_English_Subbed.mp4
    CanonPiece_Return_to_Sabaody_English_Subbed.mp4

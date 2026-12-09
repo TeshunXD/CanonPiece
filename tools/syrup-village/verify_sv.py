@@ -13,7 +13,7 @@ def first_frame(src,a):
 n=[int(run(['ffprobe','-v','error','-select_streams','v:0','-count_packets','-show_entries','stream=nb_read_packets','-of','csv=p=0',f'/home/user/work/sv/seg/{i:02d}.mkv'])) for i in range(len(SEGS))]
 starts=np.concatenate([[0],np.cumsum(n)])*FD; worst=0
 for i,(s,a,b,label,*_) in enumerate(SEGS):
-    ff=first_frame(E[s],a); L=n[i]*FD; crop='crop=960:720:160:0,'; row=[]
+    ff=first_frame(E[s],a); L=n[i]*FD; crop='crop=720:540:120:0,'; row=[]
     for x in (2.0,L*0.25,L*0.5,L*0.75,L-5.0)+(()):
         x=round(x/FD)*FD; T=starts[i]+x
         fin=frames(FINAL,T,72,crop); sv=frames(E[s],ff+x-6*FD,84,'')
