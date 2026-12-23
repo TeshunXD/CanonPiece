@@ -16,16 +16,15 @@ NAMES = ['log shot length', 'motion', 'log motion', 'speech share', 'gap since s
 
 def prep(W, ep, video, subs):
     V = 'crop=iw:ih*0.6:0:ih*0.15,scale=48:16:flags=area,format=gray'
-    P = [subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-i', video, *a]) for a in (
+    P = [subprocess.Popen(['ffmpeg', '-v', 'fatal', '-y', '-i', video, *a]) for a in (
         ['-map', '0:v:0', '-vf', V, '-fps_mode', 'passthrough', '-f', 'rawvideo', f'{W}/src{ep}.raw'],
         ['-map', '0:v:0', '-vf', "select='not(mod(n,8))',scale=214:120", '-fps_mode', 'passthrough', '-pix_fmt', 'rgb24', '-f', 'rawvideo', f'{W}/th{ep}.rgb'],
         ['-map', '0:a:m:language:jpn', '-ac', '1', '-ar', '48000', '-f', 'f32le', f'{W}/a{ep}.f32'])]
     if any(p.wait() for p in P): sys.exit('ffmpeg failed')
     if os.path.abspath(subs) != os.path.abspath(f'{W}/s{ep}_cr.ass'): open(f'{W}/s{ep}_cr.ass', 'wb').write(open(subs, 'rb').read())
-    x = np.fromfile(f'{W}/src{ep}.raw', np.uint8).reshape(-1, 768).astype(np.float32); d = np.r_[0, np.abs(np.diff(x, axis=0)).mean(1)]
-    loc = np.array([np.median(d[max(i - 12, 0):i + 13]) for i in range(len(d))]); c = [0]
-    for i in np.flatnonzero((d > 9) & (d > 3.5 * loc + 3)):
-        if i - c[-1] >= 8: c.append(int(i))
+    x = np.fromfile(f'{W}/src{ep}.raw', np.uint8).reshape(-1, 768).astype(np.float32); d = np.r_[0, np.abs(np.diff(x, axis=0)).mean(1)]; c = []
+    for i in range(6, len(d) - 8):   # a local peak, with a different picture 3 frames before and after
+        if d[i] >= 9 and d[i] >= d[i-4:i+5].max() and np.abs(x[i-3] - x[i+3]).mean() > 12 and d[i] > 1.6 * np.median(d[i-5:i+6]) and (not c or i - c[-1] >= 10): c.append(i)
     np.save(f'{W}/cuts{ep}.npy', np.array(c)); print(ep, len(x), 'frames', len(c), 'shots')
 
 def lines(W, ep):
