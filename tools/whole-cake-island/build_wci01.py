@@ -2,16 +2,17 @@
 
 Cut (none of it is in the chapter): series intro + ep 776 recap, title card, Django/Fullbody's flowers for Hina, Vivi's
 9-minute Alabasta flashback, the hotel-room glamour shots, Shirahoshi's flashback, next-episode preview.
-Edges are frame numbers [start, end) on shot changes. Audio is sample-locked to the frames and crossfaded over each
-join; it is read 40 ms later in the source, because this release's sound trails its picture by one frame
-(measured on the 8 crew name cards and the first story shot: voice starts 40-90 ms after the card lands).
+Edges are decoded-frame numbers [start, end) on shot changes, found by decoding from the start: `-ss` seeking lands up to
+3 frames off in this file. Decoded frame n is SHOWN at (n+1)*FD (the stream has one undecodable frame at the head).
+Audio is sample-locked to the frames and crossfaded over each join. It is read 80 ms later than the picture's own time,
+because this release's sound trails its picture by ~95 ms (8 crew name-card hits: 78-129 ms, first story shot 133 ms).
   build_wci01.py video | audio | list"""
 import subprocess, sys, wave, numpy as np
 W = '/home/user/work/wci'; SRC = f'{W}/src/ep777.mkv'; FD = 1001 / 24000; SR = 48000; SPF = 2002
-LATE = 0.040
-SEGS = [(0, 3958, 'Opening'), (6414, 8452, 'Alabasta: departure, Hina'), (8731, 9317, 'Vivi in the crow\'s nest'),
-        (22311, 25605, 'Igaram, Cobra, suitors; Loguetown'), (25761, 30217, 'Stelly; Reverie; Kano; Ryugu'),
-        (31349, 33570, 'Fukaboshi; Sunny, Carrot')]
+LATE = FD + 0.080   # frame n is shown at (n+1)*FD, plus the source's own lag
+SEGS = [(0, 3956, 'Opening'), (6412, 8448, 'Alabasta: departure, Hina'), (8729, 9315, 'Vivi in the crow\'s nest'),
+        (22309, 25603, 'Igaram, Cobra, suitors; Loguetown'), (25759, 30215, 'Stelly; Reverie; Kano; Ryugu'),
+        (31347, 33568, 'Fukaboshi; Sunny, Carrot')]
 # per join: (seconds the outgoing sound runs past the cut, seconds the incoming sound starts before it)
 XF = [(0.0, 0.0), (0.04, 0.10), (0.60, 0.60), (0.05, 0.05), (0.35, 0.55)]
 GAIN = [0.0, 0.0]   # dB: opening, story

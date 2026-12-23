@@ -93,9 +93,10 @@ One Pace's own runtime includes about 2 minutes of title and credits per part; t
 
 ## Single episodes / newer releases (Whole Cake Island 01, `tools/whole-cake-island/`)
 - [Anime Time] 1080p files have eng−jpn D ≈ 0 and do NOT need the 1184 ms offset. Sound trails the picture by
-  40-90 ms: compare the crew name cards in the opening (hard flash + hit) with the sound, then verify.
+  ~95 ms (read it 80 ms later): compare the crew name cards in the opening (hard flash + hit) with the sound, then verify.
 - The owner asked for AV1 here, smallest file at top quality: SVT-AV1 10-bit, preset 5, CRF 36, Opus 96k. Encode in
   parallel pieces cut on shot changes; preset 4 takes 2 h for 11 min.
+- Find edges by decoding from frame 0: `-ss` seeks landed 1-3 frames off and put a 2-frame flash at every V1 cut.
 - Crossfade the audio over each join with source handles (XF table) while the picture hard-cuts on a shot change.
 - Chapter text: mangatextcom.wordpress.com (the Fandom wiki blocks fetches). Tell the owner early how much a cut
   removes: long flashbacks can halve an episode.

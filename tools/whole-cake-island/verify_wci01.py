@@ -1,22 +1,27 @@
-"""Final file vs source: frame count, picture match in every segment, sound position in every segment, AV1 decode errors."""
-import subprocess, sys, numpy as np
+"""Final file vs source, every frame, no seeking (seeks land up to 3 frames off in this source).
+Checks: frame count, picture shift per segment, that each edge is on a shot change, sound position per segment."""
+import subprocess, sys, os, numpy as np
 from concurrent.futures import ThreadPoolExecutor
 from build_wci01 import SEGS, SRC, W, FD, LATE
-OUT = f'{W}/CanonPiece_Whole_Cake_Island_01_English_Subbed.mp4'
-def au(f, a, d): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{a:.6f}', '-i', f, '-t', str(d), '-map', '0:a:0', '-ac', '1', '-ar', '48000', '-f', 'f32le', '-'], capture_output=True).stdout, np.float32)
-def fr(f, n, c): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{max(0,(n-.5)*FD):.6f}', '-i', f, '-map', '0:v:0', '-frames:v', str(c), '-vf', 'crop=iw:ih*0.6:0:ih*0.15,scale=96:32,format=gray', '-f', 'rawvideo', '-'], capture_output=True).stdout, np.uint8).reshape(-1, 32 * 96).astype(float)
-def one(j):
-    pos, src, lab = j                      # frame in final, frame in source
-    x = au(OUT, pos * FD, 3); y = au(SRC, src * FD + LATE - .25, 3.5); n = 1 << 19
-    c = np.fft.irfft(np.fft.rfft(y, n) * np.conj(np.fft.rfft(x, n)), n)[:24000]; k = int(c.argmax())
-    p = fr(OUT, pos, 24); q = fr(SRC, src - 6, 36); e = [np.abs(p - q[i:i + 24]).mean() for i in range(13)] if len(q) == 36 else [9]
-    return lab, (12000 - k) / 48, int(np.argmin(e)) - 6, min(e), float(np.ptp(e))
-jobs, pos = [], 0
+OUT = sys.argv[1]
+V = 'crop=iw:ih*0.6:0:ih*0.15,scale=48:16:flags=area,format=gray'
+def pics(f): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-map', '0:v:0', '-vf', V, '-fps_mode', 'passthrough', '-f', 'rawvideo', '-'], capture_output=True).stdout, np.uint8).reshape(-1, 768).astype(np.int16)
+def snd(f): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-map', '0:a:0', '-ac', '1', '-ar', '48000', '-f', 'f32le', '-'], capture_output=True).stdout, np.float32)
+cache = f'{W}/src.raw'
+with ThreadPoolExecutor(4) as ex:
+    a = ex.submit(lambda: np.fromfile(cache, np.uint8).reshape(-1, 768).astype(np.int16) if os.path.exists(cache) else pics(SRC)); b = ex.submit(pics, OUT); c = ex.submit(snd, SRC); d = ex.submit(snd, OUT)
+    s, o, xs, xo = a.result(), b.result(), c.result(), d.result()
+total = sum(b - a for a, b, _ in SEGS); bad = len(o) != total; print('frames', len(o), 'expected', total)
+cut = lambda z, f: np.abs(z[f] - z[f - 1]).mean()
+pos = 0
 for a, b, l in SEGS:
-    for f in (.12, .5, .85): o = max(12, int((b - a) * f)); jobs.append((pos + o, a + o, f'{l[:28]} @{(pos+o)*FD:.1f}s'))
-    pos += b - a
-with ThreadPoolExecutor(4) as ex: res = list(ex.map(one, jobs))
-bad = 0
-for l, ms, fo, e, sp in res: ok = abs(ms) <= 3 and (fo == 0 or sp < 1); bad += not ok; print(f'{l:46s} sound {ms:+6.2f} ms  picture {fo:+d} frames (err {e:.2f}, motion {sp:.1f})', '' if ok else '  <<<')
-n = subprocess.run(['ffprobe', '-v', 'error', '-count_packets', '-show_entries', 'stream=codec_name,width,height,pix_fmt,nb_read_packets,duration', '-of', 'compact', OUT], capture_output=True, text=True).stdout; print(n, 'expected frames', pos)
-sys.exit(bad > 0 or f'nb_read_packets={pos}' not in n)
+    n = b - a; e = {k: np.abs(o[pos+8:pos+n-8] - s[a+8+k:a+n-8+k]).mean() for k in range(-3, 4)}; k = min(e, key=e.get)
+    lag = []
+    for f in (.12, .5, .85):
+        q = int(n * f); x = xo[int((pos+q)*2002):][:96000]; y = xs[int((a+q)*2002 + LATE*48000) - 9600:][:115200]; N = 1 << 18
+        cc = np.fft.irfft(np.fft.rfft(y, N) * np.conj(np.fft.rfft(x, N)), N)[:19200]; lag.append((9600 - int(cc.argmax())) / 48)
+    # inside the segment's first/last 4 frames there must be no shot change (that would be a stray flash)
+    stray = [f'{w}{i:+d}' for w, r in (('start', range(1, 5)), ('end', range(-4, 0))) for i in r if cut(o, (pos if w == 'start' else pos + n) + i) > 28]
+    ok = k == 0 and max(map(abs, lag)) <= 3 and not stray; bad |= not ok
+    print(f'{l:36s} picture {k:+d} (err {e[k]:.2f}, next {sorted(e.values())[1]:.1f})  sound {" ".join(f"{v:+.1f}" for v in lag)} ms  stray {stray or "none"}', '' if ok else ' <<<'); pos += n
+sys.exit(bool(bad))
