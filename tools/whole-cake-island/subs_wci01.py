@@ -8,7 +8,8 @@ for ep in (783, 784, 785):
     for l in open(f'{W}/ch824/s{ep}_5.ass', encoding='utf-8', errors='replace'):
         if not l.startswith('Dialogue:'): continue
         p = l.rstrip('\n').split(',', 9); a, b = T(p[1]), T(p[2])
-        if p[3] not in ('Default', 'Italics', 'DefaultL', 'On Top') or '\\p1' in p[9]: continue
+        if p[3] not in ('Default', 'Italics', 'DefaultLow', 'On Top') or '\\p1' in p[9]: continue
+        if p[9].startswith('VINSMOKE'): p[3] = 'On Top'; p[9] = r'{\an7\pos(24,30)}' + p[9]   # beside the face, off the Japanese name plate
         for s in SEGS:
             if s[0] != ep: continue
             x, y = max(a, (s[1] + 1) * FD), min(b, (s[2] + 1) * FD)

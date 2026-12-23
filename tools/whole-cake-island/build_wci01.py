@@ -19,7 +19,7 @@ SUBS = {777: (f'{W}/subs/t4.ass', f'{W}/fonts'), 778: (f'{W}/subs778/t4.ass', f'
         779: (f'{W}/ch824/s779.ass', f'{W}/fonts779'), **{e: (f'{W}/ch824/s{e}.ass', f'{W}/fonts779') for e in (783, 784, 785)}}   # restyled like 779 by subs_wci01.py
 LATE = {777: FD + .080, 778: FD + .080, 779: FD + .080, 783: FD + .080 - .0893, 784: FD + .080 - .1062, 785: FD + .080 - .1185}
 CARD = (784, 33087, 33207)   # "To be continued", with the credit at the middle right
-CREDIT = f"drawtext=fontfile={W}/fonts779/OpenSans-Semibold.ttf:text='Edited by Teshun':fontsize=46:fontcolor=0xF2F2F2:x=w-tw-60:y=(h-th)/2:enable='gte(n,{CARD[1]})',"
+CREDIT = ''.join(f"drawtext=fontfile={W}/fonts779/OpenSans-Semibold.ttf:text='{t}':fontsize=60:fontcolor=0xF2F2F2:x=1746-tw/2:y={y}:enable='gte(n,{CARD[1]})'," for t, y in (('Edited by', 470), ('Teshun', 546)))   # clear of the lettering, which ends at x 1570
 # (episode, start, end, label, seconds the sound starts before the cut, seconds it runs on after its end)
 SEGS = [(777, 0, 3956, 'Opening', 0, 0), (777, 6412, 8448, 'Alabasta: departure, Hina', 0, .04),
         (777, 8729, 9315, "Vivi in the crow's nest", .10, .60), (777, 22309, 25603, 'Igaram, Cobra, suitors; Loguetown', .60, .05),
