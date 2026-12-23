@@ -1,5 +1,9 @@
-# Pacing pass
+# Learning from a reference edit
 
-Working scripts from the Whole Cake Island 03 re-cut (1:48:40 to 1:25:51). They read `/home/user/work/wci3` and `build_wci03.py`; copy them into the
-new arc's work folder and change those paths and the episode numbers. Order: match the reference, list what it drops, re-cut, list wordless shots,
-smooth the sound. `gapl.py` is loaded by step 2.
+Used once on Whole Cake Island 03 to see what One Pace trims, and to train `tools/arc-kit/pace_model.json`. The scripts read
+`/home/user/work/wci3`; change that path and the episode numbers for another arc.
+
+1. `1_match_reference.py`: match the reference's frames to the episodes
+2. `2_what_they_drop.py` (loads `gapl.py`): the frames they drop that our edit keeps
+3. `3_recut.py`: move those drops onto shot changes with the quietest join
+4. `4_labels.py`: kept/dropped labels for `pace.py train` (`one_pace_792-798.npz` is the result). Add new arcs' labels to make the model better.

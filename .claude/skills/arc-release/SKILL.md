@@ -5,17 +5,62 @@ description: Build a CanonPiece arc release (a One Pace-style cut of several ani
 
 # Arc release
 
-The owner's standards, learned the hard way (Romance Dawn, Orange Town):
-- **Manga accurate, One Pace pacing.** Aim at One Pace's runtime for the arc (ask or look it up). Cut recaps,
-  title cards, eyecatches, previews, anime-only scenes and repeats. Keep the opening at the start only; no
-  ending song (Orange Town was trimmed from 1:30 to 1:28:43 by dropping it).
-- **Sync must be exact** ("0.01 s or 0 s"). Never guess offsets; measure them (below).
-- **Under 300 MB**, H.264 High 720p (4:3 sources pillarboxed to 1280x720), AAC 96k, no AV1. Two-pass to ~296 MB.
-- **Get it right first time**: run the checks here before handing anything over, not after.
+You cannot hear the sound or feel a scene drag, and the owner can't always watch the whole cut for you. So nothing here is decided by "looks fine":
+every edit passes measured gates first, and what the gates can't judge is said plainly in the hand-over.
 
-## Tools
-`tools/arc-kit/arckit.py` (ffmpeg + numpy + Pillow; `pip install faster-whisper` for word timings, the model
-downloads from huggingface.co on first use). Thumbnails cache in `$ARCKIT_CACHE` (default /home/user/work/cache).
+## What the owner wants
+- **Paced tighter than One Pace** over the same chapters, and manga accurate. Being in the manga is not a reason to keep a shot: the anime stretches one
+  panel into ten seconds. WCI 03 was rejected at 1:48:40 for this and re-cut to 1:24:25.
+- Japanese audio, English subs burned in, sync exact (0 ms aim, 100 ms is the limit). Never guess offsets.
+- Opening once at the start. No recaps, title cards, eyecatches, previews or ending song. End on "To be continued" with "Edited by Teshun" at middle right.
+- Smooth joins. The model to copy is WCI 02 at 6:37: the music ends by itself and the next scene starts quietly.
+- Under 300 MB. Current format: AV1 10-bit 1080p (SVT preset 8, CRF about 57, 54 for fast fights against sky) and Opus 80k. Arcs before
+  Whole Cake Island are H.264 720p with AAC; keep that only when fixing those.
+- Right first time, and quick. Settle the edit completely before encoding; encoding is the slow part.
+
+## Order of work
+1. **Sources.** Drive files: `curl -L "https://drive.usercontent.google.com/download?id=ID&export=download&confirm=t"`. Then for each episode
+   `python3 tools/arc-kit/pace.py prep WORK EP VIDEO SUBS.ass`.
+2. **Manga plan.** Read the chapter pages and list the scenes. Mark what is anime-only.
+3. **First edit.** Copy `build_wci03.py`, `subs_wci03.py`, `encode_wci03.py` and `verify_wci03.py` from `tools/whole-cake-island/`. SEGS rows are
+   `(ep, start, end, label, sound before, sound after, fade-in, fade-out)` in decoded frames. Measure LATE for each episode.
+4. **Pacing gate** (below), 5. **Join gate**, 6. **Story gate**. Repeat until all three pass.
+7. **Encode**, then `verify_*.py`: frame count exact, picture shift 0, sound within 3 ms, no unexplained stray frames, under 300 MB, plays in Chromium.
+8. **Ship:** copy to `dist/`, update `catalog.js` (duration, runtime, chapters, introEnd), bump `?v=`, rebuild the zip, commit, push, send both files.
+
+## Pacing gate
+Run from the folder that holds the build module: `python3 ../arc-kit/pace.py drag WORK MODULE`
+- It ranks the slowest stretches by output time. `pace.py trims WORK MODULE 40` proposes whole-shot trims with clean joins and draws `trims.jpg`
+  (green = what stays on each side). **Look at the sheet**, then `apply_edit.py WORK MODULE trims 1,2,5` for the good ones. Repeat until what is
+  left is worth keeping.
+- Drop: stares, reaction rows, scenery pans, running, crowds, a shot shown before. Keep: impacts, reveals, entrances, the shot a later line refers to,
+  and anything drawn as its own panel.
+- **Runtime:** find One Pace's runtime for the chapters and subtract its openings and endings. Ours must be shorter. If its files are available, match them
+  (`tools/pacing/`) and review everything they drop. They also move scenes, which shows up as a false drop: check any drop over 20 s on the manga page.
+- **How far to trust it:** the model learned from what One Pace trimmed in eps 792-798. On episodes it hadn't seen, it ranked a trimmed shot above a kept
+  one about 66% of the time, and 42% of its worst 5% was footage One Pace trimmed (17% by chance). It is good at pointing, not at deciding: never cut
+  from its score without looking. Retrain with new labels when there is another reference.
+
+## Join gate
+Render the sound first (`MODULE.py audio`), then `pace.py joins WORK MODULE master.wav`. It compares each join with the show's own shot changes, so a normal
+quiet-to-loud scene change passes. Pass = close to the number it says chance alone would give (about 5% of joins).
+- For the rest: `softjoins.py WORK MODULE`, then `apply_edit.py WORK MODULE soft`, render and run again. It changes sound only and never covers a line.
+- Still rough? Move the edge to a shot change with quieter music, or put the footage back if it is under about 2.6 s.
+- Accept a remaining flag only with a reason: new scene after silence, or a hit landing on purpose.
+- `joinscore.py` is the older check. It flagged 79 joins on an edit where this one flagged 15; use it only for detail on one join.
+
+## Story gate
+- Read the dialogue of everything removed. No manga line lost, no spoken line cut in half (`subs_*.py` prints clipped ones), nothing left that refers to a
+  removed scene.
+- Every manga scene in the plan is in the edit, or its absence is listed for the owner.
+
+## Hand-over
+Say: runtime next to One Pace's, how many stretches and joins are still flagged, what was left out, and the 3 to 5 timestamps most worth a look, so the
+owner can check in two minutes instead of watching it all. Never say it was "watched" or "listened to". If they send a timestamp, treat it as the truth
+over any score, fix it, and add what it taught to the pitfalls.
+
+## Older tools (`tools/arc-kit/arckit.py`)
+Needs `pip install faster-whisper` for word timings. Useful for finding recaps and for a close look at one spot.
 
 | command | use it for |
 |---|---|
@@ -26,75 +71,9 @@ downloads from huggingface.co on first use). Thumbnails cache in `$ARCKIT_CACHE`
 | `joins SEGMENTS.py --png --suggest` | check every join as it will play; one PNG card per join |
 | `dups SEGMENTS.py` | footage that plays twice in the edit |
 
-Read the PNGs with the Read tool: that is how you see the sound. In a card the red line is the join; green bars are
-spoken words; the blue strip is loudness; a vertical silence band right after a join is a scene starting quietly
-(normal), a hard edge in a loud band means music or an effect is chopped.
-
-Treat flags as prompts to look, not verdicts. Known benign cases: a title card drawn over a moving shot (every cut
-there is "mid-shot"), deliberate freeze trims ("inside a still hold"), music running under a cliffhanger.
-
-## Workflow
-1. **Get sources.** Drive folders: `curl -L "https://drive.usercontent.google.com/download?id=ID&export=download&confirm=t"`
-   (gdown is blocked by the proxy). Put episodes in `/home/user/work/<arc>/src`, extract subtitle tracks and
-   fonts (`ffmpeg -dump_attachment:t ""`) into `subs/` and `fonts/`. Note which .ass track is full dialogue and
-   which is signs; burn both.
-2. **Scan** every episode (`scan --prev`). Recap = the "Part A" runs flagged RECAP; drop them. Check the first
-   seconds of each Part B against the previous episode's end too.
-3. **Plan against the manga.** List chapters → scenes; mark anime-only material. Write the edit module from the
-   template `tools/orange-town/segments_ot.py` (SEGS rows `(ep, start, end, label, fade_in, fade_out)`). Joins at
-   part boundaries are hard cuts; use a short fade (0.4 s) only where skipping a flashback inside a scene.
-4. **Place every edge** with `cutpoint` (pass the segment's offset). Prefer a shot change; never split a
-   subtitle line or a spoken word; an "in" edge must start after the previous line's last word *as heard*
-   (audio is offset, so a picture cut lands earlier in the sound).
-5. **Sync offsets.** In these releases the English track runs early by a constant **E = 1184 ms** (derived from the
-   owner's by-eye Romance Dawn picks: opening 700, bodies 1200). For each part: `jpn_offset = 1184 + D`, with D from
-   `sync`. D is very stable within a part (±2 ms) but can step between parts (Orange Town ep 7: −22 then −89)
-   and differs for the opening (≈ −464) and ending. Put per-segment values in OFFSETS; a list
-   `[[source_t, ms], …]` switches mid-segment. Re-derive E only if a new source group (different release) is used:
-   then make 3–5 labelled test clips and let the owner pick.
-6. **Loudness.** Match Romance Dawn: bodies ≈ −18 LUFS, opening ≈ −16.3 (ffmpeg `ebur128` on the jpn track).
-7. **Check before rendering:** `joins --png --suggest`, read every card that has a `!` or a `.` about sound, fix,
-   rerun until clean; `dups`; `python3 segments_x.py list` for runtime vs target.
-8. **Render / encode / rebuild audio / verify** with the Orange Town scripts (`encode_ot.sh`,
-   `rebuild_audio_ot.py`, `verify_ot.py`): segments at crf 10, two-pass to 296 MB, audio rebuilt sample-locked
-   (2002 samples/frame), AAC priming removed, no edit lists. verify must report worst error ≤ 3 ms.
-9. **Ship:** copy to `dist/`, update `catalog.js` (duration from frame counts, chapters, introEnd, runtime),
-   rebuild `dist/canonpiece.zip`, commit scripts under `tools/<arc>/`, push, send both files. After the owner
-   uploads to R2, compare size + a few byte ranges with the local file.
-
-## Finding One Pace's cuts (Syrup Village)
-One Pace's subtitles use the same English translation as these episodes, and subtitlecat.com has them
-(search "One Pace <arc>"; download links need `urllib.parse.quote`). Text-match every One Pace cue to the
-episodes' dialogue lines (story ranges only, difflib ratio >= 0.84). Then group the matches into runs of
-constant (source - One Pace) offset. That gives their edit list: offset jumps inside a run are cuts with their
-size, and runs out of order are scenes they moved. Before cutting a line as "unmatched", check that it isn't
-found elsewhere in their subs (a moved scene, or the same line in a replay). Working copies are in
-`tools/syrup-village/` (`optext.py`, `opedl.py`, `snap.py`).
-One Pace's own runtime includes about 2 minutes of title and credits per part; the owner's target figure is the one to hit.
-
-## Choosing cuts so they don't sound cut (lesson from Whole Cake Island 01)
-The owner heard three misses in 01, all where loud music was chopped or burst in. What fixed it in 02 (19 joins in 90 min, 01 had 50+ in 63):
-- **Fewer, bigger cuts.** Drop whole blocks (raids, repeated battles, ad-break replays) instead of trimming lines.
-- **Pick edges from a music map before editing**: for every shot change, level and tonal bed 0.1-1.2 s before and after. Leave where the
-  bed is under -40 dB, enter where it is under -40 dB. Two "no music" spots joined together are inaudible.
-- Where the source's music is ringing out (reverb after a sting), let that tail run 1-2 s over the next scene (`post`).
-- Where nothing quiet exists, fade inside the shot (fade-in / fade-out columns of `build_wci02.py`), never a hard stop.
-- **Ad breaks replay the shot before them.** Look at both sides of every eyecatch; cut before the first showing.
-- Render only the sound first and run `tools/whole-cake-island/joinscore.py MODULE FILE`; fix, then encode the picture.
-- Name captions go to the top; speech under a Japanese name plate goes below the plate.
-
-## Pacing pass (required before any encode)
-Being in the manga is not enough: the anime stretches one panel into ten seconds. The owner rejected WCI 03 at 1:48:40 for this; the target is
-**tighter than One Pace over the same chapters**, not equal to it.
-1. **Measure against One Pace.** Get its version of the chapters, make 48x16 gray fingerprints and match them to the sources (`tools/pacing/`, steps 1 and 2).
-   Compare runtimes with openings and endings removed.
-2. **Cut what they drop**, inside scenes too. One Pace also reorders scenes, so the matcher reports moved ones as dropped (it did for Zeff's hands,
-   Leave or Life, and Pound the ex-husband). Check every drop over 20 s, and any with dialogue, against the manga pages before accepting it.
-3. **List every wordless stretch over about 4 s** (step 4) and look at the contact sheets. Drop stares, reaction rows, scenery pans, repeated running and
-   crowd shots. Keep impacts, reveals, entrances and the shot a later line refers to.
-4. **Cut whole shots**, never through a spoken line. Skip a trim under about 2.6 s if the music jumps there: it costs more than it gains.
-5. **Let music ring out** under the next shot where nobody speaks (steps 5 and 6), then run joinscore.
-6. Tell the owner the new runtime next to One Pace's before encoding. Scores and stills can't feel drag: ask for timestamps and treat them as the final word.
+Read the PNGs with the Read tool. The red line is the join, green bars are spoken words, the blue strip is loudness. The H.264 arcs were built with
+`tools/orange-town/` (`segments_ot.py`, `encode_ot.sh`, `rebuild_audio_ot.py`, `verify_ot.py`). Those releases have a second audio track that runs 1184 ms early:
+jpn_offset = 1184 + D, with D from `sync` for each part.
 
 ## Pitfalls already hit
 - Aligning jpn to the English track instead of the picture moved the opening sound the wrong way (RD).
@@ -136,3 +115,6 @@ Being in the manga is not enough: the anime stretches one panel into ten seconds
 - The next episode often replays the previous cliffhanger in full: use that copy instead of freezing a frame at the join.
 - Render a card per join (3 frames each side + spectrogram + subtitle bars) before encoding; it showed a chopped shout, the
   "To be continued" jingle starting 0.5 s early and the next scene's birds under the closing fade.
+- WCI 03: loading every episode at once ran out of memory; load one episode's sound at a time.
+- WCI 03: one encode per piece re-read the episode from the start each time. Group neighbouring pieces into one pass (`encode_wci03.py` does).
+- WCI 03: the encode was started before the pacing was settled and had to be thrown away. Gates first.
