@@ -7,13 +7,18 @@
 <meta name="description" content="CanonPiece: One Piece cut to the manga’s pace, one arc at a time.">
 <title>Watch · CanonPiece</title>
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/styles.css?v=30">
-<script type="module" src="/app.js?v=30"></script>
+<link rel="preload" href="/fonts/zilla-slab-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css?v=31">
+<link rel="stylesheet" href="/player.css?v=31">
+<link rel="modulepreload" href="/catalog.js?v=31">
+<link rel="modulepreload" href="/cards.js?v=31">
+<link rel="modulepreload" href="/ui.js?v=31">
+<link rel="modulepreload" href="/watch-library.js?v=31">
+<link rel="modulepreload" href="/player.js?v=31">
+<script type="module" src="/app.js?v=31"></script>
 </head>
-<body>
+<body class="watch">
 <a class="skip-link" href="#player">Skip to player</a>
 <header class="masthead">
   <div class="masthead-inner">
@@ -39,28 +44,29 @@
             <p class="eyebrow" id="now-no"></p>
             <h1 class="now-title" id="now-title"></h1>
             <ul class="now-meta" id="now-meta"></ul>
+            <button class="btn btn-primary" id="now-resume" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5.4v13.2a1.2 1.2 0 0 0 1.84 1l10.4-6.6a1.2 1.2 0 0 0 0-2L8.84 4.4A1.2 1.2 0 0 0 7 5.4Z"/></svg><span>Resume</span></button>
             <p class="now-desc" id="now-desc"></p>
           </div>
           <div class="now-side">
-            <button class="btn btn-primary" id="now-resume" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5.4v13.2a1.2 1.2 0 0 0 1.84 1l10.4-6.6a1.2 1.2 0 0 0 0-2L8.84 4.4A1.2 1.2 0 0 0 7 5.4Z"/></svg><span>Resume</span></button>
-            <label class="switch"><input type="checkbox" id="autoplay-toggle"><span class="switch-track" aria-hidden="true"></span><span>Autoplay next release</span></label>
+            <div id="next"></div>
+            <label class="switch" id="autoplay"><input type="checkbox" id="autoplay-toggle"><span class="switch-track" aria-hidden="true"></span><span>Autoplay next release</span></label>
           </div>
         </div>
+        <details class="chapters" id="chapters" hidden>
+          <summary><h2>Chapters</h2><span id="chapters-count"></span></summary>
+          <ol class="chapter-list" id="chapter-list"></ol>
+        </details>
       </div>
 
       <aside class="log" aria-labelledby="log-heading">
-        <div class="log-head">
-          <h2 id="log-heading">Voyage log</h2>
-          <span id="log-count"></span>
+        <div class="log-inner">
+          <div class="log-head">
+            <h2 id="log-heading">Voyage log</h2>
+            <span id="log-count"></span>
+          </div>
+          <ol class="log-list" id="log-list"></ol>
         </div>
-        <ol class="log-list" id="log-list"></ol>
       </aside>
-    </div>
-  </section>
-
-  <section class="paper" id="saga" aria-label="Releases">
-    <div class="paper-inner">
-      <div id="sagas"></div>
     </div>
   </section>
 </main>

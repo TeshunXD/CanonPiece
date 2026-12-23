@@ -7,12 +7,12 @@
 <meta name="description" content="About CanonPiece, a manga-paced One Piece fan edit.">
 <title>About · CanonPiece</title>
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/styles.css?v=30">
+<link rel="preload" href="/fonts/zilla-slab-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css?v=31">
 </head>
 <body>
+<a class="skip-link" href="#about">Skip to content</a>
 <header class="masthead">
   <div class="masthead-inner">
     <a class="brand" href="/" aria-label="CanonPiece home">
@@ -29,20 +29,27 @@
 
 <main class="about">
   <div class="about-hero">
-    <img src="/romance-dawn.webp" alt="" width="1920" height="1080">
+    <img src="/romance-dawn.webp" alt="" width="1600" height="900" fetchpriority="high">
   </div>
-  <article class="about-sheet">
+  <article class="about-sheet" id="about" tabindex="-1">
     <p class="eyebrow">About the edit</p>
     <h1>What is CanonPiece?</h1>
     <p class="about-lead">CanonPiece is an independent fan edit of <cite>One Piece</cite>. The cuts follow the manga’s story more closely by trimming recaps, repeated shots and anime-only detours, while keeping the dialogue and moments that matter.</p>
-    <p>Instead of separate episodes, each arc plays as one continuous release. The East Blue releases start with Romance Dawn, followed by Orange Town, Syrup Village, the Gaimon Special and Baratie. After the timeskip, the Fish-Man Island Saga begins with Return to Sabaody. Whole Cake Island is released episode by episode instead, starting with chapter 823 (episodes 777 and 778). Most are in 720p; Syrup Village and Baratie are 540p, and Whole Cake Island is 1080p. All of them have Japanese audio with English subtitles. Romance Dawn opens with the reanimated version of Shanks and the straw hat from episode 878.</p>
+    <h2>The releases</h2>
+    <dl class="about-facts">
+      <div><dt>East Blue</dt><dd>Romance Dawn, Orange Town, Syrup Village, the Gaimon Special and Baratie. Each plays as one continuous release instead of separate episodes. Romance Dawn opens with the reanimated version of Shanks and the straw hat from episode 878.</dd></div>
+      <div><dt>Fish-Man Island</dt><dd>After the timeskip, the saga begins with Return to Sabaody.</dd></div>
+      <div><dt>Whole Cake Island</dt><dd>Released episode by episode instead, starting with chapter 823 (episodes 777 and 778).</dd></div>
+      <div><dt>Picture and sound</dt><dd>Most are in 720p; Syrup Village and Baratie are 540p, and Whole Cake Island is 1080p. All of them have Japanese audio with English subtitles.</dd></div>
+    </dl>
     <h2>Watching</h2>
-    <ul class="about-list">
-      <li><b>Your place is saved.</b> Each release remembers where you stopped on this device.</li>
-      <li><b>One release leads into the next.</b> Turn autoplay on or off under the player or in its settings.</li>
-      <li><b>Keyboard:</b> Space or K to play, J and L to skip 10 seconds, [ and ] to jump between chapters, F for fullscreen, T for wide mode, C for subtitles, M to mute. The full list is in the player’s settings.</li>
-    </ul>
-    <a class="btn btn-primary" href="/watch"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5.4v13.2a1.2 1.2 0 0 0 1.84 1l10.4-6.6a1.2 1.2 0 0 0 0-2L8.84 4.4A1.2 1.2 0 0 0 7 5.4Z"/></svg><span>Start watching</span></a>
+    <dl class="about-facts">
+      <div><dt>Your place is saved</dt><dd>Each release remembers where you stopped on this device.</dd></div>
+      <div><dt>Autoplay</dt><dd>One release leads into the next. Turn it on or off under the player or in its settings.</dd></div>
+      <div><dt>Keyboard</dt><dd><kbd>Space</kbd> or <kbd>K</kbd> to play, <kbd>J</kbd> and <kbd>L</kbd> to skip 10 seconds, <kbd>[</kbd> and <kbd>]</kbd> to jump between chapters, <kbd>S</kbd> to skip the intro, <kbd>F</kbd> for fullscreen, <kbd>T</kbd> for wide mode, <kbd>M</kbd> to mute. The full list is in the player’s settings.</dd></div>
+      <div><dt>Controller</dt><dd>With the player selected: <kbd>A</kbd> to play, <kbd>LB</kbd> and <kbd>RB</kbd> to skip 10 seconds, <kbd>Y</kbd> for fullscreen, <kbd>X</kbd> to mute.</dd></div>
+    </dl>
+    <a class="btn btn-primary btn-lg" href="/watch"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5.4v13.2a1.2 1.2 0 0 0 1.84 1l10.4-6.6a1.2 1.2 0 0 0 0-2L8.84 4.4A1.2 1.2 0 0 0 7 5.4Z"/></svg><span>Start watching</span></a>
   </article>
 </main>
 

@@ -7,20 +7,21 @@
 <meta name="description" content="CanonPiece: One Piece cut to the manga’s pace, one arc at a time.">
 <title>CanonPiece</title>
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/styles.css?v=30">
+<link rel="preload" href="/fonts/zilla-slab-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css?v=31">
 <script>
-  // Old links like /#orange-town go straight to that release on the watch page.
-  (function () {
-    var id = location.hash.slice(1);
-    if (/^(romance-dawn|orange-town|syrup-village(-part-[12])?|gaimon-special|baratie|return-to-sabaody)$/.test(id)) location.replace('/watch#' + id);
-  })();
+  // Returning visitors: wait for home.js to put Resume in the hero instead of flashing the first-visit one.
+  try { if (Object.keys(localStorage).some(k => /^anchorline:(dub|watched):/.test(k))) document.documentElement.className = 'returning'; } catch {}
 </script>
-<script type="module" src="/home.js?v=30"></script>
+<link rel="modulepreload" href="/catalog.js?v=31">
+<link rel="modulepreload" href="/cards.js?v=31">
+<link rel="modulepreload" href="/ui.js?v=31">
+<link rel="modulepreload" href="/watch-library.js?v=31">
+<script type="module" src="/home.js?v=31"></script>
 </head>
 <body class="home">
+<a class="skip-link" href="#saga">Skip to releases</a>
 <header class="masthead">
   <div class="masthead-inner">
     <a class="brand" href="/" aria-label="CanonPiece home">
@@ -39,27 +40,30 @@
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-inner">
       <div class="hero-copy">
-        <p class="eyebrow" id="hero-eyebrow">East Blue Saga</p>
+        <p class="eyebrow" id="hero-eyebrow">A manga-paced fan edit</p>
         <h1 class="hero-title" id="hero-title">One Piece, at the manga’s pace.</h1>
-        <p class="hero-lede" id="hero-lede">Every arc cut into one continuous release: no recaps, no filler detours, just the story.</p>
+        <p class="hero-lede" id="hero-lede">Recut to follow the manga: no recaps, no filler detours, just the story.</p>
         <div class="hero-resume" id="hero-resume" hidden>
           <div class="hero-resume-bar"><i></i></div>
           <span></span>
         </div>
         <div class="hero-actions">
-          <a class="btn btn-primary btn-lg" id="hero-cta" href="/watch"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5.4v13.2a1.2 1.2 0 0 0 1.84 1l10.4-6.6a1.2 1.2 0 0 0 0-2L8.84 4.4A1.2 1.2 0 0 0 7 5.4Z"/></svg><span>Start watching</span></a>
-          <a class="btn btn-ghost btn-lg" href="#saga">Browse releases</a>
+          <a class="btn btn-primary btn-lg" id="hero-cta" href="/watch?play#romance-dawn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5.4v13.2a1.2 1.2 0 0 0 1.84 1l10.4-6.6a1.2 1.2 0 0 0 0-2L8.84 4.4A1.2 1.2 0 0 0 7 5.4Z"/></svg><span>Start with Romance Dawn</span></a>
+          <a class="btn btn-ghost btn-lg" href="#saga">All releases</a>
         </div>
       </div>
-      <a class="hero-frame" id="hero-frame" href="/watch">
-        <img id="hero-image" src="/romance-dawn.webp" alt="" width="1920" height="1080">
-        <span class="hero-tag" id="hero-tag">No. 01</span>
-        <span class="hero-caption"><b id="hero-caption-title">Romance Dawn</b><span id="hero-caption-meta"></span></span>
-      </a>
+      <div class="hero-side">
+        <a class="hero-frame" id="hero-frame" href="/watch?play#romance-dawn" aria-label="Watch Romance Dawn">
+          <img id="hero-image" src="/poster.webp" alt="" width="1280" height="720" fetchpriority="high">
+          <span class="hero-tag" id="hero-tag">No. 01</span>
+          <span class="hero-caption"><b id="hero-caption-title">Romance Dawn</b><span id="hero-caption-meta">&nbsp;</span></span>
+        </a>
+        <div class="newest" id="newest"></div>
+      </div>
     </div>
   </section>
 
-  <section class="voyage" aria-labelledby="voyage-heading">
+  <nav class="voyage" aria-labelledby="voyage-heading">
     <div class="voyage-inner">
       <div class="voyage-head">
         <h2 id="voyage-heading">Your voyage</h2>
@@ -67,21 +71,16 @@
       </div>
       <ol class="route" id="route"></ol>
     </div>
-  </section>
+  </nav>
 
-  <section class="paper" id="saga" aria-label="Releases">
-    <div class="paper-inner">
-      <div id="sagas"></div>
-    </div>
+  <section class="paper" id="saga" aria-label="Releases" tabindex="-1">
+    <div class="paper-inner" id="sagas"></div>
   </section>
 
   <section class="pitch" aria-labelledby="pitch-heading">
     <div class="pitch-inner">
-      <h2 id="pitch-heading">One arc.<br>One sitting.</h2>
-      <div class="pitch-body">
-        <p>CanonPiece follows the manga more closely by trimming recaps, repeated shots and anime-only detours, while keeping the dialogue and moments that matter. Each arc plays straight through, and your place is saved as you go.</p>
-        <a class="quiet-link" href="/about">More about the edit <span aria-hidden="true">→</span></a>
-      </div>
+      <h2 id="pitch-heading">What gets cut</h2>
+      <p>Recaps, repeated shots and anime-only detours. The dialogue and moments that matter stay. <a href="/about">About the edit</a></p>
     </div>
   </section>
 </main>

@@ -6,6 +6,8 @@ const bucket = 'https://pub-7980573611334d78a20d72e29cfd7e4e.r2.dev/';
 //   thumbnails:  'https://…/thumbs.vtt'  — sprite .vtt for timeline hover previews
 //   introEnd:    seconds — shows a "Skip intro" button until then (S key)
 //   chapters:    [[seconds, 'Title'], …] — an 'Ending' chapter triggers the Up next card
+//   thumb:       'thumbs/<id>.webp' — 360px-high copy of `image` for lists and cards (falls back to `image`)
+//   focus:       '50% 0%' — which part of `image` to keep when it is cropped (CSS object-position)
 
 // Sagas in story order. `kicker` is the small line above each saga's heading.
 export const sagas = [
@@ -14,6 +16,7 @@ export const sagas = [
   { name: 'Whole Cake Island', title: 'Whole Cake Island', kicker: 'Into Big Mom’s territory' },
 ];
 
+// Releases in watch order. The last one is shown as the newest release on the home page.
 export const arcs = [
   {
     id: 'romance-dawn',
@@ -28,6 +31,7 @@ export const arcs = [
     resolution: '720p',
     description: 'Years after Shanks saved his life, Monkey D. Luffy sets out to sea to become King of the Pirates. He frees Koby from Alvida’s crew and recruits the pirate hunter Roronoa Zoro from a Marine base run by Captain Morgan. Opens with the reanimated Shanks flashback.',
     image: 'romance-dawn.webp',
+    thumb: 'thumbs/romance-dawn.webp',
     poster: 'poster.webp',
     source: bucket + 'CanonPiece_Romance_Dawn_English_Subbed.mp4',
     preview: false,
@@ -55,6 +59,8 @@ export const arcs = [
     resolution: '720p',
     description: 'Luffy and Zoro cross paths with Nami, a thief who only robs pirates, and land in a town held hostage by Buggy the Clown and his circus of pirates. Luffy meets the old mayor Boodle, Zoro takes on Cabaji, and Luffy settles things with Buggy’s Devil Fruit power.',
     image: 'orange-town.webp',
+    thumb: 'thumbs/orange-town.webp',
+    focus: '50% 0%',
     poster: 'orange-town.webp',
     source: bucket + 'CanonPiece_Orange_Town_English_Subbed.mp4',
     preview: false,
@@ -83,6 +89,8 @@ export const arcs = [
     duration: 10043.825458,
     description: 'On a quiet island, the crew meets Usopp, a village boy whose tall tales hide real courage. When a plot against the sickly heiress Kaya comes to light, Usopp and the Straw Hats stand against Captain Kuro and the Black Cat Pirates. The whole arc in one release.',
     image: 'syrup-village.webp',
+    thumb: 'thumbs/syrup-village.webp',
+    focus: '50% 15%',
     poster: 'syrup-village.webp',
     source: bucket + 'CanonPiece_Syrup_Village_English_Subbed.mp4',
     preview: false,
@@ -103,6 +111,8 @@ export const arcs = [
     duration: 1267.85,
     description: 'Heading for the Grand Line, the crew lands on an island of strange animals and meets Gaimon, a man who has been stuck in a treasure chest for twenty years.',
     image: 'gaimon-special.webp',
+    thumb: 'thumbs/gaimon-special.webp',
+    focus: '50% 100%',
     poster: 'gaimon-special.webp',
     source: bucket + 'Anchorline_Gaimon_Special_English_Subbed.mp4',
     preview: false,
@@ -123,6 +133,7 @@ export const arcs = [
     duration: 12626.161708,
     description: 'Looking for a cook, the crew sails into the Baratie, a floating restaurant run by fighting chefs. Luffy ends up working off a debt beside the sharp-tongued cook Sanji, just as Don Krieg’s starving pirate armada arrives. Zoro meets the swordsman he set out to find.',
     image: 'baratie.webp',
+    thumb: 'thumbs/baratie.webp',
     poster: 'baratie.webp',
     source: bucket + 'CanonPiece_Baratie_English_Subbed.mp4',
     preview: false,
@@ -143,6 +154,7 @@ export const arcs = [
     duration: 5857.483125,
     description: 'Two years after they were scattered, the Straw Hats keep their promise and regroup on the Sabaody Archipelago. A crew of impostors led by Demaro Black is recruiting under their name, the Marines close in, and the crew shows what two years of training did before diving toward Fish-Man Island.',
     image: 'return-to-sabaody.webp',
+    thumb: 'thumbs/return-to-sabaody.webp',
     poster: 'return-to-sabaody.webp',
     source: bucket + 'CanonPiece_Return_to_Sabaody_English_Subbed.mp4',
     preview: false,
@@ -163,6 +175,8 @@ export const arcs = [
     duration: 996.829,
     description: 'Royals from fifty nations set out for the Reverie: Vivi from Alabasta, Dalton from the Sakura Kingdom, Rebecca from Dressrosa and a nervous Shirahoshi from Fish-Man Island. On the Sunny, Luffy’s team heads for Big Mom’s territory with one passenger nobody expected.',
     image: 'whole-cake-island.webp',
+    thumb: 'thumbs/whole-cake-island-01.webp',
+    focus: '50% 20%',
     poster: 'whole-cake-island.webp',
     source: bucket + 'CanonPiece_Whole_Cake_Island_01.mp4',
     preview: false,
