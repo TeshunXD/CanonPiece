@@ -1,5 +1,5 @@
-import { format, icons } from './player.js?v=29';
-import { getProgress, isWatched } from './watch-library.js?v=29';
+import { format, icons } from './player.js?v=30';
+import { getProgress, isWatched } from './watch-library.js?v=30';
 
 export const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 

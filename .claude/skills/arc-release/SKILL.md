@@ -103,3 +103,7 @@ One Pace's own runtime includes about 2 minutes of title and credits per part; t
 - Encoder speed vs size, measured here on a motion-heavy 32 s 1080p sample (4 cores): x264 medium 24-37 fps, SVT-AV1
   preset 8 22 fps, preset 5 ~8 fps. x264 at ~300 kbps (the 40 MB range for 11 min) is visibly blocky at 1080p; AV1 preset 8
   CRF 50 is clean at ~840 kbps. Use preset 8 for drafts/previews and never run two encodes at once.
+- A chapter can be split over two episodes with the scenes reordered: Whole Cake Island 01 follows ch. 823's order by weaving
+  ep 778 scenes into the middle of ep 777 (SEGS rows carry the episode; `encode_wci01.py` caches pieces per cut).
+- Dialogue may run over the "To be continued" card: hold the last story frame under it (HOLD) and never leave the card in.
+  Look at the last seconds of every render. Also look for leftovers of dissolves (globe, titles) at the first frames of a shot.
