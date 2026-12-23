@@ -60,7 +60,7 @@ there is "mid-shot"), deliberate freeze trims ("inside a still hold"), music run
    (2002 samples/frame), AAC priming removed, no edit lists. verify must report worst error ≤ 3 ms.
 9. **Ship:** copy to `dist/`, update `catalog.js` (duration from frame counts, chapters, introEnd, runtime),
    rebuild `dist/canonpiece.zip`, commit scripts under `tools/<arc>/`, push, send both files. After the owner
-   uploads to R2, compare size + a few byte ranges with the local file.
+   adds it on the Storage page (or copies it into the videos folder), check that it plays.
 
 ## Finding One Pace's cuts (Syrup Village)
 One Pace's subtitles use the same English translation as these episodes, and subtitlecat.com has them

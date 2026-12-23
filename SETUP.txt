@@ -1,0 +1,24 @@
+CANONPIECE - SETTING UP YOUR OWN STORAGE
+
+You need a computer that stays on while you watch, and a drive with room (1 TB or more for the full limit).
+
+1. Install Node.js (the LTS version, 20 or newer) from https://nodejs.org
+2. Unzip this folder.
+3. To use a big or external drive: open start-windows.bat (or start-mac-linux.command) in a text editor and
+   follow the note at the top. Otherwise videos go in the "videos" folder here.
+4. Open start-windows.bat (or start-mac-linux.command). Go to the address it prints.
+   If Windows asks, allow access on Private networks only.
+5. Put your videos in: use the Storage page, or copy files straight into the videos folder.
+
+The current releases play when these files are there, with exactly these names:
+   CanonPiece_Romance_Dawn_English_Subbed.mp4
+   CanonPiece_Orange_Town_English_Subbed.mp4
+   CanonPiece_Syrup_Village_English_Subbed.mp4
+   Anchorline_Gaimon_Special_English_Subbed.mp4
+   CanonPiece_Baratie_English_Subbed.mp4
+   CanonPiece_Return_to_Sabaody_English_Subbed.mp4
+   CanonPiece_Whole_Cake_Island_01.mp4
+HLS releases from tools/build-arc.sh go in videos/hls/<release-id>/.
+
+There is no login. Anyone on your home network can watch, upload and delete. The internet is refused.
+The limit is 1000 GB; change it with STORAGE_LIMIT_GB. Keep a second copy of anything you can't replace.

@@ -25,4 +25,6 @@
 .notice { min-height: 24px; color: var(--straw); }
 .files-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-top: 20px; }
 .files-head input { min-height: 44px; width: min(280px, 100%); padding: 0 12px; font: inherit; color: var(--text); background: var(--ink-2); border: 1px solid #4a5460; border-radius: 4px; }
-.storage form { margin-top: 32px; }
+.storage dialog { width: min(1100px, 94vw); max-width: none; padding: 16px; background: var(--ink-2); color: var(--text); border: 1px solid var(--rule); border-radius: 4px; }
+.storage dialog::backdrop { background: rgb(0 0 0 / .8); }
+.storage dialog video { display: block; width: 100%; max-height: 76vh; margin-bottom: 12px; background: #000; }

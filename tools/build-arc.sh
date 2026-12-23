@@ -97,8 +97,8 @@ rm -f "$LIST"
 cat <<EOF
 
 Done → $OUT
-1. Upload the folder to the R2 bucket under the key prefix hls/$ARC/
-   (e.g. rclone copy $OUT r2:anchorline-media/hls/$ARC). The site's worker then serves it at /media/hls/$ARC/…
+1. Copy the folder into the site's videos folder as hls/$ARC/
+   server.mjs then serves it at /media/hls/$ARC/…
 2. Add to the release in catalog.js:
 
    hls: '/media/hls/$ARC/master.m3u8',

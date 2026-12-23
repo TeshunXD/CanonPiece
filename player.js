@@ -1,5 +1,5 @@
-import { format, icons, press } from './ui.js?v=34';
-import { getProgress, saveProgress, clearProgress, markWatched, markLastPlayed, prefs } from './watch-library.js?v=34';
+import { format, icons, press } from './ui.js?v=35';
+import { getProgress, saveProgress, clearProgress, markWatched, markLastPlayed, prefs } from './watch-library.js?v=35';
 
 // hls.js is only fetched when a release is actually served as HLS (.m3u8) and the
 // browser can't play HLS natively (everything except Safari/iOS).
@@ -498,8 +498,8 @@ export function createPlayer(root, hooks = {}) {
     previewImg.style.backgroundSize = '';
     preview.classList.toggle('has-image', Boolean(arc.preview));
     if (arc.thumbnails) loadThumbs(arc.thumbnails);
-    // HLS first when the release has it, then the same-origin MP4 route, then the bucket.
-    sources = [arc.hls, `/media/${arc.id}-sub.mp4`, arc.source].filter(Boolean);
+    // HLS first when the release has it, then the MP4.
+    sources = [arc.hls, arc.source].filter(Boolean);
     sourceIndex = 0;
     const saved = getProgress(arc.id);
     resumeAt = saved > 5 && saved < arc.duration - 8 ? saved : 0;

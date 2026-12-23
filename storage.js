@@ -20,7 +20,6 @@ const uploadURL = (params) => `/api/upload?${new URLSearchParams(params)}`;
 
 async function call(url, options) {
   const response = await fetch(url, options);
-  if (response.status === 401) { location.href = '/login?next=/storage'; throw new Error('Sign in again.'); }
   const data = await response.json().catch(() => ({}));
   if (!response.ok) throw Object.assign(new Error(data.error || 'Something went wrong. Try again.'), { status: response.status });
   return data;
@@ -30,7 +29,7 @@ function draw() {
   const find = $('search').value.trim().toLowerCase();
   const shown = files.filter((f) => f.key.toLowerCase().includes(find));
   $('files').replaceChildren(...shown.map((f) => {
-    const url = `/media/file/${encodeURIComponent(f.key)}`;
+    const url = `/media/${f.key.split('/').map(encodeURIComponent).join('/')}`;
     const remove = el('button', { type: 'button', className: 'delete', textContent: 'Delete' });
     remove.setAttribute('aria-label', `Delete ${f.key}`);
     remove.onclick = async () => {
@@ -45,7 +44,7 @@ function draw() {
       el('span', { className: 'file-name', textContent: f.key }),
       el('span', { className: 'file-meta', textContent: `${size(f.size)} · ${new Date(f.uploaded).toLocaleDateString()}` }),
       el('span', { className: 'file-actions' },
-        el('a', { href: url, target: '_blank', textContent: 'Open' }),
+        ...(/\.(mp4|m4v|webm|mov|mkv)$/i.test(f.key) ? [el('button', { type: 'button', textContent: 'Play', onclick: () => play(url) })] : []),
         el('a', { href: `${url}?download`, textContent: 'Download' }), remove));
   }));
   if (!shown.length) $('files').append(el('li', { className: 'file-meta', textContent: find ? 'No files match that search.' : 'No files yet. Upload one above.' }));
@@ -56,7 +55,7 @@ async function load() {
     const data = await call('/api/files');
     files = data.files.sort((a, b) => new Date(b.uploaded) - new Date(a.uploaded));
     $('used').textContent = `${size(data.used)} used`;
-    $('left').textContent = `of ${size(data.limit)}, ${size(Math.max(0, data.limit - data.used))} left`;
+    $('left').textContent = `of ${size(data.limit)}, ${size(data.left)} left${data.left < data.limit - data.used ? ' on this drive' : ''}`;
     $('meter').value = data.used / data.limit;
     draw();
   } catch (error) {
@@ -65,8 +64,21 @@ async function load() {
   }
 }
 
+function play(url) {
+  const video = $('player').querySelector('video');
+  video.src = url;
+  $('player').showModal();
+  video.play().catch(() => {});
+}
+$('player').querySelector('button').onclick = () => $('player').close();
+$('player').onclose = () => {
+  const video = $('player').querySelector('video');
+  video.removeAttribute('src');
+  video.load();
+};
+
 // XMLHttpRequest, because fetch can't report upload progress.
-const sendPart = (url, blob, signal, onProgress) => new Promise((resolve, reject) => {
+const sendChunk = (url, blob, signal, onProgress) => new Promise((resolve, reject) => {
   const xhr = new XMLHttpRequest();
   const stop = () => xhr.abort();
   signal.addEventListener('abort', stop, { once: true });
@@ -74,59 +86,56 @@ const sendPart = (url, blob, signal, onProgress) => new Promise((resolve, reject
   xhr.upload.onprogress = (e) => onProgress(e.loaded);
   xhr.onloadend = () => {
     signal.removeEventListener('abort', stop);
-    if (xhr.status === 200) resolve(JSON.parse(xhr.responseText));
-    else reject(new Error(xhr.status === 401 ? 'Sign in again.' : 'The connection dropped.'));
+    if (xhr.status === 200) resolve(JSON.parse(xhr.responseText).offset);
+    else reject(new Error('The connection dropped. Choose the file again to continue.'));
   };
   xhr.send(blob);
 });
 
-async function upload(file, row, bar, state, signal) {
-  const key = file.name;
-  let started;
-  try {
-    started = await call(uploadURL({ key, size: file.size }), { method: 'POST' });
-  } catch (error) {
-    if (error.status !== 409) throw error;
-    if (!confirm(`“${key}” already exists. Replace it?`)) throw new Error('Skipped. That file already exists.');
-    started = await call(uploadURL({ key, size: file.size, replace: 1 }), { method: 'POST' });
-  }
-  const { id, partSize } = started;
-  const count = Math.ceil(file.size / partSize);
-  const sent = new Array(count).fill(0);
-  const parts = new Array(count);
-  let next = 0;
-  const failure = new AbortController();
-  const stop = AbortSignal.any([signal, failure.signal]);
-  const worker = async () => {
-    while (next < count) {
-      const i = next++;
-      const blob = file.slice(i * partSize, (i + 1) * partSize);
-      for (let attempt = 0; ; attempt += 1) {
-        stop.throwIfAborted();
-        try {
-          parts[i] = await sendPart(uploadURL({ key, id, part: i + 1 }), blob, stop, (n) => {
-            sent[i] = n;
-            const done = Math.min(1, sent.reduce((a, b) => a + b, 0) / file.size);
-            bar.value = done;
-            state.textContent = `${Math.floor(done * 100)}% of ${size(file.size)}`;
-          });
-          break;
-        } catch (error) {
-          if (stop.aborted || attempt >= 5) throw error;
-          await new Promise((r) => setTimeout(r, 1000 * 2 ** attempt));
-        }
-      }
+async function upload(file, bar, state, signal) {
+  const id = { key: file.name, size: file.size, stamp: file.lastModified };
+  // The server says how much it already has, so a dropped upload carries on from there.
+  const ask = async () => {
+    try { return await call(uploadURL(id)); } catch (error) {
+      if (error.status !== 409) throw error;
+      if (!confirm(`“${file.name}” already exists. Replace it?`)) throw new Error('Skipped. That file already exists.');
+      id.replace = 1;
+      return call(uploadURL(id));
     }
   };
-  try {
-    await Promise.all([worker(), worker(), worker()].map((p) => p.catch((e) => { failure.abort(); throw e; })));
+  let { offset, chunk } = await ask();
+  let failures = 0;
+  while (offset < file.size) {
     signal.throwIfAborted();
-    state.textContent = 'Finishing…';
-    await call(uploadURL({ key, id }), { method: 'PATCH', body: JSON.stringify({ parts }) });
-  } catch (error) {
-    await fetch(uploadURL({ key, id }), { method: 'DELETE' }).catch(() => {});
-    throw error;
+    try {
+      const from = offset;
+      offset = await sendChunk(uploadURL({ ...id, offset }), file.slice(offset, offset + chunk), signal, (n) => {
+        const done = Math.min(1, (from + n) / file.size);
+        bar.value = done;
+        state.textContent = `${Math.floor(done * 100)}% of ${size(file.size)}`;
+      });
+      failures = 0;
+    } catch (error) {
+      if (signal.aborted) break;
+      for (;;) {
+        failures += 1;
+        if (failures > 6) throw error;
+        state.textContent = 'Reconnecting…';
+        await new Promise((r) => setTimeout(r, 1000 * failures));
+        try { ({ offset } = await ask()); break; } catch (e) { if (e.status && e.status !== 423) throw e; }
+      }
+    }
   }
+  if (signal.aborted) {
+    // The server may need a moment to notice the closed connection.
+    for (let i = 0; i < 5; i += 1) {
+      const response = await fetch(uploadURL(id), { method: 'DELETE' }).catch(() => null);
+      if (response?.ok) break;
+      await new Promise((r) => setTimeout(r, 500));
+    }
+    signal.throwIfAborted();
+  }
+  await call(uploadURL(id), { method: 'POST' });
 }
 
 function add(list) {
@@ -143,7 +152,7 @@ function add(list) {
     queue = queue.then(async () => {
       try {
         control.signal.throwIfAborted();
-        await upload(file, row, bar, state, control.signal);
+        await upload(file, bar, state, control.signal);
         row.remove();
         say(`Uploaded ${file.name}`);
       } catch (error) {

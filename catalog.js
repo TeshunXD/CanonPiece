@@ -1,4 +1,4 @@
-const bucket = '/media/file/'; // private: served by _worker.js after login
+const videos = '/media/'; // the videos folder, served by server.mjs
 
 // Optional per-release fields the player understands:
 //   hls:         '/media/hls/<id>/master.m3u8' — played first when present (quality menu)
@@ -33,7 +33,7 @@ export const arcs = [
     image: 'romance-dawn.webp',
     thumb: 'thumbs/romance-dawn.webp',
     poster: 'poster.webp',
-    source: bucket + 'CanonPiece_Romance_Dawn_English_Subbed.mp4',
+    source: videos + 'CanonPiece_Romance_Dawn_English_Subbed.mp4',
     preview: false,
     introEnd: 111.028,
     duration: 4545.29075,
@@ -62,7 +62,7 @@ export const arcs = [
     thumb: 'thumbs/orange-town.webp',
     focus: '50% 0%',
     poster: 'orange-town.webp',
-    source: bucket + 'CanonPiece_Orange_Town_English_Subbed.mp4',
+    source: videos + 'CanonPiece_Orange_Town_English_Subbed.mp4',
     preview: false,
     introEnd: 111.028,
     duration: 5323.443125,
@@ -92,7 +92,7 @@ export const arcs = [
     thumb: 'thumbs/syrup-village.webp',
     focus: '50% 15%',
     poster: 'syrup-village.webp',
-    source: bucket + 'CanonPiece_Syrup_Village_English_Subbed.mp4',
+    source: videos + 'CanonPiece_Syrup_Village_English_Subbed.mp4',
     preview: false,
     introEnd: 111.028,
     chapters: [[0, 'Opening'], [111.028, 'The Honorable Liar? Captain Usopp!'], [1272.021, 'The Weirdest Guy Ever! Jango the Hypnotist!'], [2421.502, 'Expose the Plot! Pirate Butler, Captain Kuro!'], [3317.689, 'Clash with the Black Cat Pirates! The Great Battle on the Slope!'], [4410.489, 'The Terrifying Duo! Meowban Brothers vs. Zoro!'], [5490.986, 'Luffy Back in Action! Miss Kaya’s Determination!'], [6659.57, 'Beat Kuro! Usopp the Man’s Tearful Resolve!'], [7816.934, 'Protect Kaya! The Usopp Pirates’ Great Efforts!'], [8849.883, 'Anger Explosion! Kuro vs. Luffy! How It Ends!']],
@@ -114,7 +114,7 @@ export const arcs = [
     thumb: 'thumbs/gaimon-special.webp',
     focus: '50% 100%',
     poster: 'gaimon-special.webp',
-    source: bucket + 'Anchorline_Gaimon_Special_English_Subbed.mp4',
+    source: videos + 'Anchorline_Gaimon_Special_English_Subbed.mp4',
     preview: false,
     introEnd: 0,
     chapters: [[0, 'The crew’s flag'], [94.344, 'Island of rare animals'], [509.259, 'Gaimon'], [1196.445, 'Ending']],
@@ -135,7 +135,7 @@ export const arcs = [
     image: 'baratie.webp',
     thumb: 'thumbs/baratie.webp',
     poster: 'baratie.webp',
-    source: bucket + 'CanonPiece_Baratie_English_Subbed.mp4',
+    source: videos + 'CanonPiece_Baratie_English_Subbed.mp4',
     preview: false,
     introEnd: 0,
     chapters: [],
@@ -156,7 +156,7 @@ export const arcs = [
     image: 'return-to-sabaody.webp',
     thumb: 'thumbs/return-to-sabaody.webp',
     poster: 'return-to-sabaody.webp',
-    source: bucket + 'CanonPiece_Return_to_Sabaody_English_Subbed.mp4',
+    source: videos + 'CanonPiece_Return_to_Sabaody_English_Subbed.mp4',
     preview: false,
     introEnd: 0,
     chapters: [],
@@ -178,7 +178,7 @@ export const arcs = [
     thumb: 'thumbs/whole-cake-island-01.webp',
     focus: '50% 20%',
     poster: 'whole-cake-island.webp',
-    source: bucket + 'CanonPiece_Whole_Cake_Island_01.mp4',
+    source: videos + 'CanonPiece_Whole_Cake_Island_01.mp4',
     preview: false,
     introEnd: 164.998,
     chapters: [[0, 'Opening'], [164.998, 'Vivi leaves Alabasta'], [390.432, 'Loguetown'], [439.856, 'The Reverie'], [517.934, 'Wapol and the Sakura Kingdom'], [583.333, 'Dressrosa and Prodence'], [619.077, 'Ryugu Kingdom'], [709.042, 'Aboard the Sunny'], [788.371, 'Carrot'], [967.967, 'Baltigo'], [1133.924, 'Fire in the kitchen'], [1242.45, 'Zou'], [1315.94, 'Kaido'], [1588.587, 'Luffy’s curry'], [1695.235, 'Sanji and Tamago'], [1887.386, 'Pudding’s photo'], [1952.492, 'Sora and Germa 66'], [2053.635, 'Sanji’s room'], [2284.282, 'Heat on the Sunny'], [2453.868, 'The poison fish'], [2607.104, 'Luffy is dying'], [2746.953, 'Cotton candy snow'], [2842.923, 'Germa 66 arrives'], [2901.232, 'Yonji'], [3135.215, 'Reiju'], [3252.332, 'The Vinsmoke family'], [3433.93, 'Poison Pink'], [3532.32, 'Sanji’s bounty'], [3663.91, 'An uneasy deal'], [3747.035, 'Jimbei']],

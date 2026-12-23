@@ -9,9 +9,9 @@
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/zilla-slab-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=34">
-<link rel="stylesheet" href="/storage.css?v=34">
-<script type="module" src="/storage.js?v=34"></script>
+<link rel="stylesheet" href="/styles.css?v=35">
+<link rel="stylesheet" href="/storage.css?v=35">
+<script type="module" src="/storage.js?v=35"></script>
 </head>
 <body>
 <a class="skip-link" href="#storage">Skip to content</a>
@@ -39,7 +39,7 @@
   <label class="drop" id="drop">
     <input type="file" id="pick" multiple>
     <strong>Choose files to upload</strong>
-    <span>or drop them here. Keep this page open until they finish.</span>
+    <span>or drop them here. Interrupted uploads continue if you choose the same file again.</span>
   </label>
   <ul class="uploads" id="uploads"></ul>
   <p class="notice" id="notice" role="status"></p>
@@ -48,7 +48,7 @@
     <input type="search" id="search" placeholder="Search files" aria-label="Search files">
   </div>
   <ul class="files" id="files"></ul>
-  <form method="post" action="/logout"><button class="btn btn-ghost">Sign out</button></form>
+  <dialog id="player" aria-label="Video"><video controls playsinline></video><button type="button" class="btn btn-ghost">Close</button></dialog>
 </main>
 
 <footer class="site-foot">
