@@ -2,17 +2,16 @@
 and where the sound sits in each segment (0 ms = exactly the planned position)."""
 import subprocess, sys, numpy as np
 from concurrent.futures import ThreadPoolExecutor
-from build_wci01 import SEGS, SRCS, W, LATE, FR, HOLD, starts
+from build_wci01 import SEGS, SRCS, W, LATE, FR, starts
 OUT = sys.argv[1]; V = 'crop=iw:ih*0.6:0:ih*0.15,scale=48:16:flags=area,format=gray'
 rd = lambda x: np.frombuffer(x, np.uint8).reshape(-1, 768).astype(np.int16)
 def snd(f): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-map', '0:a:0', '-ac', '1', '-ar', '48000', '-f', 'f32le', '-'], capture_output=True).stdout, np.float32)
 with ThreadPoolExecutor(4) as ex:
     o = ex.submit(lambda: rd(subprocess.run(['ffmpeg', '-v', 'error', '-i', OUT, '-map', '0:v:0', '-vf', V, '-fps_mode', 'passthrough', '-f', 'rawvideo', '-'], capture_output=True).stdout))
     X = {e: ex.submit(snd, f) for e, f in SRCS.items()}; xo = ex.submit(snd, OUT).result(); X = {e: x.result() for e, x in X.items()}; o = o.result()
-S = {777: rd(open(f'{W}/src.raw', 'rb').read()), **{e: rd(open(f'{W}/src{e}.raw', 'rb').read()) for e in (778, 779, 783)}}   # same filter V, decoded from frame 0
+S = {777: rd(open(f'{W}/src.raw', 'rb').read()), **{e: rd(open(f'{W}/src{e}.raw', 'rb').read()) for e in (778, 779, 783, 784, 785)}}   # same filter V, decoded from frame 0
 bad = len(o) != FR; print('frames', len(o), 'expected', FR); cut = lambda f: np.abs(o[f] - o[f - 1]).mean()
 for (ep, a, b, l, pre, post), pos in zip(SEGS, starts()):
-    if ep == HOLD[0] and b > HOLD[1]: b = HOLD[1] + 1
     n = b - a; s = S[ep]; e = {k: np.abs(o[pos+8:pos+n-8] - s[a+8+k:a+n-8+k]).mean() for k in range(-3, 4)}; k = min(e, key=e.get); lag = []
     for f in (.2, .5, .75):
         q = int(n * f); m = min(96000, (n - q - 20) * 2002); x = xo[(pos+q)*2002:][:m]; y = X[ep][int((a+q)*2002 + LATE[ep]*48000) - 9600:][:m + 19200]; N = 1 << 18
