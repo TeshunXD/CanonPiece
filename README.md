@@ -9,6 +9,7 @@ with a small worker (`_worker.js`) that streams videos from R2. No build step.
 - `cards.js` — release helpers · `ui.js` — icons, time format, arrow-key navigation · `watch-library.js` — saved progress and settings
 - `fonts/` — self-hosted fonts · `thumbs/` — small copies of the release art · `_headers` — font caching
 - `tools/build-arc.sh` — joins episode files into one HLS release with chapters, subtitles and preview thumbnails
+- `storage.html` + `storage.js` + `storage.css` — private file storage (1 TB limit) · login and storage API are in `_worker.js`
 - `DEPLOY.txt` — how to deploy
 
 ## Player
@@ -25,5 +26,5 @@ Make its small picture from the full-size one: `ffmpeg -i <image>.webp -vf scale
 The release notes in `about.html` are written by hand.
 
 ## Run locally
-`python3 -m http.server` works for the pages; `/media/…` routes need `npx wrangler pages dev .` to run the worker.
-Bump `?v=33` in the HTML/JS imports when you change files so browsers pick up the new version.
+`python3 -m http.server` works for the pages; `/media/…` routes and `/storage` need `npx wrangler pages dev . --r2 MEDIA --binding SITE_PASSWORD=local-test-password`.
+Bump `?v=34` in the HTML/JS imports when you change files so browsers pick up the new version.

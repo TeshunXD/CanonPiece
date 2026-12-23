@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0e12">
+<meta name="description" content="Private file storage.">
+<title>Storage · CanonPiece</title>
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/zilla-slab-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css?v=34">
+<link rel="stylesheet" href="/storage.css?v=34">
+<script type="module" src="/storage.js?v=34"></script>
+</head>
+<body>
+<a class="skip-link" href="#storage">Skip to content</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="brand" href="/" aria-label="CanonPiece home">
+      <img src="/mark.svg" alt="" width="34" height="34">
+      <span class="brand-name">Canon<span>Piece</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/watch">Watch</a>
+      <a href="/about">About</a>
+      <a href="/storage" aria-current="page">Storage</a>
+    </nav>
+  </div>
+</header>
+
+<main class="storage" id="storage" tabindex="-1">
+  <h1>Storage</h1>
+  <section class="usage" aria-label="Space used">
+    <p><strong id="used">Loading…</strong> <span id="left"></span></p>
+    <progress id="meter" max="1" value="0" aria-label="Space used"></progress>
+  </section>
+  <label class="drop" id="drop">
+    <input type="file" id="pick" multiple>
+    <strong>Choose files to upload</strong>
+    <span>or drop them here. Keep this page open until they finish.</span>
+  </label>
+  <ul class="uploads" id="uploads"></ul>
+  <p class="notice" id="notice" role="status"></p>
+  <div class="files-head">
+    <h2>Files</h2>
+    <input type="search" id="search" placeholder="Search files" aria-label="Search files">
+  </div>
+  <ul class="files" id="files"></ul>
+  <form method="post" action="/logout"><button class="btn btn-ghost">Sign out</button></form>
+</main>
+
+<footer class="site-foot">
+  <div class="site-foot-inner">
+    <span class="brand-name small">Canon<span>Piece</span></span>
+    <p>An independent fan edit for private viewing. <cite>One Piece</cite> belongs to Eiichiro Oda, Shueisha and Toei Animation.</p>
+  </div>
+</footer>
+</body>
+</html>

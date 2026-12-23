@@ -1,0 +1,28 @@
+.storage { max-width: 960px; margin: 0 auto; padding: 32px var(--gutter) 56px; }
+.storage h1, .storage h2 { font-family: var(--serif); line-height: 1.15; margin: 0; }
+.storage h1 { font-size: 36px; }
+.storage h2 { font-size: 24px; }
+.usage p { margin: 16px 0 8px; color: var(--soft); }
+.usage strong { color: var(--text); font-size: 20px; }
+.storage progress { display: block; width: 100%; height: 8px; border: 0; border-radius: 4px; overflow: hidden; background: var(--ink-3); accent-color: var(--red); }
+.storage progress::-webkit-progress-bar { background: var(--ink-3); }
+.storage progress::-webkit-progress-value { background: var(--red); }
+.storage progress::-moz-progress-bar { background: var(--red); }
+.drop { position: relative; display: block; margin: 28px 0 12px; padding: 28px 20px; border: 2px dashed #4a5460; border-radius: 4px; text-align: center; cursor: pointer; }
+.drop input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.drop strong, .drop span { display: block; }
+.drop span { color: var(--muted); }
+.drop:hover, .drop.over { border-color: var(--straw); }
+.drop:focus-within { outline: 3px solid var(--focus); outline-offset: 3px; }
+.uploads, .files { list-style: none; margin: 0; padding: 0; }
+.uploads li, .files li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+.uploads progress { flex-basis: 100%; }
+.file-name { flex: 1 1 300px; min-width: 0; overflow-wrap: anywhere; font-weight: 600; }
+.file-meta { color: var(--muted); font-variant-numeric: tabular-nums; }
+.file-actions { display: flex; gap: 18px; }
+.file-actions a, .file-actions button, .uploads button { min-height: 44px; display: inline-flex; align-items: center; color: var(--straw); text-decoration: underline; text-underline-offset: 3px; }
+.file-actions .delete { color: var(--red-hi); }
+.notice { min-height: 24px; color: var(--straw); }
+.files-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-top: 20px; }
+.files-head input { min-height: 44px; width: min(280px, 100%); padding: 0 12px; font: inherit; color: var(--text); background: var(--ink-2); border: 1px solid #4a5460; border-radius: 4px; }
+.storage form { margin-top: 32px; }

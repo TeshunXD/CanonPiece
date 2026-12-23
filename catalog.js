@@ -1,4 +1,4 @@
-const bucket = 'https://pub-7980573611334d78a20d72e29cfd7e4e.r2.dev/';
+const bucket = '/media/file/'; // private: served by _worker.js after login
 
 // Optional per-release fields the player understands:
 //   hls:         '/media/hls/<id>/master.m3u8' — played first when present (quality menu)
