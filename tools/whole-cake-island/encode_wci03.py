@@ -5,13 +5,14 @@ import os, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 from build_wci03 import SEGS, SRCS, SUBS, FONTS, CARD, CREDIT, W, FD
 OUT = f'{W}/CanonPiece_Whole_Cake_Island_03.mp4'
+BETTER = {(798, 24097): 53, (793, 22937): 55}   # fast fights against open sky: CRF 60 left visible blocks there
 def piece(s):
     ep, a, b, last = s; f = f'{W}/p{ep}_{a}_{b}.ivf'
     if not os.path.exists(f):
         n = b - a; tail = f',fade=t=out:s={n-28}:n=26' if last else ''
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-threads', '2', '-i', SRCS[ep], '-map', '0:v:0', '-frames:v', str(n), '-vf',
             f"select='between(n,{a},{b-1})',setpts=(N+{a+1})*1001/24000/TB,subtitles={SUBS[ep][0]}:fontsdir={FONTS},setpts=N*1001/24000/TB{',' + CREDIT.replace(f'gte(n,{CARD[1]})', f'gte(n,{CARD[1]-a})').rstrip(',') if last else ''}{tail},format=yuv420p10le",
-            '-r', '24000/1001', '-c:v', 'libsvtav1', '-preset', '8', '-crf', '60', '-g', '240', '-svtav1-params', 'tune=0', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-color_range', 'tv', f + '.part.ivf'], check=True, stderr=subprocess.DEVNULL)
+            '-r', '24000/1001', '-c:v', 'libsvtav1', '-preset', '8', '-crf', str(BETTER.get((ep, a), 60)), '-g', '240', '-svtav1-params', 'tune=0', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-color_range', 'tv', f + '.part.ivf'], check=True, stderr=subprocess.DEVNULL)
         os.rename(f + '.part.ivf', f)
     print('done', f, flush=True); return f
 jobs = [(ep, a, b, i == len(SEGS) - 1) for i, (ep, a, b, *_) in enumerate(SEGS)]
