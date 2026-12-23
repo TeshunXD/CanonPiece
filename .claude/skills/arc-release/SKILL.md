@@ -83,6 +83,19 @@ The owner heard three misses in 01, all where loud music was chopped or burst in
 - Render only the sound first and run `tools/whole-cake-island/joinscore.py MODULE FILE`; fix, then encode the picture.
 - Name captions go to the top; speech under a Japanese name plate goes below the plate.
 
+## Pacing pass (required before any encode)
+Being in the manga is not enough: the anime stretches one panel into ten seconds. The owner rejected WCI 03 at 1:48:40 for this; the target is
+**tighter than One Pace over the same chapters**, not equal to it.
+1. **Measure against One Pace.** Get its version of the chapters, make 48x16 gray fingerprints and match them to the sources (`tools/pacing/`, steps 1 and 2).
+   Compare runtimes with openings and endings removed.
+2. **Cut what they drop**, inside scenes too. One Pace also reorders scenes, so the matcher reports moved ones as dropped (it did for Zeff's hands,
+   Leave or Life, and Pound the ex-husband). Check every drop over 20 s, and any with dialogue, against the manga pages before accepting it.
+3. **List every wordless stretch over about 4 s** (step 4) and look at the contact sheets. Drop stares, reaction rows, scenery pans, repeated running and
+   crowd shots. Keep impacts, reveals, entrances and the shot a later line refers to.
+4. **Cut whole shots**, never through a spoken line. Skip a trim under about 2.6 s if the music jumps there: it costs more than it gains.
+5. **Let music ring out** under the next shot where nobody speaks (steps 5 and 6), then run joinscore.
+6. Tell the owner the new runtime next to One Pace's before encoding. Scores and stills can't feel drag: ask for timestamps and treat them as the final word.
+
 ## Pitfalls already hit
 - Aligning jpn to the English track instead of the picture moved the opening sound the wrong way (RD).
 - Clips cut at non-frame-aligned times start a frame late on MP4s with negative CTS: snap to the frame grid.
