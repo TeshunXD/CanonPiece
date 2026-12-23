@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# AV1 (SVT, 10-bit 1080p, constant quality) + Opus. CRF 26-38 were indistinguishable from the source by eye
-# (SSIM .9950-.9926); 36 is the small end with a little margin. Encoded in parallel pieces that meet on shot changes.
+# AV1 (SVT preset 8, 10-bit 1080p, CRF 50) + Opus: ~12 min and ~65 MB; the owner chose fast + small.
+# For the slow high-quality version (V2, 99 MB) use PRESET=5 CRF=36. Pieces meet on shot changes.
 set -euo pipefail
-cd /home/user/work/wci; OUT=CanonPiece_Whole_Cake_Island_01_English_Subbed_V2.mp4
+cd /home/user/work/wci; OUT=CanonPiece_Whole_Cake_Island_01_English_Subbed_V3.mp4
 piece() { # name, first frame, end frame
   ffmpeg -hide_banner -v error -stats -y -ss "$(python3 -c "print(max(0,($2-.5)*1001/24000))")" -i master.mkv -frames:v $(($3-$2)) \
-    -vf "setpts=N*1001/24000/TB,format=yuv420p10le" -r 24000/1001 -c:v libsvtav1 -preset 5 -crf "${CRF:-36}" -g 240 -svtav1-params tune=0 \
+    -vf "setpts=N*1001/24000/TB,format=yuv420p10le" -r 24000/1001 -c:v libsvtav1 -preset "${PRESET:-8}" -crf "${CRF:-50}" -g 240 -svtav1-params tune=0 \
     -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv "$1.ivf" 2> "$1.log"
 }
 pids=(); piece v0 0 3956 & pids+=($!); piece v1 3956 9872 & pids+=($!); piece v2 9872 14328 & pids+=($!); piece v3 14328 16549 & pids+=($!)

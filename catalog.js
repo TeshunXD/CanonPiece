@@ -164,7 +164,7 @@ export const arcs = [
     description: 'Royals from fifty nations set out for the Reverie. Vivi sails from Alabasta with her father, who has questions for the World Government, while Shirahoshi weighs leaving Fish-Man Island. On the Sunny, Luffy’s team heads for Big Mom’s territory with one passenger nobody expected.',
     image: 'whole-cake-island.webp',
     poster: 'whole-cake-island.webp',
-    source: bucket + 'CanonPiece_Whole_Cake_Island_01_English_Subbed_V2.mp4',
+    source: bucket + 'CanonPiece_Whole_Cake_Island_01_English_Subbed_V3.mp4',
     preview: false,
     introEnd: 164.998,
     chapters: [[0, 'Opening'], [164.998, 'Vivi leaves Alabasta'], [390.432, 'Loguetown'], [439.856, 'The Reverie'], [517.934, 'Ryugu Kingdom'], [607.940, 'Aboard the Sunny']],
