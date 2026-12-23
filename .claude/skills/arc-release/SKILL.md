@@ -100,3 +100,6 @@ One Pace's own runtime includes about 2 minutes of title and credits per part; t
 - Crossfade the audio over each join with source handles (XF table) while the picture hard-cuts on a shot change.
 - Chapter text: mangatextcom.wordpress.com (the Fandom wiki blocks fetches). Tell the owner early how much a cut
   removes: long flashbacks can halve an episode.
+- Encoder speed vs size, measured here on a motion-heavy 32 s 1080p sample (4 cores): x264 medium 24-37 fps, SVT-AV1
+  preset 8 22 fps, preset 5 ~8 fps. x264 at ~300 kbps (the 40 MB range for 11 min) is visibly blocky at 1080p; AV1 preset 8
+  CRF 50 is clean at ~840 kbps. Use preset 8 for drafts/previews and never run two encodes at once.
