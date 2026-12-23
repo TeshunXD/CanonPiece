@@ -72,6 +72,17 @@ found elsewhere in their subs (a moved scene, or the same line in a replay). Wor
 `tools/syrup-village/` (`optext.py`, `opedl.py`, `snap.py`).
 One Pace's own runtime includes about 2 minutes of title and credits per part; the owner's target figure is the one to hit.
 
+## Choosing cuts so they don't sound cut (lesson from Whole Cake Island 01)
+The owner heard three misses in 01, all where loud music was chopped or burst in. What fixed it in 02 (19 joins in 90 min, 01 had 50+ in 63):
+- **Fewer, bigger cuts.** Drop whole blocks (raids, repeated battles, ad-break replays) instead of trimming lines.
+- **Pick edges from a music map before editing**: for every shot change, level and tonal bed 0.1-1.2 s before and after. Leave where the
+  bed is under -40 dB, enter where it is under -40 dB. Two "no music" spots joined together are inaudible.
+- Where the source's music is ringing out (reverb after a sting), let that tail run 1-2 s over the next scene (`post`).
+- Where nothing quiet exists, fade inside the shot (fade-in / fade-out columns of `build_wci02.py`), never a hard stop.
+- **Ad breaks replay the shot before them.** Look at both sides of every eyecatch; cut before the first showing.
+- Render only the sound first and run `tools/whole-cake-island/joinscore.py MODULE FILE`; fix, then encode the picture.
+- Name captions go to the top; speech under a Japanese name plate goes below the plate.
+
 ## Pitfalls already hit
 - Aligning jpn to the English track instead of the picture moved the opening sound the wrong way (RD).
 - Clips cut at non-frame-aligned times start a frame late on MP4s with negative CTS: snap to the frame grid.
