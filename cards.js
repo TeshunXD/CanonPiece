@@ -1,6 +1,6 @@
 // Release helpers shared by the home and watch pages.
-import { arcs } from './catalog.js?v=34';
-import { getProgress, isWatched } from './watch-library.js?v=34';
+import { arcs } from './catalog.js?v=35';
+import { getProgress, isWatched } from './watch-library.js?v=35';
 
 export const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 

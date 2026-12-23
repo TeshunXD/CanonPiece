@@ -1,10 +1,12 @@
-"""Whole Cake Island 02 = manga ch. 827-831, from anime eps 785 (rest) to 791, in 20 long pieces.
+"""Whole Cake Island 02 = manga ch. 827-831, from anime eps 785 (rest) to 791, in 32 pieces (the best-paced cut; the 20-piece, 1:30:30 one is in git history).
 
 Few cuts on purpose: every edge sits where the source's own music has stopped or is ringing out (see joinscore.py), and where it hasn't
 the sound is faded inside the shot (last two columns) instead of chopped.
 Cut because the chapters don't have it: recaps, title cards, eyecatches, previews, costume modelling, the egg/flour/fruit raids, Sanji and
 Judge in the fog, the repeated Germa battle, the second sea centipede, repeated Sweet City destruction, the giant fruit fish, Jimbei's
-flashbacks, the submarine ride, splitting up and eating in the candy forest.
+flashbacks, the submarine ride, splitting up and eating in the candy forest, and,
+for pace, anime-only padding: the police chase before Pudding lands, Germa's ship before the battle, the talk before Jam Island, the centipede's
+first feints, extra rampage shots, the crowd clearing Moscato away (ch. 830 opens on Jimbei), the middle of the ant fight, the walk before Sanji appears, a middle round of Luffy vs Luffy.
 Edges are decoded-frame numbers [start, end); decoded frame n is SHOWN at (n+1)*FD. LATE was measured per episode on the shared opening narration.
   build_wci02.py audio | list   (encode_wci02.py makes the picture)"""
 import subprocess, sys, wave, numpy as np
@@ -18,19 +20,22 @@ CREDIT = ''.join(f"drawtext=fontfile={FONTS}/OpenSans-Semibold.ttf:text='{t}':fo
 SEGS = [(786, 0, 3596, 'Opening', 0, 0, 0, 0),
         # chapter 827
         (785, 27210, 33137, '34 islands; Tarte; chocolate town', .05, 1.0, 0, 0), (786, 7194, 10077, 'Chocolat Town', 0, .10, 0, 0),
-        (786, 11201, 18438, 'Totto Land; the cafe', .10, .20, 0, 0), (786, 18786, 27480, 'Pudding', 0, .20, 0, 0),
+        (786, 11201, 17054, 'Totto Land; the cafe', .10, .15, 0, 0), (786, 17669, 18438, 'The flying carpet', .02, .20, 0, 0), (786, 18786, 27480, 'Pudding', 0, .20, 0, 0),
         (786, 29316, 33091, 'Whole Cake Island: Big Mom', .30, .90, .70, 0),
         # chapter 828
         (787, 7068, 19300, "Sanji's fiancee", .05, .15, 0, 0), (787, 19648, 26804, 'The map', 0, .10, 0, 0),
-        (787, 30160, 33134, 'Turn back', .05, .04, 2.0, 0), (787, 28028, 30160, 'Germa arrives', .05, 2.0, .30, 0),
+        (787, 30160, 33134, 'Turn back', .05, .04, 2.0, 0), (787, 28028, 28233, 'Broc Coli Island', .05, 1.0, .30, 0),
+        (787, 28811, 30160, 'Germa arrives', .02, 2.0, 0, 0),
         # chapter 829
-        (788, 9384, 20089, 'Ichiji and Niji; under way', .10, .15, .40, .60), (788, 20536, 23606, 'Sea centipede', 0, .15, 0, 0),
-        (788, 27358, 31195, "Mama's hunger pangs", .05, .15, 0, 0), (789, 10466, 21892, 'Moscato; Jimbei', .15, .15, 0, 0),
+        (788, 9384, 14973, 'Ichiji and Niji; under way', .10, .15, .40, 0), (788, 15417, 20089, 'Jam Island', .05, .15, .25, .60),
+        (788, 20536, 21186, 'Sea centipede', 0, .15, 0, 0), (788, 21665, 22861, 'There it is', .10, .10, 0, 0), (788, 23067, 23606, 'Knocked out', .05, .15, 0, 0),
+        (788, 27358, 29391, "Mama's hunger pangs", .05, .10, 0, 0), (788, 29613, 30491, 'Sweet City', .05, .10, 0, 0), (788, 30703, 31195, 'Mama, stop', .02, .15, 0, 0),
+        (789, 10466, 21892, 'Moscato; Jimbei', .15, .15, 0, 0),
         # chapter 830
-        (790, 7463, 20356, 'Sun Pirates; the roulette', .20, .15, 0, .80), (790, 20704, 33087, 'Syrup sea; the coast', 0, .30, 0, 0),
+        (790, 10094, 20356, 'Sun Pirates; the roulette', .10, .15, 0, .80), (790, 20704, 29341, 'Syrup sea; the ants', 0, .10, 0, 0), (790, 29886, 33087, 'The coast', .05, .30, 0, 0),
         # chapter 831
-        (791, 8532, 11231, 'Brook and Pedro leave', 0, .10, 0, 0), (791, 13096, 18661, 'Landing; Sanji?', .10, .15, .60, 0),
-        (791, 21661, 23304, 'The bridge', .15, .30, 0, 0), (791, 23845, 33209, 'Crocodile; Luffy vs Luffy; To be continued', 0, 0, 0, 0)]
+        (791, 8532, 11231, 'Brook and Pedro leave', 0, .10, 0, 0), (791, 13096, 15508, 'Landing', .10, .15, .60, 0), (791, 15801, 16910, 'Sanji?', .15, .20, 0, 0), (791, 17116, 18661, 'The candy forest', .15, .15, 0, 0),
+        (791, 21661, 23304, 'The bridge', .15, .30, 0, 0), (791, 23845, 31205, 'Crocodile; Luffy vs Luffy', 0, .10, 0, 0), (791, 32052, 33209, 'Luffy vs Luffy; To be continued', 0, 0, 0, 0)]
 FR = sum(s[2] - s[1] for s in SEGS)
 def starts():
     p = 0
