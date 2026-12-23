@@ -11,6 +11,7 @@ const bucket = 'https://pub-7980573611334d78a20d72e29cfd7e4e.r2.dev/';
 export const sagas = [
   { name: 'East Blue', title: 'The East Blue', kicker: 'Before the timeskip' },
   { name: 'Fish-Man Island', title: 'Fish-Man Island', kicker: 'Two years later' },
+  { name: 'Whole Cake Island', title: 'Whole Cake Island', kicker: 'Into Big Mom’s territory' },
 ];
 
 export const arcs = [
@@ -147,5 +148,25 @@ export const arcs = [
     preview: false,
     introEnd: 0,
     chapters: [],
+  },
+  {
+    id: 'whole-cake-island-01',
+    number: '07',
+    saga: 'Whole Cake Island',
+    title: 'Whole Cake Island 01',
+    arc: 'Whole Cake Island',
+    manga: '823',
+    anime: '777',
+    edition: 'English Subbed',
+    runtime: '11 min',
+    resolution: '1080p',
+    duration: 690.398,
+    description: 'Royals from fifty nations set out for the Reverie. Vivi sails from Alabasta with her father, who has questions for the World Government, while Shirahoshi weighs leaving Fish-Man Island. On the Sunny, Luffy’s team heads for Big Mom’s territory with one passenger nobody expected.',
+    image: 'whole-cake-island.webp',
+    poster: 'whole-cake-island.webp',
+    source: bucket + 'CanonPiece_Whole_Cake_Island_01_English_Subbed.mp4',
+    preview: false,
+    introEnd: 165.082,
+    chapters: [[0, 'Opening'], [165.082, 'Vivi leaves Alabasta'], [390.599, 'Loguetown'], [440.023, 'The Reverie'], [518.101, 'Ryugu Kingdom'], [608.107, 'Aboard the Sunny']],
   },
 ];

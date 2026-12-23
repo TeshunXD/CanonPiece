@@ -1,7 +1,7 @@
-import { arcs, sagas } from './catalog.js?v=28';
-import { format } from './player.js?v=28';
-import { getLastPlayed } from './watch-library.js?v=28';
-import { esc, metaParts, status, sagasHTML, updateBounty } from './cards.js?v=28';
+import { arcs, sagas } from './catalog.js?v=29';
+import { format } from './player.js?v=29';
+import { getLastPlayed } from './watch-library.js?v=29';
+import { esc, metaParts, status, sagasHTML, updateBounty } from './cards.js?v=29';
 
 const watchUrl = (arc, play = false) => `/watch${play ? '?play' : ''}#${arc.id}`;
 const $ = id => document.getElementById(id);
@@ -16,7 +16,7 @@ route.innerHTML = arcs.map((arc, i) => `
   <li>
     <a class="route-stop" href="${watchUrl(arc, true)}" data-id="${arc.id}">
       <span class="route-node" aria-hidden="true"></span>
-      <span class="route-no">No. ${arc.number}${i > 0 && arcs[i - 1].saga !== arc.saga ? ' · 2 yrs later' : ''}</span>
+      <span class="route-no">No. ${arc.number}${arc.id === 'return-to-sabaody' ? ' · 2 yrs later' : ''}</span>
       <span class="route-name">${esc(arc.arc)}${arc.part ? ` <em>${arc.part.replace('Part ', 'Pt. ')}</em>` : ''}</span>
       <span class="route-state"></span>
     </a>
