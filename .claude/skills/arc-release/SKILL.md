@@ -107,3 +107,8 @@ One Pace's own runtime includes about 2 minutes of title and credits per part; t
   ep 778 scenes into the middle of ep 777 (SEGS rows carry the episode; `encode_wci01.py` caches pieces per cut).
 - Dialogue may run over the "To be continued" card: hold the last story frame under it (HOLD) and never leave the card in.
   Look at the last seconds of every render. Also look for leftovers of dissolves (globe, titles) at the first frames of a shot.
+- Measure sync for EVERY episode: cross-correlate the shared crew-introduction clip against ep 777 (picture frame + sound).
+  Ep 779 matched; ep 783's sound sat 89 ms earlier, so LATE in `build_wci01.py` is per episode.
+- The next episode often replays the previous cliffhanger in full: use that copy instead of freezing a frame at the join.
+- Render a card per join (3 frames each side + spectrogram + subtitle bars) before encoding; it showed a chopped shout, the
+  "To be continued" jingle starting 0.5 s early and the next scene's birds under the closing fade.
