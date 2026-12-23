@@ -1,4 +1,4 @@
-"""Whole Cake Island 02 = manga ch. 827-831, from anime eps 785 (rest) to 791, in 32 pieces (the best-paced cut; the 20-piece, 1:30:30 one is in git history).
+"""Whole Cake Island 02 = manga ch. 827-831, from anime eps 785 (rest) to 791, in 31 pieces (the best-paced cut; the 20-piece, 1:30:30 one is in git history).
 
 Few cuts on purpose: every edge sits where the source's own music has stopped or is ringing out (see joinscore.py), and where it hasn't
 the sound is faded inside the shot (last two columns) instead of chopped.
