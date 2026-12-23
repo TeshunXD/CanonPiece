@@ -1,5 +1,5 @@
-import { format, icons, press } from './ui.js?v=37';
-import { getProgress, saveProgress, clearProgress, markWatched, markLastPlayed, prefs } from './watch-library.js?v=37';
+import { format, icons, press } from './ui.js?v=38';
+import { getProgress, saveProgress, clearProgress, markWatched, markLastPlayed, prefs } from './watch-library.js?v=38';
 
 // hls.js is only fetched when a release is actually served as HLS (.m3u8) and the
 // browser can't play HLS natively (everything except Safari/iOS).
@@ -87,6 +87,7 @@ export function createPlayer(root, hooks = {}) {
         <span class="cp-chapter-name"></span>
         <span class="cp-spacer"></span>
         <button class="cp-btn" data-act="cc" type="button" data-tip="Subtitles (c)" aria-label="Subtitles" aria-pressed="false" hidden>${icons.cc}</button>
+        <button class="cp-btn cp-version" data-act="version" type="button" hidden></button>
         <button class="cp-btn" data-act="settings" type="button" aria-haspopup="menu" aria-expanded="false" data-tip="Settings" aria-label="Settings">${icons.gear}</button>
         <button class="cp-btn" data-act="pip" type="button" data-tip="Picture-in-picture" aria-label="Picture-in-picture" hidden>${icons.pip}</button>
         <button class="cp-btn" data-act="theater" type="button" data-tip="Wide mode (t)" aria-label="Wide mode" aria-pressed="false" hidden>${icons.theater}</button>
@@ -465,6 +466,31 @@ export function createPlayer(root, hooks = {}) {
     if (wantPlay) play();
   }
 
+  // HLS first when the release has it, then the same-origin MP4 route, then the bucket.
+  // Releases with `dub` have a second file with the same cut, so the position carries over.
+  const isDub = () => Boolean(arc?.dub) && prefs.get('version', 'sub') === 'dub';
+  function pickSources() {
+    const dub = isDub();
+    sources = (dub ? [`/media/${arc.id}-dub.mp4`, arc.dub] : [arc.hls, `/media/${arc.id}-sub.mp4`, arc.source]).filter(Boolean);
+    sourceIndex = 0;
+    const b = btn('version');
+    b.hidden = !arc.dub;
+    b.textContent = dub ? 'Dub' : 'Sub';
+    b.setAttribute('aria-label', dub ? 'English dub playing. Switch to Japanese with English subtitles' : 'Japanese with English subtitles playing. Switch to English dub');
+    b.dataset.tip = dub ? 'Switch to sub (d)' : 'Switch to dub (d)';
+  }
+  function toggleVersion() {
+    if (!arc?.dub) return;
+    prefs.set('version', isDub() ? 'sub' : 'dub');
+    // A switch made while the last one is still loading keeps the position it was heading for.
+    resumeAt = video.readyState ? video.currentTime : resumeAt;
+    wantPlay = !video.paused || (wantPlay && !video.readyState);
+    loadToken += 1;
+    pickSources();
+    setSource();
+    showToast(isDub() ? 'English dub' : 'English subbed', null, 1400);
+  }
+
   function retry() {
     resumeAt = video.currentTime || resumeAt || getProgress(arc.id);
     sourceIndex = 0;
@@ -498,9 +524,7 @@ export function createPlayer(root, hooks = {}) {
     previewImg.style.backgroundSize = '';
     preview.classList.toggle('has-image', Boolean(arc.preview));
     if (arc.thumbnails) loadThumbs(arc.thumbnails);
-    // HLS first when the release has it, then the same-origin MP4 route, then the bucket.
-    sources = [arc.hls, `/media/${arc.id}-sub.mp4`, arc.source].filter(Boolean);
-    sourceIndex = 0;
+    pickSources();
     const saved = getProgress(arc.id);
     resumeAt = saved > 5 && saved < arc.duration - 8 ? saved : 0;
     segDuration = -1;
@@ -763,6 +787,7 @@ export function createPlayer(root, hooks = {}) {
     showToast(on ? 'Wide mode' : 'Default view', null, 1000);
   }
   if (hooks.isWide?.()) { btn('theater').setAttribute('aria-pressed', 'true'); btn('theater').classList.add('is-on'); }
+  press(btn('version'), toggleVersion);
   press(btn('settings'), () => (menu.hidden ? openMenu() : closeMenu()));
   press(btn('next'), () => { const n = hooks.getNext?.(arc); if (n) hooks.playNext?.(n); });
   press($('.cp-time'), () => {
@@ -854,6 +879,7 @@ export function createPlayer(root, hooks = {}) {
       case 'n': if (!e.shiftKey) return; btn('next').hidden || btn('next').click(); break;
       case ',': if (e.shiftKey || !video.paused) return; seekTo(video.currentTime - 1 / 24); break;
       case '.': if (e.shiftKey || !video.paused) return; seekTo(video.currentTime + 1 / 24); break;
+      case 'd': toggleVersion(); break;
       case '<': { const i = SPEEDS.indexOf(video.playbackRate); setRate(SPEEDS[Math.max(0, i - 1)] ?? 1); showToast(`Speed ${speedLabel(video.playbackRate)}`, null, 900); } break;
       case '>': { const i = SPEEDS.indexOf(video.playbackRate); setRate(SPEEDS[Math.min(SPEEDS.length - 1, i + 1)] ?? 1); showToast(`Speed ${speedLabel(video.playbackRate)}`, null, 900); } break;
       case 'Escape': if (!menu.hidden) closeMenu(true); else handled = false; break;
