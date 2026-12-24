@@ -132,3 +132,20 @@ Encode with SVT preset 10, CRF 54 (1.6x faster than preset 8; 65 min came to 176
 - A 0.5 s sound tail next to a removed eyecatch plays the start of its jingle. `dual.py audio` now drops such tails.
 - Where an eyecatch was removed, use a 0.35 s dip (`DIP`) out and in, not a hard cut. The last word stays at full level.
 - `dual.py` does list, audio, subs, flags, encode and verify for any arc; only the build module (SEGS and tables) is new per arc.
+
+## Current spec and lessons (Orange Town fixes, Syrup Village 1080p); this overrides older lines above
+- Video is AV1 10-bit 1080p + Opus, built with `tools/arc-kit/dual.py` (example edit: `tools/syrup-village/build_sv2.py`).
+  Encode in pieces, about 4 at once; if the projected size is over the limit, raise CRF early.
+- **Music at joins:** run `tools/arc-kit/soften.py` over the finished sound at every join. Music that is still
+  playing must fade or ring out. Fade the picture too only at real scene or episode breaks.
+- **Removing a flashback:** remove the gag or line that leads into it and the reaction after it, or the scene
+  reads as half told.
+- **View a frame strip of every join before the full encode.** Look for a shot under ~0.5 s next to the join, a single
+  flash frame, and a jump between two near-identical shots. Move the edge to the next shot change.
+- `verify` can report about +/-200 ms on near-silent stretches. Re-measure a few seconds either side before believing it.
+- Run memory-heavy sound jobs one at a time: two together ran out of memory and one died with no output file.
+  Check frame count and modification time of each output, not just that a file exists.
+- Raw `.ivf` joins need the header rate 24000/1001. Small picture fixes only need the affected keyframe groups redone.
+- A "Sub" source file may also hold the English track; check every audio track before ruling out a Dub.
+- Files over 300 MB cannot use the Cloudflare site: use rclone. Debian's rclone may print "NotImplemented" after a
+  successful upload; compare the R2 size and a few byte ranges with `dist/` before asking for a re-upload.
