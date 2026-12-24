@@ -118,3 +118,8 @@ jpn_offset = 1184 + D, with D from `sync` for each part.
 - WCI 03: loading every episode at once ran out of memory; load one episode's sound at a time.
 - WCI 03: one encode per piece re-read the episode from the start each time. Group neighbouring pieces into one pass (`encode_wci03.py` does).
 - WCI 03: the encode was started before the pacing was settled and had to be thrown away. Gates first.
+
+## Sub and Dub together (Romance Dawn, `tools/romance-dawn/*_rd.py`)
+One edit list serves both: a cut must miss speech in **both** languages (`speech_rd.py` + `build_rd.py list`). Measure each track's offset separately; the
+Japanese one can differ per episode. Run `snap.py` and draw frames b, b+1, b+3, b+8 of every join before encoding: shot lists can be up to 8 frames early.
+Encode with SVT preset 10, CRF 54 (1.6x faster than preset 8; 65 min came to 176-195 MB): `encode_rd.py sub 2` and `encode_rd.py dub 2` side by side took 47 min.
