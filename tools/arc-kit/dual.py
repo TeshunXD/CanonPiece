@@ -97,7 +97,7 @@ def encode(kind, workers):
     with ThreadPoolExecutor(workers) as ex: done = list(ex.map(piece, groups()))
     open(f'{D}/p.txt', 'w').write(''.join(f"file '{j}'\n" for j in done))
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-r', '24000/1001', '-f', 'concat', '-safe', '0', '-i', f'{D}/p.txt', '-i', f'{W}/master_{lang}.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', 'volume=1.8dB,alimiter=limit=0.84:level=0:latency=1',
-        '-c:a', 'libopus', '-b:a', '80k', '-metadata:s:a:0', f'language={lang}', '-movflags', '+faststart', '-metadata', f'title={B.TITLE} (English {"Subbed" if kind == "sub" else "Dubbed"})', out], check=True); print(out, os.path.getsize(out), 'bytes,', FR, 'frames expected')
+        '-c:a', 'libopus', '-b:a', os.environ.get('AB', '80k'), '-metadata:s:a:0', f'language={lang}', '-movflags', '+faststart', '-metadata', f'title={B.TITLE} (English {"Subbed" if kind == "sub" else "Dubbed"})', out], check=True); print(out, os.path.getsize(out), 'bytes,', FR, 'frames expected')
 def verify(kind):
     """every frame of the finished file against the sources, no seeking: count, picture shift, stray frames, and where the sound sits (a still card matches at any shift, so a tie counts as 0)"""
     l = {'sub': 'j', 'dub': 'e'}[kind]; out = f"{W}/{B.NAME}_English_{'Subbed' if kind == 'sub' else 'Dubbed'}.mp4"; F = 'crop=iw:ih*0.6:0:ih*0.15,scale=48:16:flags=area,format=gray'
