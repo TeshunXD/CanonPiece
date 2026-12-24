@@ -1,5 +1,5 @@
-import { format, icons, press } from './ui.js?v=42';
-import { getProgress, saveProgress, clearProgress, markWatched, markLastPlayed, prefs } from './watch-library.js?v=42';
+import { format, icons, press } from './ui.js?v=43';
+import { getProgress, saveProgress, clearProgress, markWatched, markLastPlayed, prefs } from './watch-library.js?v=43';
 
 // hls.js is only fetched when a release is actually served as HLS (.m3u8) and the
 // browser can't play HLS natively (everything except Safari/iOS).
