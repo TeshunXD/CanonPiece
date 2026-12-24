@@ -10,7 +10,7 @@ Files currently in the bucket root and used by catalog.js:
    CanonPiece_Gaimon_Special_English_Subbed.mp4 (22:32 cut, AV1 1080p; new name, the old Anchorline_ file can go once this is live)
    CanonPiece_Gaimon_Special_English_Dubbed.mp4 (same cut in English)
    CanonPiece_Baratie_English_Subbed.mp4
-   CanonPiece_Return_to_Sabaody_English_Subbed.mp4 (1:35:56 cut, AV1 1080p; replaces the older 720p file)
+   CanonPiece_Return_to_Sabaody_English_Subbed.mp4 (1:35:55 cut, AV1 1080p; replaces the older 720p file)
    CanonPiece_Return_to_Sabaody_English_Dubbed.mp4 (same cut in English)
    CanonPiece_Whole_Cake_Island_01.mp4  (all of ch. 823: ep 777-778, 16:37, AV1 1080p, Dec 23)
 

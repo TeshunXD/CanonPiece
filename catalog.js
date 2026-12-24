@@ -154,7 +154,7 @@ export const arcs = [
     edition: 'Sub & Dub',
     runtime: '1 hr, 36 min',
     resolution: '1080p',
-    duration: 5755.625,
+    duration: 5754.958,
     description: 'Two years after they were scattered, the Straw Hats keep their promise and regroup on the Sabaody Archipelago. A crew of impostors led by Demaro Black is recruiting under their name, the Marines close in, and the crew shows what two years of training did before diving toward Fish-Man Island.',
     image: 'return-to-sabaody.webp',
     thumb: 'thumbs/return-to-sabaody.webp',
@@ -163,7 +163,7 @@ export const arcs = [
     dub: bucket + 'CanonPiece_Return_to_Sabaody_English_Dubbed.mp4',
     preview: false,
     introEnd: 149.941,
-    chapters: [[0, 'Opening'], [149.941, 'Two years later'], [279.613, 'Sabaody Archipelago'], [369.828, 'Soul King Brook'], [537.412, 'Sanji arrives'], [796.129, 'Usopp and Nami'], [1077.58, 'The wrong Luffy'], [1205.54, 'Leaving the Kuja ship'], [1500.42, 'Robin is followed'], [1514.68, 'Luffy’s Haki'], [1791.21, 'Zoro’s boat'], [2008.88, 'Robin and Franky'], [2176.93, 'Farewell concert'], [2582.2, 'Chopper finds the crew'], [2928.93, 'Grove 46'], [3285.87, 'The Navy on stage'], [3415.33, 'Franky’s new body'], [3701.7, 'Rayleigh’s news'], [3818.61, 'Brook gets away'], [3992.36, 'Fake Straw Hats surrounded'], [4209.37, 'Pacifistas'], [4377.16, 'The real Luffy'], [4610.19, 'Zoro and Sanji'], [4700.7, 'Goodbye, Rayleigh'], [5003.04, 'Back on the Sunny'], [5243.74, 'Hancock’s help'], [5592.46, 'Set sail'], [5750.62, 'To be continued']],
+    chapters: [[0, 'Opening'], [149.941, 'Two years later'], [279.613, 'Sabaody Archipelago'], [369.828, 'Soul King Brook'], [537.412, 'Sanji arrives'], [796.129, 'Usopp and Nami'], [1077.24, 'The wrong Luffy'], [1205.2, 'Leaving the Kuja ship'], [1500.08, 'Robin is followed'], [1514.35, 'Luffy’s Haki'], [1790.87, 'Zoro’s boat'], [2008.55, 'Robin and Franky'], [2176.59, 'Farewell concert'], [2581.87, 'Chopper finds the crew'], [2928.59, 'Grove 46'], [3285.53, 'The Navy on stage'], [3414.99, 'Franky’s new body'], [3701.36, 'Rayleigh’s news'], [3818.27, 'Brook gets away'], [3992.03, 'Fake Straw Hats surrounded'], [4208.7, 'Pacifistas'], [4376.5, 'The real Luffy'], [4609.52, 'Zoro and Sanji'], [4700.03, 'Goodbye, Rayleigh'], [5002.37, 'Back on the Sunny'], [5243.07, 'Hancock’s help'], [5591.8, 'Set sail'], [5749.95, 'To be continued']],
   },
   {
     id: 'whole-cake-island-01',
