@@ -26,4 +26,4 @@ The release notes in `about.html` are written by hand.
 
 ## Run locally
 `python3 -m http.server` works for the pages; `/media/…` routes need `npx wrangler pages dev .` to run the worker.
-Bump `?v=38` in the HTML/JS imports when you change files so browsers pick up the new version.
+Bump `?v=39` in the HTML/JS imports when you change files so browsers pick up the new version.
