@@ -1,7 +1,7 @@
 """Romance Dawn = manga ch. 1 to 7, from anime eps 1 to 3 and the Shanks flashback of ep 878. One edit, two versions: jpn (subbed) and eng (dubbed).
 
 Cut because the chapters don't have it: every Nami scene (the manga meets Nami in ch. 8), the ballroom and the robbery of the passengers, Alvida's jumps,
-the Kuina glimpse that ep 2 plays twice, the Devil Fruit and Grand Line lectures, Buggy's map, recaps, title cards, eyecatches, previews, ending song.
+the Devil Fruit and Grand Line lectures, Buggy's map, recaps, title cards, eyecatches, previews, ending song.
 Edges are decoded-frame numbers [start, end); frame n of these files is SHOWN at n*1001/24000.
 MS = how much later each track must play to fit the picture: English 1184 ms early in every episode file; Japanese = 1184 + its measured gap to English.
   build_rd.py list | audio jpn | audio eng      (encode_rd.py makes the picture)"""
@@ -12,14 +12,14 @@ LATE = {e: 0. for e in SRCS}   # the tracks in s_<lang><ep>.npy and a<ep>.f32 ar
 MS = {'j': {1: [(0, 700), (111, 1232), (153.6, 1216), (780.5, 1200)], 2: [(0, 700), (111, 1508)], 3: [(0, 700), (111, 1228)], 878: [(0, 0)]},
       'e': {1: [(0, 1184)], 2: [(0, 1184)], 3: [(0, 1184)], 878: [(0, -230)]}}
 GAIN = {'j': {1: 6.6, 2: -.7, 3: .5, 878: -.8, 'op': 6.6}, 'e': {1: 5.5, 2: 6.1, 3: 6.2, 878: .8, 'op': 6.1}}
-CARD = (3, 32920, 32991); HOLD = 49   # the card is a still: held to 5 s so the credit can be read
+CARD = (3, 32920, 32991); DIP = .35; HOLD = 49   # the card is a still: held to 5 s so the credit can be read
 # (episode, start, end, label, s of sound before the cut, s after the end, s of fade-in inside the piece, s of fade-out inside it)
 SEGS = [
     (1, 0, 2662, 'Opening', 0, 0, 0, 0),
-    (878, 4317, 7434, 'Shanks', 0, 0.5, 0.5, 0),
+    (878, 4317, 7434, 'Shanks', 0, 0, 0.5, 0),
     (878, 7510, 8488, 'Shanks', 0.4, 0.5, 0, 0),
     (878, 8630, 9557, 'Shanks', 0.4, 0.5, 0, 0),
-    (878, 9640, 10933, 'Shanks', 0.4, 0.3, 0, 0.6),
+    (878, 9640, 10933, 'Shanks', 0.4, 0, 0, 0.6),
     (878, 11009, 15615, 'Shanks', 0.8, 0.5, 0, 0),
     (878, 15705, 16332, 'Shanks', 0.4, 0.5, 0, 0),
     (878, 16437, 19697, 'Shanks', 0.4, 0.5, 0, 0),
@@ -34,13 +34,12 @@ SEGS = [
     (1, 7609, 7656, 'Barrel rolls', 0.4, 0.5, 0, 0),
     (1, 7871, 7942, 'Boarding', 0.3, 0.5, 0, 0),
     (1, 8014, 8301, 'Boarding', 0.4, 0.5, 0, 0),
-    (1, 8448, 8996, 'Coby shoved in', 0.3, 0.5, 0, 0),
+    (1, 8448, 9599, 'Coby shoved in', 0.3, 0.5, 0, 0),
     (1, 9764, 10147, 'Storeroom', 0.3, 0.5, 0, 0),
     (1, 10727, 11682, 'Luffy wakes', 0.3, 0.5, 0, 0),
-    (1, 11748, 13097, 'Luffy wakes', 0.4, 0.5, 0, 0),
-    (1, 13269, 17071, 'Luffy wakes', 0.4, 0.5, 0, 0),
-    (1, 17603, 18365, 'Alvida hears', 0.3, 0.5, 0, 0),
-    (1, 18714, 22510, 'King of the Pirates', 0.3, 0.5, 0, 0),
+    (1, 11748, 17374, 'Luffy wakes', 0.4, 0.5, 0, 0),
+    (1, 17576, 18365, 'Alvida hears', 0, 0, 0, DIP),
+    (1, 18714, 22510, 'King of the Pirates', 0, 0.5, DIP, 0),
     (1, 22637, 24060, 'King of the Pirates', 0.4, 0.5, 0, 0),
     (1, 24189, 27466, 'King of the Pirates', 0.4, 0.5, 0, 0),
     (1, 27561, 28430, 'King of the Pirates', 0.4, 0.5, 0, 0),
@@ -48,15 +47,15 @@ SEGS = [
     (1, 29609, 29768, 'King of the Pirates', 0.4, 0.5, 0, 0),
     (1, 29857, 30662, 'King of the Pirates', 0.4, 0.5, 0, 0),
     (1, 30799, 30849, 'Boat drops', 0.8, 0.5, 0, 0),
-    (1, 31089, 32586, 'To the base', 0.3, 0.5, 0, 0),
+    (1, 31089, 32586, 'To the base', 0.3, 0, 0, 0),
     (2, 2748, 3765, 'Sailing', 0.3, 0.5, 0, 0),
-    (2, 3987, 16499, 'Navy town', 0.3, 0.5, 0, 0),
-    (2, 16825, 18699, 'Helmeppo boasts', 0.3, 0, 0, 0),
-    (2, 20010, 27663, 'Morgan', 0.3, 0.5, 0, 0),
+    (2, 3987, 16626, 'Navy town', 0.3, 0.5, 0, 0),
+    (2, 16825, 18699, 'Helmeppo boasts', 0.3, 0, 0, DIP),
+    (2, 19050, 27663, 'Morgan', 0, 0.5, DIP, 0),
     (2, 27960, 32767, 'Swords', 0.3, 0.5, 0, 0),
     (3, 4232, 6246, 'Zoro joins', 0.3, 0.5, 0, 0),
-    (3, 6980, 14816, 'Morgan falls', 0.3, 0.5, 0, 0),
-    (3, 16893, 19985, 'Meal', 0.3, 0.5, 0, 0),
+    (3, 6980, 14816, 'Morgan falls', 0.3, 0, 0, 0),
+    (3, 16893, 19985, 'Meal', 0, 0.5, 0, 0),
     (3, 21103, 25812, 'Friends', 0.3, 0.5, 0, 0),
     (3, 25926, 26679, 'Friends', 0.4, 0.5, 0, 0),
     (3, 26780, 28368, 'Friends', 0.4, 0.5, 0, 0),
@@ -86,6 +85,7 @@ def audio(lang):
     for i, ((ep, a, b, lab, pre, post, fi, fo), p) in enumerate(zip(SEGS, starts())):
         if have != ep: X = None; X = np.load(f'{W}/s_{lang}{ep}.npy', mmap_mode='r'); have = ep
         g = 10 ** (GAIN[l]['op' if lab == 'Opening' else ep] / 20); last = i + 1 == len(SEGS); n = (b - a) * SPF; s = a * SPF
+        if fo == DIP and any(talk(l, ep, b * FD - k) for k in (.05, .15, .25, .35)): fo = .05   # the picture dips, the last word stays at full level
         pre = room(l, ep, a, -1, pre); post = room(l, ep, b, 1, post); A, B = int(pre * SR), int(post * SR); y = X[s - A:s + n + B] * np.float32(g)
         L = max(int((pre + fi) * SR), 240); y[:L] *= np.sin(np.linspace(0, np.pi / 2, L))[:, None]
         L = max(int((post + fo) * SR), 240) if not last else int(.5 * SR); y[-L:] *= np.cos(np.linspace(0, np.pi / 2, L))[:, None]

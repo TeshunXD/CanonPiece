@@ -1,7 +1,7 @@
 """encode_rd.py sub|dub [workers]: AV1 (SVT, 10-bit, 1920x1080, 4:3 episodes pillarboxed) + Opus 80k straight from the sources. Finished groups are reused, so a stopped run resumes."""
 import os, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
-from build_rd import SEGS, SRCS, CARD, HOLD, W, FD
+from build_rd import SEGS, SRCS, CARD, HOLD, DIP, W, FD
 KIND = sys.argv[1]; N = int(sys.argv[2]) if len(sys.argv) > 2 else 2; PRESET, CRF = os.environ.get('RD_ENC', '8,55').split(',')
 NAME = {'sub': 'CanonPiece_Romance_Dawn_English_Subbed', 'dub': 'CanonPiece_Romance_Dawn_English_Dubbed'}[KIND]; OUT = f'{W}/{NAME}.mp4'; D = f'{W}/enc_{KIND}'; os.makedirs(D, exist_ok=True)
 FONTS = f'{W}/fonts'; CREDIT = ''.join(f",drawtext=fontfile={FONTS}/OpenSans-Semibold.ttf:text='{t}':fontsize=60:fontcolor=0xF2F2F2:x=1746-tw/2:y={y}:enable='gte(t,{CARD[1]*FD-.01:.3f})'" for t, y in (('Edited by', 470), ('Teshun', 546)))
@@ -11,8 +11,9 @@ def piece(g):
         v = f"setpts=N*1001/24000/TB,select='{'+'.join(f'between(n,{s[1]},{s[2]-1})' for s in g)}'"
         if KIND == 'sub': v += f',subtitles={W}/sub{ep}.ass:fontsdir={FONTS}'
         for s in g:
-            if s[6]: v += f',fade=t=in:st={s[1]*FD:.4f}:d={s[6]}'
-            if s[7] >= 1: v += f',fade=t=out:st={s[2]*FD-s[7]:.4f}:d={s[7]}'
+            # enable= keeps a fade from blacking out the other pieces of the same pass
+            if s[6]: v += f",fade=t=in:st={s[1]*FD:.4f}:d={s[6]}:enable='between(t,{s[1]*FD-.01:.4f},{s[1]*FD+s[6]+.1:.4f})'"
+            if s[7] >= 1 or s[7] == DIP: v += f",fade=t=out:st={(s[2]-1)*FD-s[7]:.4f}:d={s[7]}:enable='between(t,{s[2]*FD-s[7]-.2:.4f},{s[2]*FD-.01:.4f})'"
         if ep != 878: v += ',pad=1920:1080:240:0:black'
         if last: v += CREDIT
         v += ',setpts=N*1001/24000/TB' + (f',tpad=stop={HOLD}:stop_mode=clone,fade=t=out:s={n+HOLD-14}:n=13' if last else '') + ',format=yuv420p10le'
