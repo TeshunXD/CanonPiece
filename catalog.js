@@ -88,7 +88,7 @@ export const arcs = [
     edition: 'English Subbed',
     runtime: '2 hr, 45 min',
     resolution: '1080p',
-    duration: 9886.794,
+    duration: 9892.800,
     description: 'On a quiet island, the crew meets Usopp, a village boy whose tall tales hide real courage. When a plot against the sickly heiress Kaya comes to light, Usopp and the Straw Hats stand against Captain Kuro and the Black Cat Pirates. The whole arc in one release.',
     image: 'syrup-village.webp',
     thumb: 'thumbs/syrup-village.webp',
@@ -97,7 +97,7 @@ export const arcs = [
     source: bucket + 'CanonPiece_Syrup_Village_English_Subbed.mp4',
     preview: false,
     introEnd: 111.028,
-    chapters: [[0, 'Opening'], [111.028, 'The Honorable Liar? Captain Usopp!'], [1251.542, 'The Weirdest Guy Ever! Jango the Hypnotist!'], [2289.954, 'Expose the Plot! Pirate Butler, Captain Kuro!'], [3160.616, 'Clash with the Black Cat Pirates! The Great Battle on the Slope!'], [4225.221, 'The Terrifying Duo! Meowban Brothers vs. Zoro!'], [5287.532, 'Luffy Back in Action! Miss Kaya’s Determination!'], [6460.120, 'Beat Kuro! Usopp the Man’s Tearful Resolve!'], [7599.217, 'Protect Kaya! The Usopp Pirates’ Great Efforts!'], [8675.458, 'Anger Explosion! Kuro vs. Luffy! How It Ends!']],
+    chapters: [[0, 'Opening'], [111.028, 'The Honorable Liar? Captain Usopp!'], [1251.542, 'The Weirdest Guy Ever! Jango the Hypnotist!'], [2289.954, 'Expose the Plot! Pirate Butler, Captain Kuro!'], [3167.164, 'Clash with the Black Cat Pirates! The Great Battle on the Slope!'], [4231.727, 'The Terrifying Duo! Meowban Brothers vs. Zoro!'], [5294.039, 'Luffy Back in Action! Miss Kaya’s Determination!'], [6466.627, 'Beat Kuro! Usopp the Man’s Tearful Resolve!'], [7605.473, 'Protect Kaya! The Usopp Pirates’ Great Efforts!'], [8681.464, 'Anger Explosion! Kuro vs. Luffy! How It Ends!']],
   },
   {
     id: 'gaimon-special',
