@@ -99,14 +99,14 @@ def encode(kind, workers):
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-r', '24000/1001', '-f', 'concat', '-safe', '0', '-i', f'{D}/p.txt', '-i', f'{W}/master_{lang}.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', 'volume=1.8dB,alimiter=limit=0.84:level=0:latency=1',
         '-c:a', 'libopus', '-b:a', '80k', '-metadata:s:a:0', f'language={lang}', '-movflags', '+faststart', '-metadata', f'title={B.TITLE} (English {"Subbed" if kind == "sub" else "Dubbed"})', out], check=True); print(out, os.path.getsize(out), 'bytes,', FR, 'frames expected')
 def verify(kind):
-    """every frame of the finished file against the sources, no seeking: count, picture shift, stray frames, and where the sound sits"""
+    """every frame of the finished file against the sources, no seeking: count, picture shift, stray frames, and where the sound sits (a still card matches at any shift, so a tie counts as 0)"""
     l = {'sub': 'j', 'dub': 'e'}[kind]; out = f"{W}/{B.NAME}_English_{'Subbed' if kind == 'sub' else 'Dubbed'}.mp4"; F = 'crop=iw:ih*0.6:0:ih*0.15,scale=48:16:flags=area,format=gray'
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', out, '-vf', f'crop=1440:1080:240:0,{F}', '-map', '0:v', '-fps_mode', 'passthrough', '-f', 'rawvideo', f'{W}/o_{kind}.raw', '-map', '0:a', '-ac', '1', '-ar', '48000', '-f', 'f32le', f'{W}/o_{kind}.f32'], check=True)
     rd = lambda f: np.fromfile(f, np.uint8).reshape(-1, 768).astype(np.float32); o = rd(f'{W}/o_{kind}.raw'); xo = np.fromfile(f'{W}/o_{kind}.f32', np.float32); R = {}; bad = len(o) != FR; worst = 0
     print('frames', len(o), 'expected', FR, ' sound', round(len(xo) / SR, 3), 's, picture', round(FR * FD, 3), 's')
     for (ep, a, b, lab, *_), pos in zip(SEGS, starts()):
         if ep not in R: R.clear(); R[ep] = rd(f'{W}/src{ep}.raw')
-        s = R[ep]; n = b - a; m = min(16, n // 4); e = {k: np.abs(o[pos+m:pos+n-m] - s[a+m+k:a+n-m+k]).mean() for k in range(-3, 4)}; k = min(e, key=e.get); X = snd(l, ep); lag = []
+        s = R[ep]; n = b - a; m = min(16, n // 4); e = {k: np.abs(o[pos+m:pos+n-m] - s[a+m+k:a+n-m+k]).mean() for k in range(-3, 4)}; k = min(e, key=e.get); k = 0 if e[0] - e[k] < .02 else k; X = snd(l, ep); lag = []
         for f in (.2, .5, .75):
             q = int(n * f); c = max(min(96000, (n - q - 14) * SPF), 20000); i = (a + q) * SPF - 9600
             if i < 0: continue
