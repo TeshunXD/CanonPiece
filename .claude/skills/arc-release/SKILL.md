@@ -123,3 +123,12 @@ jpn_offset = 1184 + D, with D from `sync` for each part.
 One edit list serves both: a cut must miss speech in **both** languages (`speech_rd.py` + `build_rd.py list`). Measure each track's offset separately; the
 Japanese one can differ per episode. Run `snap.py` and draw frames b, b+1, b+3, b+8 of every join before encoding: shot lists can be up to 8 frames early.
 Encode with SVT preset 10, CRF 54 (1.6x faster than preset 8; 65 min came to 176-195 MB): `encode_rd.py sub 2` and `encode_rd.py dub 2` side by side took 47 min.
+
+### What the owner's Romance Dawn notes taught (use `dual.py` and `seams.py` for every new arc)
+- **Never shave a scene's first or last beat to save seconds.** Six of seven notes were this: the threat after a hit, the start of a cry, someone walking into the room.
+  Trim inside a scene, or drop a whole scene. After a cut to a new place, keep the shot that shows the place.
+- `arc-kit/seams.py WORK MODULE out.jpg` draws, for each join, what is kept AND what was removed on both sides. Read it before encoding.
+- `arc-kit/dual.py MODULE flags` lists speech running over an edge, loud sound leaking in from removed footage, and subtitles shown for part of their time.
+- A 0.5 s sound tail next to a removed eyecatch plays the start of its jingle. `dual.py audio` now drops such tails.
+- Where an eyecatch was removed, use a 0.35 s dip (`DIP`) out and in, not a hard cut. The last word stays at full level.
+- `dual.py` does list, audio, subs, flags, encode and verify for any arc; only the build module (SEGS and tables) is new per arc.

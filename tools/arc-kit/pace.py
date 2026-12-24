@@ -16,10 +16,9 @@ NAMES = ['log shot length', 'motion', 'log motion', 'speech share', 'gap since s
 
 def prep(W, ep, video, subs):
     V = 'crop=iw:ih*0.6:0:ih*0.15,scale=48:16:flags=area,format=gray'
-    P = [subprocess.Popen(['ffmpeg', '-v', 'fatal', '-y', '-i', video, *a]) for a in (
-        ['-map', '0:v:0', '-vf', V, '-fps_mode', 'passthrough', '-f', 'rawvideo', f'{W}/src{ep}.raw'],
-        ['-map', '0:v:0', '-vf', "select='not(mod(n,8))',scale=214:120", '-fps_mode', 'passthrough', '-pix_fmt', 'rgb24', '-f', 'rawvideo', f'{W}/th{ep}.rgb'],
-        ['-map', '0:a:m:language:jpn', '-ac', '1', '-ar', '48000', '-f', 'f32le', f'{W}/a{ep}.f32'])]
+    P = [subprocess.Popen(['ffmpeg', '-v', 'fatal', '-y', '-i', video, '-filter_complex', f"[0:v]split[p][q];[p]{V}[u];[q]select='not(mod(n,8))',scale=214:120[v]",   # one decode for both
+        '-map', '[u]', '-fps_mode', 'passthrough', '-f', 'rawvideo', f'{W}/src{ep}.raw', '-map', '[v]', '-fps_mode', 'passthrough', '-pix_fmt', 'rgb24', '-f', 'rawvideo', f'{W}/th{ep}.rgb',
+        '-map', '0:a:m:language:jpn', '-ac', '1', '-ar', '48000', '-f', 'f32le', f'{W}/a{ep}.f32'])]
     if any(p.wait() for p in P): sys.exit('ffmpeg failed')
     if os.path.abspath(subs) != os.path.abspath(f'{W}/s{ep}_cr.ass'): open(f'{W}/s{ep}_cr.ass', 'wb').write(open(subs, 'rb').read())
     x = np.fromfile(f'{W}/src{ep}.raw', np.uint8).reshape(-1, 768).astype(np.float32); d = np.r_[0, np.abs(np.diff(x, axis=0)).mean(1)]; c = []
