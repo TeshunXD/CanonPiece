@@ -26,7 +26,8 @@ const routes = new Map([
   ['/media/whole-cake-island-01-sub.mp4', 'CanonPiece_Whole_Cake_Island_01.mp4'],
   ['/media/whole-cake-island-02-sub.mp4', 'CanonPiece_Whole_Cake_Island_02.mp4'],
   ['/media/whole-cake-island-03-sub.mp4', 'CanonPiece_Whole_Cake_Island_03.mp4'],
-  ['/media/gaimon-special-sub.mp4', 'Anchorline_Gaimon_Special_English_Subbed.mp4'],
+  ['/media/gaimon-special-sub.mp4', 'CanonPiece_Gaimon_Special_English_Subbed.mp4'],
+  ['/media/gaimon-special-dub.mp4', 'CanonPiece_Gaimon_Special_English_Dubbed.mp4'],
 ]);
 
 const types = {

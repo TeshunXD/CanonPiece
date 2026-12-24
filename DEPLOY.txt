@@ -7,7 +7,8 @@ Files currently in the bucket root and used by catalog.js:
    CanonPiece_Orange_Town_English_Subbed.mp4    (1:27:06 cut, AV1 1080p, Dec 24 fix; replaces the older file)
    CanonPiece_Orange_Town_English_Dubbed.mp4    (same cut in English; replaces the older file)
    CanonPiece_Syrup_Village_English_Subbed.mp4  (2:44:53 cut, AV1 1080p; replaces the Dec 9 file. Over 300 MB: upload with rclone)
-   Anchorline_Gaimon_Special_English_Subbed.mp4
+   CanonPiece_Gaimon_Special_English_Subbed.mp4 (22:32 cut, AV1 1080p; new name, the old Anchorline_ file can go once this is live)
+   CanonPiece_Gaimon_Special_English_Dubbed.mp4 (same cut in English)
    CanonPiece_Baratie_English_Subbed.mp4
    CanonPiece_Return_to_Sabaody_English_Subbed.mp4
    CanonPiece_Whole_Cake_Island_01.mp4  (all of ch. 823: ep 777-778, 16:37, AV1 1080p, Dec 23)
