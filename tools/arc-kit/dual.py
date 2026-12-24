@@ -101,7 +101,7 @@ def encode(kind, workers):
 def verify(kind):
     """every frame of the finished file against the sources, no seeking: count, picture shift, stray frames, and where the sound sits (a still card matches at any shift, so a tie counts as 0)"""
     l = {'sub': 'j', 'dub': 'e'}[kind]; out = f"{W}/{B.NAME}_English_{'Subbed' if kind == 'sub' else 'Dubbed'}.mp4"; F = 'crop=iw:ih*0.6:0:ih*0.15,scale=48:16:flags=area,format=gray'
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', out, '-vf', f'crop=1440:1080:240:0,{F}', '-map', '0:v', '-fps_mode', 'passthrough', '-f', 'rawvideo', f'{W}/o_{kind}.raw', '-map', '0:a', '-ac', '1', '-ar', '48000', '-f', 'f32le', f'{W}/o_{kind}.f32'], check=True)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', out, '-vf', f'{getattr(B, "CROP", "crop=1440:1080:240:0")},{F}', '-map', '0:v', '-fps_mode', 'passthrough', '-f', 'rawvideo', f'{W}/o_{kind}.raw', '-map', '0:a', '-ac', '1', '-ar', '48000', '-f', 'f32le', f'{W}/o_{kind}.f32'], check=True)
     rd = lambda f: np.fromfile(f, np.uint8).reshape(-1, 768).astype(np.float32); o = rd(f'{W}/o_{kind}.raw'); xo = np.fromfile(f'{W}/o_{kind}.f32', np.float32); R = {}; bad = len(o) != FR; worst = 0
     print('frames', len(o), 'expected', FR, ' sound', round(len(xo) / SR, 3), 's, picture', round(FR * FD, 3), 's')
     for (ep, a, b, lab, *_), pos in zip(SEGS, starts()):
