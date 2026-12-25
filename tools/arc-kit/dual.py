@@ -4,6 +4,7 @@ MODULE: W (work dir), NAME, TITLE, SRCS {ep: video}, SUBS {ep: ass}, SEGS rows (
 GAIN {'j'|'e': {ep: dB, 'op': dB}}, CARD (ep, first, end), HOLD. A fade of DIP seconds dips picture and sound (use it where an eyecatch was removed).
 OFF {ep: ms}: how late that episode's sound sits against its picture (same opening compared across episodes: tools/arc-kit/epoff.py).
 LATE: frames missing at the start of the files (decoded frame n is really shown at (n + LATE) * 1001/24000; check with truesync.py), default 0.
+OPENC 'preset,crf': a better encode for the opening alone (fast cuts look blocky at the film's setting).
 The first row is the opening. W holds src<ep>.raw, s_<jpn|eng><ep>.npy (sound already moved into sync) and v<j|e><ep>.npy (speech on that same clock)."""
 import importlib, os, re, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
@@ -78,7 +79,7 @@ def flags():
 def groups():
     G = []
     for s in SEGS:
-        if G and G[-1][-1][0] == s[0] and G[-1][-1][2] <= s[1] and sum(x[2] - x[1] for x in G[-1]) < 7000: G[-1].append(s)
+        if G and not (len(G) == 1 and getattr(B, 'OPENC', '')) and G[-1][-1][0] == s[0] and G[-1][-1][2] <= s[1] and sum(x[2] - x[1] for x in G[-1]) < 7000: G[-1].append(s)
         else: G.append([s])
     return G
 def encode(kind, workers):
@@ -86,7 +87,7 @@ def encode(kind, workers):
     credit = ''.join(f",drawtext=fontfile={W}/fonts/OpenSans-Semibold.ttf:text='{t}':fontsize=60:fontcolor=0xF2F2F2:x=1746-tw/2:y={y}:enable='gte(t,{CARD[1]*FD-.01:.3f})'" for t, y in (('Edited by', 470), ('Teshun', 546)))
     def piece(g):
         import hashlib
-        ep, a, b = g[0][0], g[0][1], g[-1][2]; n = sum(s[2] - s[1] for s in g); last = b == CARD[2]; key = hashlib.md5(repr([(s[:3], s[6:]) for s in g]).encode()).hexdigest()[:8]; f = f'{D}/{ep}_{a}_{b}_{key}_{preset}_{crf}.ivf'
+        preset, crf = (B.OPENC if g[0] == SEGS[0] and getattr(B, 'OPENC', '') else ENC).split(','); ep, a, b = g[0][0], g[0][1], g[-1][2]; n = sum(s[2] - s[1] for s in g); last = b == CARD[2]; key = hashlib.md5(repr([(s[:3], s[6:]) for s in g]).encode()).hexdigest()[:8]; f = f'{D}/{ep}_{a}_{b}_{key}_{preset}_{crf}.ivf'
         if not os.path.exists(f):
             v = f"setpts=N*1001/24000/TB,select='{'+'.join(f'between(n,{s[1]},{s[2]-1})' for s in g)}'"
             if kind == 'sub': v += f',subtitles={W}/sub{ep}.ass:fontsdir={W}/fonts'
