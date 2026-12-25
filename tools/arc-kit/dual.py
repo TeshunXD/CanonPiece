@@ -2,18 +2,19 @@
   dual.py MODULE list | audio jpn|eng | subs | flags | encode sub|dub [workers] | verify sub|dub
 MODULE: W (work dir), NAME, TITLE, SRCS {ep: video}, SUBS {ep: ass}, SEGS rows (ep, start, end, label, sound before, sound after, fade in, fade out),
 GAIN {'j'|'e': {ep: dB, 'op': dB}}, CARD (ep, first, end), HOLD. A fade of DIP seconds dips picture and sound (use it where an eyecatch was removed).
+LATE: frames missing at the start of the files (decoded frame n is really shown at (n + LATE) * 1001/24000; check with truesync.py), default 0.
 The first row is the opening. W holds src<ep>.raw, s_<jpn|eng><ep>.npy (sound already moved into sync) and v<j|e><ep>.npy (speech on that same clock)."""
 import importlib, os, re, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 sys.path.insert(0, '.'); B = importlib.import_module(sys.argv[1]); W, SEGS, SRCS, CARD, HOLD = B.W, B.SEGS, B.SRCS, B.CARD, B.HOLD
-FD = 1001 / 24000; SR = 48000; SPF = 2002; DIP = .35; LONG = {'j': 'jpn', 'e': 'eng'}; FR = sum(s[2] - s[1] for s in SEGS) + HOLD; ENC = os.environ.get('ENC', '10,54')
+FD = 1001 / 24000; LATE = getattr(B, 'LATE', 0); SR = 48000; SPF = 2002; DIP = .35; LONG = {'j': 'jpn', 'e': 'eng'}; FR = sum(s[2] - s[1] for s in SEGS) + HOLD; ENC = os.environ.get('ENC', '10,54')
 def starts():
     p = 0
     for s in SEGS: yield p; p += s[2] - s[1]
 V = {}
 def talk(l, ep, t):
-    v = V.setdefault((l, ep), None) if (l, ep) in V else V.setdefault((l, ep), np.load(f'{W}/v{l}{ep}.npy')); i = int(t / .032); return 0 <= i < len(v) and v[i] > .5
+    t += LATE * FD; v = V.setdefault((l, ep), None) if (l, ep) in V else V.setdefault((l, ep), np.load(f'{W}/v{l}{ep}.npy')); i = int(t / .032); return 0 <= i < len(v) and v[i] > .5
 def room(l, ep, f, d, top):
     r = 0.
     while d > 0 and top and r < .9 and talk(l, ep, f * FD + r): r += .02   # a word that runs over the cut is allowed to finish
@@ -21,7 +22,7 @@ def room(l, ep, f, d, top):
     while r < top and not talk(l, ep, f * FD + d * (r + .06)): r += .02
     return min(r, top)
 S = {}
-def snd(l, ep): return S.setdefault((l, ep), None) if (l, ep) in S else S.setdefault((l, ep), np.load(f'{W}/s_{LONG[l]}{ep}.npy', mmap_mode='r'))
+def snd(l, ep): return S.setdefault((l, ep), None) if (l, ep) in S else S.setdefault((l, ep), np.load(f'{W}/s_{LONG[l]}{ep}.npy', mmap_mode='r')[LATE * SPF:])
 def level(l, ep, t, n=.25):
     x = np.asarray(snd(l, ep)[int(max(t, 0) * SR):int((max(t, 0) + n) * SR)], np.float64); return 20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-5) if len(x) else -100
 def leak(l, ep, f, d):
@@ -47,7 +48,7 @@ def events(ep):
     for x in open(B.SUBS[ep], encoding='utf-8-sig', errors='replace'):
         if x.startswith('Dialogue:'):
             p = x.rstrip('\n').split(',', 9)
-            if not re.search('name|titt?le', p[3], re.I): yield p, T(p[1]), T(p[2])
+            if not re.search('name|titt?le', p[3], re.I): yield p, T(p[1]) - LATE * FD, T(p[2]) - LATE * FD
 def subs():
     for ep in SRCS:
         t = open(B.SUBS[ep], encoding='utf-8-sig', errors='replace').read(); head = t[:t.index('Dialogue:')]; out = []
