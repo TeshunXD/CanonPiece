@@ -2,7 +2,7 @@
 Cut because the chapters don't have it or it plays twice: recaps, title cards, eyecatches and replays, previews, Zoro's early arrival at Shakky's (the manga keeps it a surprise),
 the pirate brawl and roll-call (518), Sanji shopping, the alley and market filler (519), the "New World" song and Brook's escape run (520), solo fights and Caribou's swamp (521),
 most of the training flashback and the navy reinforcements (522). The opening moved to the front. The files' own sound is in sync: no shift."""
-W = '/home/user/work/rs'; NAME = 'CanonPiece_Return_to_Sabaody'; TITLE = 'CanonPiece Return to Sabaody'; CROP = 'null'
+W = '/home/user/work/rs'; NAME = 'CanonPiece_Return_to_Sabaody'; TITLE = 'CanonPiece Return to Sabaody'; CROP = 'null'; LATE = 1; OFF = {517: -8.2, 520: -82.8}   # ms the sound sits late against the picture (negative = early)
 EPS = range(517, 523); SRCS = {e: f'{W}/src/{e}.mkv' for e in EPS}; SUBS = {e: f'{W}/subs/{e}.ass' for e in EPS}
 GAIN = {'j': {517: -3.2, 518: -2.0, 519: -1.4, 520: -2.2, 521: -3.6, 522: -3.2, 'op': -3.0}, 'e': {517: -3.8, 518: -2.9, 519: -3.2, 520: -3.7, 521: -3.7, 522: -3.2, 'op': -3.0}}
 CARD = (522, 33493, 33565); HOLD = 48
