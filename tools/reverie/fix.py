@@ -1,7 +1,7 @@
 """fix.py: corrections to the planned lists after looking at the joins. Works on plan/segs.json made by merge.py."""
 FILL = []
-END = {}
-START = {}
+END = {(886, 12488): 12487, (878, 32340): 32334, (888, 29439): 29437}
+START = {(880, 7410): 7420, (888, 8601): 8608}   # flashes of the wrong shot
 def fix(O):
     R = []
     for o in O:

@@ -20,5 +20,6 @@ for e in (878, 879, 880, 881, 882, 883, 884, 885, 886, 887, 888): EYE.add((e, la
 S = [(878, 0, 3596, 'Opening', 0, 0, 0, 0)]; dip = False
 for i, (e, a, b, lab) in enumerate(O):
     n = (e, b) in EYE; S.append((e, a, b, lab, 0 if dip else .3, 0 if n else .15, D if dip and i else 0, D if n else 0)); dip = n
+S = [(*s[:7], .36) if s[:3:2] == (878, 32334) else (*s[:5], -.07, *s[6:]) if s[:3:2] == (879, 8912) else (*s[:6], .36, s[7]) if s[:2] == (889, 25439) else s for s in S]
 S.append((889, 33089, 33209, 'To Be Continued', 0, 0, 0, 0))
 t = open('build_rv.py').read(); i = t.index('SEGS = [\n') + 9; j = t.index('\n]\nFR'); open('build_rv.py', 'w').write(t[:i] + '\n'.join('    ' + repr(s) + ',' for s in S) + t[j:]); print(len(S), 'pieces')

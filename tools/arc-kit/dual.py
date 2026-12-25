@@ -35,9 +35,10 @@ def audio(lang):
         X = snd(l, ep); g = 10 ** (B.GAIN[l]['op' if i == 0 else ep] / 20); last = i + 1 == len(SEGS); n = (b - a) * SPF; s = a * SPF
         if fo == DIP and any(talk(l, ep, b * FD - k) for k in (.05, .15, .25, .35)): fo = .05   # the picture dips, the last word stays at full level
         if fi == DIP and any(talk(l, ep, a * FD + k) for k in (.05, .15, .25, .35)): fi = .05
+        X0 = -post if post < 0 else 0; post = max(post, 0)   # a negative value = exactly that long, no waiting for the word to end
         if post and leak(l, ep, b, 1) and not talk(l, ep, b * FD): post = 0
         if pre and leak(l, ep, a, -1): pre = 0
-        pre = room(l, ep, a, -1, pre); post = room(l, ep, b, 1, post); A, Z = int(pre * SR), int(post * SR); y = X[max(s - A, 0):s + n + Z] * np.float32(g)
+        pre = room(l, ep, a, -1, pre); post = X0 or room(l, ep, b, 1, post); A, Z = int(pre * SR), int(post * SR); y = X[max(s - A, 0):s + n + Z] * np.float32(g)
         L = max(int((pre + fi) * SR), 240); y[:L] *= np.sin(np.linspace(0, np.pi / 2, L))[:, None]
         L = max(int((post + fo) * SR), 240) if not last else int(.5 * SR); y[-L:] *= np.cos(np.linspace(0, np.pi / 2, L))[:, None]
         q = p * SPF - A; d = max(-q, 0); q += d; y = y[d:]; e = min(q + len(y), len(out)); out[q:e] += y[:e - q]
@@ -56,7 +57,7 @@ def subs():
             for s in SEGS:
                 if s[0] != ep: continue
                 x, y = max(a, s[1] * FD), min(b, s[2] * FD)
-                if y - x >= min(.35, b - a - .01): out.append(','.join([p[0], hms(x), hms(y), *p[3:]]))
+                if y - x >= max(min(.35, b - a - .01), .4 * (b - a)): out.append(','.join([p[0], hms(x), hms(y), *p[3:]]))
         open(f'{W}/sub{ep}.ass', 'w', encoding='utf-8').write(head + '\n'.join(out) + '\n'); print(ep, len(out), 'lines')
 def flags():
     """what the owner notices: speech cut at an edge, sound leaks, a line shown for only part of its time, very short pieces"""

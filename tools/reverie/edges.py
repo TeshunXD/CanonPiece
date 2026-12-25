@@ -6,7 +6,7 @@ F=1001/24000; rows=[]
 P=[]
 for s in B.SEGS: P+=[(s[0],s[1],'start'),(s[0],s[2]-14,'end')]
 def g(p):
-    e,f,k=p; r=subprocess.run(['ffmpeg','-v','error','-ss',f'{max(f*F-.02,0):.4f}','-i',B.SRCS[e],'-frames:v','14','-vf','scale=112:63','-f','rawvideo','-pix_fmt','rgb24','-'],capture_output=True).stdout
+    e,f,k=p; r=subprocess.run(['ffmpeg','-v','error','-ss',f'{max((f+(f>40))*F-.02,0):.4f}','-i',B.SRCS[e],'-frames:v','14','-vf','scale=112:63','-f','rawvideo','-pix_fmt','rgb24','-'],capture_output=True).stdout
     a=np.frombuffer(r,np.uint8).reshape(-1,63,112,3); return np.concatenate(list(a),1)
 with ThreadPoolExecutor(3) as ex: R=list(ex.map(g,P))
 im=Image.new('RGB',(2*14*112+20,(len(P)//2)*77)); d=ImageDraw.Draw(im)
