@@ -36,8 +36,8 @@ def audio(lang):
     l = lang[0]; out = np.zeros((FR * SPF, 2), np.float32); st = list(starts())
     for i, ((ep, a, b, lab, pre, post, fi, fo), p) in enumerate(zip(SEGS, st)):
         X = snd(l, ep); g = 10 ** (B.GAIN[l]['op' if i == 0 else ep] / 20); last = i + 1 == len(SEGS); n = (b - a) * SPF; s = a * SPF
-        if fo == DIP and any(talk(l, ep, b * FD - k) for k in (.05, .15, .25, .35)): fo = .05   # the picture dips, the last word stays at full level
-        if fi == DIP and any(talk(l, ep, a * FD + k) for k in (.05, .15, .25, .35)): fi = .05
+        if fo >= DIP and any(talk(l, ep, b * FD - k) for k in (.05, .15, .25, .35)): fo = .05   # the picture dips, the last word stays at full level
+        if fi >= DIP and any(talk(l, ep, a * FD + k) for k in (.05, .15, .25, .35)): fi = .05
         X0 = -post if post < 0 else 0; post = max(post, 0)   # a negative value = exactly that long, no waiting for the word to end
         if post and leak(l, ep, b, 1) and not talk(l, ep, b * FD): post = 0
         if pre and leak(l, ep, a, -1): pre = 0
