@@ -2,6 +2,7 @@
 W = '/home/user/work/ba'; NAME = 'CanonPiece_Baratie'; TITLE = 'CanonPiece Baratie'; FD = 1001 / 24000
 EPS = range(19, 31); SRCS = {e: f'{W}/src/{e}.mkv' for e in EPS}; SUBS = {e: f'{W}/subs/{e}.full.ass' for e in EPS}
 GAIN = {'j': {19: -0.2, 20: -0.5, 21: -0.4, 22: -0.6, 23: -0.6, 24: -1.3, 25: -2.2, 26: -0.7, 27: -1.0, 28: -0.5, 29: -0.7, 30: 0.6, 'op': 0.5}, 'e': {19: 5.7, 20: 5.8, 21: 5.8, 22: 5.3, 23: 5.6, 24: 5.2, 25: 4.5, 26: 5.5, 27: 5.4, 28: 5.3, 29: 5.3, 30: 6.2, 'op': 5.9}}
+OFF = {e: 182.4 for e in EPS}   # ms the placed sound sat late: from ep 27 the release holds its English track exactly 1 s later, i.e. at 0.0 as shipped, so the old 1184 ms (picked by eye on Romance Dawn) is 182.4 too much; mouths against voices agree (~210)
 CARD = (30, 32921, 32992); HOLD = 48; OPENC = '8,42'
 SEGS = [
     (19, 0, 2662, 'Opening', 0, 0, 0, 0),
