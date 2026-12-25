@@ -22,6 +22,7 @@ const routes = new Map([
   ['/media/orange-town.mp4', 'Anchorline_Orange_Town_English_Dub.mp4'],
   ['/media/syrup-village-sub.mp4', 'CanonPiece_Syrup_Village_English_Subbed.mp4'],
   ['/media/baratie-sub.mp4', 'CanonPiece_Baratie_English_Subbed.mp4'],
+  ['/media/baratie-dub.mp4', 'CanonPiece_Baratie_English_Dubbed.mp4'],
   ['/media/return-to-sabaody-sub.mp4', 'CanonPiece_Return_to_Sabaody_English_Subbed.mp4'],
   ['/media/return-to-sabaody-dub.mp4', 'CanonPiece_Return_to_Sabaody_English_Dubbed.mp4'],
   ['/media/whole-cake-island-01-sub.mp4', 'CanonPiece_Whole_Cake_Island_01.mp4'],
