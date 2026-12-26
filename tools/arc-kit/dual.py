@@ -87,10 +87,12 @@ def encode(kind, workers):
     credit = ''.join(f",drawtext=fontfile={W}/fonts/OpenSans-Semibold.ttf:text='{t}':fontsize=60:fontcolor=0xF2F2F2:x=1746-tw/2:y={y}:enable='gte(t,{CARD[1]*FD-.01:.3f})'" for t, y in (('Edited by', 470), ('Teshun', 546)))
     def piece(g):
         import hashlib
-        preset, crf = (B.OPENC if g[0] == SEGS[0] and getattr(B, 'OPENC', '') else ENC).split(','); ep, a, b = g[0][0], g[0][1], g[-1][2]; n = sum(s[2] - s[1] for s in g); last = b == CARD[2]; key = hashlib.md5(repr([(s[:3], s[6:]) for s in g]).encode()).hexdigest()[:8]; f = f'{D}/{ep}_{a}_{b}_{key}_{preset}_{crf}.ivf'
+        preset, crf = (B.OPENC if g[0] == SEGS[0] and getattr(B, 'OPENC', '') else ENC).split(','); ep, a, b = g[0][0], g[0][1], g[-1][2]; n = sum(s[2] - s[1] for s in g); last = b == CARD[2]; ass = f'{W}/{"sub" if kind == "sub" else "sign"}{ep}.ass'   # Dub: translated on-screen text only (opsub.py)
+        tx = [l for l in open(ass, encoding='utf-8') if l.startswith('Style:') or l.startswith('Dialogue') and T(l.split(',', 3)[1]) < b * FD and T(l.split(',', 3)[2]) > a * FD] if os.path.exists(ass) else []
+        key = hashlib.md5(repr([(s[:3], s[6:]) for s in g] + [''.join(tx)]).encode()).hexdigest()[:8]; f = f'{D}/{ep}_{a}_{b}_{key}_{preset}_{crf}.ivf'
         if not os.path.exists(f):
             v = f"setpts=N*1001/24000/TB,select='{'+'.join(f'between(n,{s[1]},{s[2]-1})' for s in g)}'"
-            if kind == 'sub': v += f',subtitles={W}/sub{ep}.ass:fontsdir={W}/fonts'
+            if os.path.exists(ass): v += f',subtitles={ass}:fontsdir={W}/fonts'
             for s in g:   # enable= keeps a fade from blacking out the other pieces of the same pass
                 if s[6]: v += f",fade=t=in:st={s[1]*FD:.4f}:d={s[6]}:enable='between(t,{s[1]*FD-.01:.4f},{s[1]*FD+s[6]+.1:.4f})'"
                 if s[7]: v += f",fade=t=out:st={(s[2]-1)*FD-s[7]:.4f}:d={s[7]}:enable='between(t,{s[2]*FD-s[7]-.2:.4f},{s[2]*FD-.01:.4f})'"

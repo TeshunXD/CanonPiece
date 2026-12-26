@@ -1,0 +1,80 @@
+{
+ "files": [
+  "/home/user/work/op/01 en.ass",
+  "/home/user/work/op/02 en.ass",
+  "/home/user/work/op/03 en.ass",
+  "/home/user/work/op/04 en.ass",
+  "/home/user/work/op/05 en.ass",
+  "/home/user/work/op/06 en.ass",
+  "/home/user/work/op/07 en.ass",
+  "/home/user/work/op/08 en.ass"
+ ],
+ "opening": {
+  "file": "/home/user/work/op/op_ott.ass",
+  "ep": 892,
+  "shift": 10.705,
+  "end": 131,
+  "signs_end": 677
+ },
+ "names": {
+  "Cat Viper": "Nekomamushi",
+  "Dogstorm": "Inuarashi",
+  "Straw Hat-ya": "Straw Hat",
+  "Tra-guy": "Traffy",
+  "Paradise Farm": "Halcyon Farm",
+  "Orochi-sama": "Lord Orochi",
+  "Kaido-san": "Kaido",
+  "Sanji-san": "Sanji",
+  "Otama-chan's": "Otama's",
+  "Otama-chan": "Otama",
+  "Paramount War": "Summit War",
+  "Sandai Kitetsu": "Kitetsu III",
+  "the Land of Wano": "Wano",
+  "Land of Wano": "Wano"
+ },
+ "drop": [
+  "^NAVY$"
+ ],
+ "skip": [
+  [
+   891,
+   4080,
+   4180,
+   "At Sea"
+  ],
+  [
+   899,
+   29855,
+   29880,
+   "Atop"
+  ],
+  [
+   903,
+   13800,
+   13860,
+   "Luffy-no|Sumo|Record|Usopp"
+  ]
+ ],
+ "signs": [
+  [
+   897,
+   10034,
+   10092,
+   "21 Great Grade Swords"
+  ]
+ ],
+ "restyle": {
+  "05 Captions Wano": [
+   "06 Captions Wano",
+   "{\\an2}",
+   "{\\fnT3\\fs52\\b1\\bord3}"
+  ]
+ },
+ "top": [
+  [
+   900,
+   27271,
+   27402
+  ]
+ ]
+}

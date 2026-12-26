@@ -44,7 +44,13 @@ def plan(i):
             if best is None or s < best[0]: best = (s, float(t), h, p, d)
     return dict(kind='x', c=best[1], h=best[2], bad=best[3], diff=best[4], alike=alike, run=run, pre=pre)
 # joins of the English track set by hand from word timings: (ep, end of the piece before): (old sound stops, new sound starts, fade), seconds after the cut
-HAND = {(892, 19245): (.38, .06, .04), (900, 24086): (.20, .14, .05), (908, 11822): (.43, .37, .05)} if K == 'e' else {}
+HAND = {(892, 19245): (.38, .06, .04), (900, 24086): (.20, .14, .05), (908, 11822): (.43, .37, .05)} if K == 'e' else {}   # (keys follow the cut: a patched edge needs a new line in sound.txt)
+# sound.txt: 'j|e|b EP END | OLD NEW FADE  # why': the same by hand for the patched joins (b = both languages); 'j|e|b EP END | like C H' = crossfade centre and half width
+import os
+if os.path.exists('sound.txt'):
+    for l in open('sound.txt'):
+        q = l.split('#')[0].split()
+        if q and q[0] in (K, 'b'): HAND[int(q[1]), int(q[2])] = (float(q[5]) + float(q[6]), float(q[5]) - float(q[6]), 2 * float(q[6])) if q[4] == 'like' else tuple(map(float, q[4:7]))
 def main():
     st = list(B.starts()); N = B.FR * SPF; out = np.zeros((N, 2), np.float32); P = [plan(i) for i in range(len(B.SEGS) - 1)]
     for i, s in enumerate(B.SEGS):

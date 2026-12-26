@@ -44,14 +44,39 @@ def merged(ep, a, b, C):
         if O and x - O[-1][1] < SHORT: O[-1] = (O[-1][0], max(y, O[-1][1]), d or O[-1][2])
         else: O.append((x, y, d))
     return [o for o in O if (ep, *o[:2]) not in RESTORE]
+# patches.txt: the owner's notes, applied last. One change per line, '#' starts a remark:
+#   EP cut A-B -> C-D [d]    the footage removed at A-B becomes C-D (d = dip the picture and sound there); 'none' instead of C-D puts it all back
+#   EP cut + C-D [d]         a new cut
+#   EP in A -> C  /  EP out B -> D    a block's first frame / its end (one past the last frame); add 'dip' for a dip on that side, 'nodip' for none
+import re
+PF = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'patches.txt'); PC, PI, PO, USED = {}, {}, {}, set()
+for l in (open(PF) if os.path.exists(PF) else ()):
+    l = l.split('#')[0].strip()
+    if not l: continue
+    m = re.fullmatch(r'(\d+) cut (\+|(\d+)-(\d+) ->) ?(none|(\d+)-(\d+)( d)?)', l)
+    if m: PC.setdefault(int(m[1]), []).append(((int(m[3]), int(m[4])) if m[3] else None, None if m[5] == 'none' else (int(m[6]), int(m[7]), bool(m[8])), l)); continue
+    m = re.fullmatch(r'(\d+) (in|out) (\d+) -> (\d+)( dip| nodip)?', l); assert m, 'cannot read: ' + l
+    (PI if m[2] == 'in' else PO)[int(m[1]), int(m[3])] = (int(m[4]), {None: None, ' dip': .35, ' nodip': 0}[m[5]], l)
+def patched(ep, a, b, C):
+    for old, new, l in PC.get(ep, ()):
+        if old:
+            if not a < old[0] < b: continue
+            k = [c for c in C if c[:2] == old]; assert k, f'no cut {old} in {ep}: ' + l; C.remove(k[0]); USED.add(l)
+        elif not a < new[0] < b: continue
+        if new: C.append(new); USED.add(l)
+    C.sort(); assert all(x[1] <= y[0] for x, y in zip(C, C[1:])), f'cuts overlap in {ep}'; return C
 SEGS = [(892, 0, 3131, 'Opening', 0, 0, 0, 0)]
 for ep, a, b, lab, fi, fo, cuts in BLOCKS:
     P = [a]; C = []
     for c in cuts.split(): x, y = c.rstrip('d').split('-'); C.append((int(x), int(y), c[-1] == 'd'))
-    C = merged(ep, a, b, C); prev = a; f = fi
+    C = merged(ep, a, b, C)
+    if (ep, a) in PI: v = PI[ep, a]; USED.add(v[2]); a = v[0]; fi = fi if v[1] is None else v[1]
+    if (ep, b) in PO: v = PO[ep, b]; USED.add(v[2]); b = v[0]; fo = fo if v[1] is None else v[1]
+    C = patched(ep, a, b, [c for c in C if c[0] < b and c[1] > a]); prev = a; f = fi
     for n, (x, y, d) in enumerate(C + [(b, None, None)]):
         end = y is None; assert x > prev, (ep, x, prev)
         SEGS.append((ep, prev, x, lab, 0 if f else I, 0 if (fo if end else d) else O, f, fo if end else D * d)); prev, f = y, D * bool(d)
+left = {l for p in PC.values() for *_, l in p} | {v[2] for p in (PI, PO) for v in p.values()} - USED; assert not left - USED, left - USED
 SEGS.append((*CARD, 'To Be Continued', 0, 0, 0, 0))
 GAIN = {'j': {**{e: round(-24.4 - v, 1) for e, v in RMS.items()}, 'op': -3.0}, 'e': {**{e: round(-24.4 - v, 1) for e, v in RMSE.items()}, 'op': 1.6}}
 FR = sum(s[2] - s[1] for s in SEGS) + HOLD
