@@ -31,6 +31,7 @@ const routes = new Map([
   ['/media/reverie-sub.mp4', 'CanonPiece_Reverie_English_Subbed.mp4'],
   ['/media/reverie-dub.mp4', 'CanonPiece_Reverie_English_Dubbed.mp4'],
   ['/media/wano-act-1-sub.mp4', 'CanonPiece_Wano_Act_1_Part_1_English_Subbed.mp4'],
+  ['/media/wano-act-1-dub.mp4', 'CanonPiece_Wano_Act_1_Part_1_English_Dubbed.mp4'],
   ['/media/gaimon-special-sub.mp4', 'CanonPiece_Gaimon_Special_English_Subbed.mp4'],
   ['/media/gaimon-special-dub.mp4', 'CanonPiece_Gaimon_Special_English_Dubbed.mp4'],
 ]);
