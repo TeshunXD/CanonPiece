@@ -1,0 +1,67 @@
+890 cut 10725-24278 -> 10800-24278 d   # note 01: the line ends inside its shot, the eye shot is no longer a flash
+890 cut 24862-25117 -> 24840-25026     # note 02: out of the dissolve, in on the wide shot of Nekomamushi
+890 cut 29039-29171 -> 29083-29171     # note 03: the memory plays to its end, joined where the sound is quiet
+890 cut 30462-31054 -> 30621-31054     # note 04: Weevil is seen while they talk about him, "I'm Whitebeard's son, right?!" > "Is that true?!"
+892 cut 11573-11822 -> 11620-11822     # note 05: the whole confetti shot
+892 cut 21181-22992 -> 21251-21376     # note 06: he asks for the sheet
+892 cut + 21494-22992                  # note 06: and reads the name, which leads to Zoro
+892 cut 30215-30656 -> 30246-30586     # note 07: the crab comes off and walks away
+893 cut 6277-6914 -> 6277-6784         # note 08: the fight he talks about; sound closer
+893 cut 7998-8125 -> 7998-8061         # note 09: he takes the hat off, then talks
+893 cut 8331-8663 -> 8466-8663         # note 10: the first part of the memory, to a shot change
+893 cut 17965-18944 -> 17984-18758     # note 11: trigger, shot, dodge
+893 cut 20063-20247 -> none            # note 12: the kick lands
+893 cut 21805-22149 -> 22000-22068     # note 13: the haki hits the others, the baboon falls
+893 out 33250 -> 33319 dip             # note 14: the camera move ends
+894 in 5038 -> 5038 dip                # note 14
+894 cut 10276-10589 -> 10276-10589 d   # note 15: road > house, a change of place
+894 cut 21736-22174 -> 21736-22174     # note 16: same scene, no dip
+894 cut 31055-31263 -> 31043-31267 d   # note 17: out before the dissolve, in after the wipe
+894 cut 32352-32554 -> 32424-32559 d   # note 18: a moment of the view, no stray frames, change of place
+897 cut + 6637-7387                    # note 19: "I'm gonna take Tama!" > he walks off > "Wait, you fool!"
+897 cut 11196-11302 -> none            # note 20: he throws him down
+897 cut 18004-18349 -> 17991-18272     # note 21: no stray paw, they come out of the forest
+897 cut 18666-20940 -> 18610-20940     # note 22: straight cut, as long as One Pace's
+897 cut 25813-26158 -> 25813-25969     # note 23: the second man is cut down
+898 cut 24469-24772 -> 24456-24738     # note 24: no stray close-up, whole shot of Hawkins
+898 cut 24968-25275 -> 24951-25275     # note 25: no stray wide shot
+898 cut 26971-27328 -> 27037-27149     # note 26: the card takes one of them, he cuts his comrade down
+899 cut 8185-13506 -> 8185-13445       # note 27: the nails come
+899 cut 13564-14830 -> 13564-13685     # note 27: one hits his head, he bleeds
+899 cut + 13813-14830                  # note 27
+899 cut 18568-19483 -> 18568-18929     # note 28: it brakes and stops
+899 cut + 19079-19483                  # note 28
+899 cut 24508-24622 -> 24539-24622     # note 29: whole shot of Tama
+899 cut 24695-24910 -> 24840-24910     # note 29: the music ends first
+900 cut 14425-14994 -> 14637-14994     # note 30: the bowl is served, the music ends first
+900 cut 15462-15862 -> 15462-15762     # note 31: she drinks
+900 cut 15900-16672 -> 15990-16672     # note 31: and swallows
+900 cut 29161-30708 -> 29188-29366     # note 32: he breaks the arrows
+900 cut + 29425-29516                  # note 32
+900 cut + 29574-30708                  # note 32
+900 cut 31963-32050 -> none            # note 33: the memory runs through
+902 cut 28102-28333 -> 28231-28333     # note 34: the slash
+902 out 32979 -> 32750                 # note 35: from the clash of the hands
+903 in 8918 -> 8852                    # note 35: straight to both of them, one cut in place of three
+903 cut 8995-9074 -> none              # note 35
+903 cut 14640-16804 -> 14706-16804     # note 36: he slips away > "You're like a rat!"
+903 cut 22453-22622 -> 22521-22622     # note 37: he lands first
+903 cut 26104-26585 -> 26179-26585     # note 38: whole shot from above
+903 cut 26741-27200 -> 26790-27094     # note 39: he flies out over the crowd, then Tama's place
+903 cut 27748-28045 -> 27770-28100     # note 40: smoke > smoke, one cut in place of two
+903 cut 28096-28276 -> none            # note 40
+903 cut 29031-29202 -> 29031-29122     # note 41: he lifts his arms
+903 cut 31761-31946 -> 31848-31936     # note 42: the look he calls cute
+904 cut 19849-20033 -> 19814-19934     # note 43: Holdem gets out from under him
+905 cut 9964-10056 -> none             # note 44: the lion and Speed are seen
+905 cut 18885-19224 -> 18962-19224     # note 45: whole shot of Hawkins
+905 cut 30278-30494 -> 30296-30419     # note 46: Holdem's blow, then Tama's face
+905 out 33061 -> 33208                 # note 47: the fist goes through before he burns in the sky
+906 cut 8591-8698 -> none              # note 48: the arm catches her
+906 cut 17632-18211 -> 17618-18092     # note 49: no stray laugh, Luffy's back turns into Ace's
+906 cut 32381-32569 -> none            # note 50: Law jumps on
+908 cut 16343-16472 -> 16343-16395     # note 51: the people eat, then Luffy
+908 cut 19738-20383 -> 19764-20383 d   # note 52: he turns round, then the change of place
+908 cut 20442-20851 -> 20500-20851     # note 52: treasure and food, no short piece
+908 cut 21532-22090 -> 21532-21980     # note 53: the bite
+908 cut 25381-32197 -> 25430-32197 d   # note 54: whole reaction, then the change of time
