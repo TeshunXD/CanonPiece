@@ -43,6 +43,8 @@ def plan(i):
             s = p + d * .5 + max(lv - 8, 0) * .12 + abs(t) * 2.5 + (.3 - h) * 4
             if best is None or s < best[0]: best = (s, float(t), h, p, d)
     return dict(kind='x', c=best[1], h=best[2], bad=best[3], diff=best[4], alike=alike, run=run, pre=pre)
+# joins of the English track set by hand from word timings: (ep, end of the piece before): (old sound stops, new sound starts, fade), seconds after the cut
+HAND = {(892, 19245): (.38, .06, .04), (900, 24086): (.20, .14, .05), (908, 11822): (.43, .37, .05)} if K == 'e' else {}
 def main():
     st = list(B.starts()); N = B.FR * SPF; out = np.zeros((N, 2), np.float32); P = [plan(i) for i in range(len(B.SEGS) - 1)]
     for i, s in enumerate(B.SEGS):
@@ -61,6 +63,10 @@ def main():
         elif r:
             E = n + int((r['c'] + r['h']) * SR); O = max(int(2 * r['h'] * SR), 240)
             if r.get('run', 0) > max(r['c'] - r['h'] * .3, 0): E = n + int((r['run'] + .09) * SR); O = max(int(.1 * SR), 240)
+        h = HAND.get((B.SEGS[i - 1][0], B.SEGS[i - 1][2])) if i else None
+        if h: S = int(h[1] * SR); I = int(h[2] * SR)
+        h = HAND.get((e, b))
+        if h: E = n + int(h[0] * SR); O = int(h[2] * SR)
         if not r: E = n + B.HOLD * SPF; O = int(.5 * SR)
         y = raw(e, a * SPF + S, a * SPF + E) * np.float32(g); I, O = min(I, len(y) // 2), min(O, len(y) // 2)
         y[:I] *= np.sin(np.linspace(0, np.pi / 2, I))[:, None]; y[-O:] *= np.cos(np.linspace(0, np.pi / 2, O))[:, None]
