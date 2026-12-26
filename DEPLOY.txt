@@ -9,13 +9,14 @@ Files currently in the bucket root and used by catalog.js:
    CanonPiece_Syrup_Village_English_Subbed.mp4  (2:44:53 cut, AV1 1080p; replaces the Dec 9 file. Over 300 MB: upload with rclone)
    CanonPiece_Gaimon_Special_English_Subbed.mp4 (22:32 cut, AV1 1080p; new name, the old Anchorline_ file can go once this is live)
    CanonPiece_Gaimon_Special_English_Dubbed.mp4 (same cut in English)
-   CanonPiece_Baratie_English_Subbed.mp4 (3:35:05, AV1 1080p, ch. 42-68, replaces the 540p file; use rclone)
+   CanonPiece_Baratie_English_Subbed.mp4 (3:12:41, AV1 1080p, ch. 42-68, replaces the 540p file; use rclone)
    CanonPiece_Baratie_English_Dubbed.mp4 (same cut in English; use rclone)
    CanonPiece_Return_to_Sabaody_English_Subbed.mp4 (1:35:55 cut, AV1 1080p; replaces the older 720p file)
    CanonPiece_Return_to_Sabaody_English_Dubbed.mp4 (same cut in English)
    CanonPiece_Whole_Cake_Island_01.mp4  (all of ch. 823: ep 777-778, 16:37, AV1 1080p, Dec 23)
    CanonPiece_Reverie_English_Subbed.mp4 (1:30:17, AV1 1080p, ch. 903-908)
    CanonPiece_Reverie_English_Dubbed.mp4 (same cut in English)
+   CanonPiece_Wano_Act_1_Part_1_English_Subbed.mp4 (2:56:13, AV1 1080p, ch. 909-918; use rclone)
 
 HLS releases made with tools/build-arc.sh go in the bucket under hls/<release-id>/ and are
 served by the worker at /media/hls/<release-id>/… (add `hls:` to that release in catalog.js).

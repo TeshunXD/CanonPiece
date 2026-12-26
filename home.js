@@ -1,7 +1,7 @@
-import { arcs, sagas } from './catalog.js?v=46';
-import { arrowNav, format, icons } from './ui.js?v=46';
-import { getLastPlayed } from './watch-library.js?v=46';
-import { artHTML, esc, findArc, metaParts, runtime, status } from './cards.js?v=46';
+import { arcs, sagas } from './catalog.js?v=47';
+import { arrowNav, format, icons } from './ui.js?v=47';
+import { getLastPlayed } from './watch-library.js?v=47';
+import { artHTML, esc, findArc, metaParts, runtime, status } from './cards.js?v=47';
 
 const $ = id => document.getElementById(id);
 const watchUrl = (arc, play = false) => `/watch${play ? '?play' : ''}#${arc.id}`;
