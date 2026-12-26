@@ -29,4 +29,4 @@ FR = sum(s[2] - s[1] for s in SEGS) + HOLD
 def starts():
     p = 0
     for s in SEGS: yield p; p += s[2] - s[1]
-OPENC = '8,45'
+OPENC = '8,54'
