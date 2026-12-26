@@ -67,7 +67,7 @@ def flags():
     st = list(starts())
     for i, s in enumerate(SEGS):
         ep, a, b = s[:3]; o = []
-        for l in 'je':
+        for l in getattr(B, 'LANGS', 'je'):
             if i and talk(l, ep, a * FD + .03) and talk(l, ep, a * FD - .06): o.append(f'{LONG[l]} speech running at start')
             if i + 1 < len(SEGS) and talk(l, ep, b * FD - .06) and talk(l, ep, b * FD + .03): o.append(f'{LONG[l]} speech running at end')
             if i + 1 < len(SEGS) and leak(l, ep, b, 1): o.append(f'{LONG[l]} loud sound right after end (tail dropped)')

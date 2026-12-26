@@ -30,10 +30,11 @@ BLOCKS = [   # ep, start, end, label, fade in, fade out, cuts
  (904, 22817, 25541, '917 Speed and the treasure ship', 0, D, '22994-23103 23389-23432 24668-24750'),
  (905, 6138, 33061, '917 taking Tama back, Red Hawk', D, 0, '7035-7124 7455-7526 8124-8522 8852-8950 9964-10056 11400-11757 11950-12065 13094-13265 14170-14274 14820-15031 15196-15272 15690-15769 16060-16152 16420-16726 17464-17718 18066-18150 19020-19224 19771-20616d 23161-23254 23837-23899 24023-24511 25843-29577 30951-31023 31060-31142'),
  (906, 7619, 33083, '918 Speed tamed, Law and Hawkins', 0, 0, '7943-8043 9274-9395 9490-9637 10063-10229 11201-13900 17961-18211 18798-18939 19180-19319 19714-19914 20248-20340 20566-20804 21150-21272 21352-22115 22689-22742 24977-25097 25280-25437 25930-26027 26165-26282 27300-28399 28454-28545 29470-29489 32720-32832'),
- (908, 6529, 33317, '918 treasure ship at Okobore, the graves', 0, 0, '9990-10069 11042-11173 11289-11391 11822-11938 12521-12929 13214-13329 15574-15792 16343-16472 18480-18592 19738-20383d 20442-20851 20970-21113 21532-21980 22937-23254 23607-23859 24573-24712 25381-32339'),
+ (908, 6529, 33317, '918 treasure ship at Okobore, the graves', 0, 0, '9990-10069 11042-11173 11289-11391 11822-11938 12521-12929 13214-13329 15574-15792 16343-16472 18480-18592 19738-20383d 20442-20851 20970-21113 21532-21980 22937-23254 23607-23859 24573-24712 25381-32197d'),
 ]
 import os
 TRIMS = [tuple(map(int, l.split()[:3])) for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'trims.txt')) if l[0].isdigit()]
+RF = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'restore.txt'); RESTORE = {tuple(map(int, l.split())) for l in open(RF)} if os.path.exists(RF) else set()   # trims put back (thin.py)
 SHORT = 34   # a kept piece shorter than this between two cuts is dropped too
 def merged(ep, a, b, C):
     """scene cuts and small trims of one block as one clean list"""
@@ -41,7 +42,7 @@ def merged(ep, a, b, C):
     for x, y, d in C:
         if O and x - O[-1][1] < SHORT: O[-1] = (O[-1][0], max(y, O[-1][1]), d or O[-1][2])
         else: O.append((x, y, d))
-    return O
+    return [o for o in O if (ep, *o[:2]) not in RESTORE]
 SEGS = [(892, 0, 3131, 'Opening', 0, 0, 0, 0)]
 for ep, a, b, lab, fi, fo, cuts in BLOCKS:
     P = [a]; C = []
