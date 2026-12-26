@@ -2,7 +2,7 @@
 Shots under 12 frames are joined to the one before; long shots are shown in pieces, so a hold is visible."""
 import sys, re, numpy as np
 from PIL import Image, ImageDraw
-W = '/home/user/work/wn'; F = 1001 / 24000; TS = lambda t: (lambda h, m, s: int(h) * 3600 + int(m) * 60 + float(s))(*t.split(':'))
+W = __import__('os').environ.get('WORK', '/home/user/work/wn'); F = 1001 / 24000; TS = lambda t: (lambda h, m, s: int(h) * 3600 + int(m) * 60 + float(s))(*t.split(':'))
 def lines(e):
     o = []
     for l in open(f'{W}/subs/{e}.ass', encoding='utf-8-sig', errors='replace'):

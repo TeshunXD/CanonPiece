@@ -1,8 +1,8 @@
 """check.py [MODULE]: every edge of the edit against the shot changes, the subtitles and the speech map. Prints only what needs a look."""
 import sys, importlib, numpy as np
-sys.path.insert(0, '.'); B = importlib.import_module(sys.argv[1] if len(sys.argv) > 1 and sys.argv[1].startswith('build') else 'build_wn1'); from sheet import lines
+sys.path.insert(0, '.'); B = importlib.import_module(sys.argv[1] if len(sys.argv) > 1 and sys.argv[1].startswith('build') else __import__('os').environ.get('BUILD', 'build_wn1')); from sheet import lines
 W, F = B.W, 1001 / 24000; R = {}; C = {}; L = {}; V = {}
-for e in B.EPS:
+for e in B.SRCS:
     r = np.memmap(f'{W}/src{e}.raw', np.uint8, 'r'); R[e] = r[:len(r) // 768 * 768].reshape(-1, 768); C[e] = np.load(f'{W}/cuts{e}.npy'); L[e] = lines(e); V[e] = np.load(f'{W}/vj{e}.npy')
 talk = lambda e, f: V[e][int((f + 1) * F / .032)] > .5
 def jump(e, k): x = np.asarray(R[e][k - 1:k + 1], np.int16); return np.abs(x[1] - x[0]).mean()

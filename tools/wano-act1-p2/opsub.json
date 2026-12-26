@@ -1,0 +1,95 @@
+{
+ "files": [
+  "/home/user/work/op/07 en.ass",
+  "/home/user/work/op/08 en.ass",
+  "/home/user/work/op/09 en.ass",
+  "/home/user/work/op/10 en.ass",
+  "/home/user/work/op/11 en.ass",
+  "/home/user/work/op/12 en.ass",
+  "/home/user/work/op/13 en.ass",
+  "/home/user/work/op/14 en.ass"
+ ],
+ "opening": {
+  "file": "/home/user/work/op/op_ott.ass",
+  "ep": 892,
+  "shift": 10.705,
+  "end": 131,
+  "signs_end": 677
+ },
+ "names": {
+  "Cat Viper": "Nekomamushi",
+  "Dogstorm": "Inuarashi",
+  "Straw Hat-ya": "Straw Hat",
+  "Tra-guy": "Traffy",
+  "Paradise Farm": "Halcyon Farm",
+  "Orochi-sama": "Lord Orochi",
+  "Kaido-san": "Kaido",
+  "Sanji-san": "Sanji",
+  "Otama-chan's": "Otama's",
+  "Otama-chan": "Otama",
+  "Paramount War": "Summit War",
+  "Sandai Kitetsu": "Kitetsu III",
+  "the Land of Wano": "Wano",
+  "Land of Wano": "Wano"
+ },
+ "drop": [
+  "^NAVY$",
+  "^(MO|NO|ODEN|WASABI)$"
+ ],
+ "skip": [
+  [
+   909,
+   4880,
+   5200,
+   "Grave|Retainer|Kozuki"
+  ],
+  [
+   916,
+   31500,
+   32300,
+   "^Urrgh|^I'll [Gg]et [Ee]ven"
+  ],
+  [
+   909,
+   15430,
+   15445,
+   "^Grave Of"
+  ],
+  [
+   910,
+   16835,
+   16850,
+   "^Grave Of"
+  ]
+ ],
+ "signs": [
+  [
+   909,
+   15437,
+   15481,
+   "{\\an8}Graves of Kozuki Oden, Kozuki Momonosuke\\Nand their retainers Kin'emon, Kanjuro and Raizo"
+  ],
+  [
+   910,
+   16841,
+   16955,
+   "{\\an8}Graves of Kozuki Oden, Kozuki Momonosuke\\Nand their retainers Kin'emon, Kanjuro and Raizo"
+  ]
+ ],
+ "restyle": {
+  "05 Captions Wano": [
+   "06 Captions Wano",
+   "{\\an2}",
+   "{\\fnT3\\fs52\\b1\\bord3}"
+  ]
+ },
+ "top": [],
+ "fix": [],
+ "stretch": [
+  [
+   916,
+   11826,
+   11820
+  ]
+ ]
+}

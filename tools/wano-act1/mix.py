@@ -1,7 +1,7 @@
 """mix.py [jpn|eng]: the Japanese (or English) master. The picture cut stays exact; only the point where the SOUND changes over may move up to 0.6 s to the place
 where both sides are wordless and sound most alike, with a crossfade there. A word running over a cut may finish. Prints every join: mix.txt / mix_eng.txt."""
 import sys, subprocess, numpy as np
-import build_wn1 as B
+import importlib, os, sys; sys.path[:0] = ['.', os.path.dirname(os.path.abspath(__file__))]; B = importlib.import_module(os.environ.get('BUILD', 'build_wn1'))
 SR, SPF, W = 48000, 2002, B.W; DIP = .35; L8 = int(.02 * SR); LG = sys.argv[1] if len(sys.argv) > 1 else 'jpn'; K = LG[0]
 off = lambda e: B.LATE * SPF + round(B.OFF.get(e, 0) * 48)
 X, V, FT = {}, {}, {}

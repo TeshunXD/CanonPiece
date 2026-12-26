@@ -71,7 +71,7 @@ def main():
                 if b - a < .5: continue
             if up and any(not q[2] and min(b, q[1]) - max(a, q[0]) > -.5 for q in X): continue
             for u, v in C.get('names', {}).items(): t = re.sub(rf'\b{u}\b', v, t)
-            if up: X.append((a, b, False, note, '5', ['', '0', '0', '0', ''], '{\\an8\\i0}' + plain.title())); print(ep, 'sign from the episode', round(a / F), plain)
+            if up: X.append((a, b, False, note, '5', ['', '0', '0', '0', ''], '{\\an8\\i0}' + __import__('string').capwords(plain))); print(ep, 'sign from the episode', round(a / F), plain)
             else: X.append((a, b, True, main_, '0', ['', '0', '0', '0', ''], t))
         if O.get('ep') == ep:
             for x in open(O['file'], encoding='utf-8-sig', errors='replace'):

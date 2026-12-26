@@ -2,7 +2,7 @@
 one side always sits on a shot change, sound and picture on both sides must fit, a breath stays after each line, and footage the pacing model calls slow goes first.
 Writes EP FIRST LAST ROUGH SLOW lines; every one of them is then looked at (look.py) before it goes into trims.txt."""
 import sys, json, numpy as np
-sys.path[:0] = [".", "../arc-kit"]; import pace as P, build_wn1 as B
+sys.path[:0] = [".", "../arc-kit"]; import pace as P; import importlib, os, sys; sys.path[:0] = ['.', os.path.dirname(os.path.abspath(__file__))]; B = importlib.import_module(os.environ.get('BUILD', 'build_wn1'))
 from sheet import lines
 W, F, SPF = B.W, 1001 / 24000, 2002; M = json.load(open(P.MODEL)); G = float(sys.argv[2]) if len(sys.argv) > 2 else 1.; out = []
 KEEP, MIN, MAX = 26, 14, int(sys.argv[3]) if len(sys.argv) > 3 else 9999   # quiet frames that stay in a stretch, shortest removal

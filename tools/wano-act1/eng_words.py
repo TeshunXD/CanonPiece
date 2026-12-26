@@ -1,5 +1,5 @@
 """eng_words.py K N: at every join where English talking is close to the edge, what is said in the finished mix and in the episode on both sides (part K of N)."""
-import sys, numpy as np, build_wn1 as B
+import sys, numpy as np; import importlib, os, sys; sys.path[:0] = ['.', os.path.dirname(os.path.abspath(__file__))]; B = importlib.import_module(os.environ.get('BUILD', 'build_wn1'))
 from faster_whisper import WhisperModel
 K, N = map(int, sys.argv[1:3]); W = B.W; M = WhisperModel('small.en', cpu_threads=1, compute_type='int8'); mm = np.memmap(f'{W}/mix16.f32', np.float32, 'r'); F = 1001 / 24000; V = {}; X = {}
 v = lambda e: V.setdefault(e, np.load(f'{W}/ve{e}.npy')); x = lambda e: X.setdefault(e, np.load(f'{W}/s_eng{e}.npy', mmap_mode='r'))

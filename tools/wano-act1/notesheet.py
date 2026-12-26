@@ -1,6 +1,6 @@
 """notesheet.py [K N]: one picture per owner's note: 12 stills before the join, the removed footage (yellow frame numbers), 12 stills after, plus the lines spoken in it.
 Out: W/notes/NN.jpg and W/notes/NN.txt. th<ep>.rgb holds small stills when they match; otherwise frames come from the source."""
-import re, subprocess, sys, numpy as np, build_wn1 as B
+import re, subprocess, sys, numpy as np; import importlib, os, sys; sys.path[:0] = ['.', os.path.dirname(os.path.abspath(__file__))]; B = importlib.import_module(os.environ.get('BUILD', 'build_wn1'))
 from PIL import Image, ImageDraw
 F = 1001 / 24000; W = B.W; st = list(B.starts()); K, N = map(int, sys.argv[1:3]) if len(sys.argv) > 2 else (0, 1)
 T = lambda v: (lambda h, m, s: int(h) * 3600 + int(m) * 60 + float(s))(*v.split(':'))

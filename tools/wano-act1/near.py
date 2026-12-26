@@ -1,5 +1,5 @@
 """near.py: a kept piece under 2.9 s between two trims reads as a flicker: put back the smaller trim beside it when it is 7.5 s or less. Repeats until nothing changes."""
-import importlib, build_wn1 as B
+import importlib; import importlib, os, sys; sys.path[:0] = ['.', os.path.dirname(os.path.abspath(__file__))]; B = importlib.import_module(os.environ.get('BUILD', 'build_wn1'))
 F = 1001 / 24000; k = 0
 while True:
     S = B.SEGS; add = set()

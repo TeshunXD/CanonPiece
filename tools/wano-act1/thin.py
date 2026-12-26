@@ -1,6 +1,6 @@
 """thin.py [go]: too many tiny trims chop the music and the rhythm. Puts back a trim inside a scene when it gains little for the risk:
 under 3 s always; under 5 s if the sound does not match across it; under 7 s if the shot jumps on itself."""
-import re, sys, numpy as np, build_wn1 as B
+import re, sys, numpy as np; import importlib, os, sys; sys.path[:0] = ['.', os.path.dirname(os.path.abspath(__file__))]; B = importlib.import_module(os.environ.get('BUILD', 'build_wn1'))
 F = 1001 / 24000; S = [list(s) for s in B.SEGS]; M = {}
 for l in open(f'{B.W}/mix.txt'):
     m = re.search(r'#(\d+) (\d+) (\d+) \| (\d+) (\d+) (\w+) .*level (-?\d+) > (-?\d+) alike (\S+) bad ([\d.]+)', l); M[tuple(map(int, m.groups()[1:5]))] = (m[6], int(m[7]), int(m[8]), np.nan_to_num(float(m[9]), nan=1.), float(m[10]))

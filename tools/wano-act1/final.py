@@ -1,7 +1,7 @@
 """final.py OUT.jpg EP-FIRST-LAST ...: the shots an edit KEEPS in these stretches (first frame number, seconds, line said)."""
 import sys, numpy as np
 from PIL import Image, ImageDraw
-import build_wn1 as B, check as K
+import importlib, os, sys; sys.path[:0] = ['.', os.path.dirname(os.path.abspath(__file__))]; B = importlib.import_module(os.environ.get('BUILD', 'build_wn1')); import check as K
 F = 1001 / 24000
 def main(out, rng):
     cells = []

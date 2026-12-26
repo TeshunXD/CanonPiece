@@ -1,5 +1,5 @@
 """sound.py: where the sound of every kept piece sits in master_jpn.wav against its own picture (0 = as in the episode)."""
-import subprocess, collections, numpy as np, build_wn1 as B
+import subprocess, collections, numpy as np; import importlib, os, sys; sys.path[:0] = ['.', os.path.dirname(os.path.abspath(__file__))]; B = importlib.import_module(os.environ.get('BUILD', 'build_wn1'))
 m = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f'{B.W}/master_jpn.wav', '-ac', '1', '-f', 'f32le', '-'], capture_output=True).stdout, np.float32); X = {}; R = collections.defaultdict(list); bad = []; print('samples', len(m), 'expected', B.FR * 2002)
 for s, p in zip(B.SEGS, B.starts()):
     x = X.setdefault(s[0], np.load(f'{B.W}/s_jpn{s[0]}.npy', mmap_mode='r')); n = min((s[2] - s[1]) // 2, 40); q = (s[2] - s[1]) // 2 - n // 2; a = m[(p + q) * 2002:][:n * 2002]; i = (s[1] + q + B.LATE) * 2002 - 9600

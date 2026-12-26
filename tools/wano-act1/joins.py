@@ -1,7 +1,7 @@
 """joins.py OUT_DIR: one sheet per stretch with every join: two pictures before (green), two after, with output time, number and the lines either side."""
 import sys, os, numpy as np
 from PIL import Image, ImageDraw
-import build_wn1 as B
+import importlib, os, sys; sys.path[:0] = ['.', os.path.dirname(os.path.abspath(__file__))]; B = importlib.import_module(os.environ.get('BUILD', 'build_wn1'))
 from sheet import lines
 X, L = {}, {}; w, h, C, H = 118, 66, 4, 100; F = 1001 / 24000
 def th(e, f, up): r = X.setdefault(e, np.memmap(f'{B.W}/th{e}.rgb', np.uint8, 'r')); r = r[:len(r) // 77040 * 77040].reshape(-1, 120, 214, 3); return Image.fromarray(np.array(r[min(max((f + 7 * up) // 8, 0), len(r) - 1)])).resize((w, h))
