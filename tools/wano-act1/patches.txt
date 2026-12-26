@@ -56,12 +56,16 @@
 905 cut 9964-10056 -> none             # note 44: the lion and Speed are seen
 905 cut 18885-19224 -> 18962-19224     # note 45: whole shot of Hawkins
 905 cut 30278-30494 -> 30296-30419     # note 46: Holdem's blow, then Tama's face
-905 out 33061 -> 33208                 # note 47: the fist goes through before he burns in the sky
+905 out 33061 -> 33204                 # note 47: the fist goes through before he burns in the sky
 906 cut 8591-8698 -> none              # note 48: the arm catches her
 906 cut 17632-18211 -> 17618-18092     # note 49: no stray laugh, Luffy's back turns into Ace's
 906 cut 32381-32569 -> none            # note 50: Law jumps on
 908 cut 16343-16472 -> 16343-16395     # note 51: the people eat, then Luffy
-908 cut 19738-20383 -> 19764-20383 d   # note 52: he turns round, then the change of place
+908 cut 19738-20383 -> 19762-20383 d   # note 52: he turns round, then the change of place
 908 cut 20442-20851 -> 20500-20851     # note 52: treasure and food, no short piece
 908 cut 21532-22090 -> 21532-21980     # note 53: the bite
 908 cut 25381-32197 -> 25430-32197 d   # note 54: whole reaction, then the change of time
+# the same fault at joins the owner did not list
+894 out 32962 -> 32958                 # 4 frames of Hawkins' forehead
+900 cut 32565-32763 -> 32555-32763     # 10 frames of legs
+905 cut 23323-23456 -> 23316-23456     # 7 frames of Zoro's charge

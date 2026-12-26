@@ -1,0 +1,8 @@
+# numbers: largest change of the band levels within 0.6 s at the join, automatic place > this line (dB)
+b 894 21736 | like -0.6 0.6   # note 16: fade is over at the cut, a loud hit of the removed part came through; 28 > 4
+j 897 18610 | like -0.3 0.5   # note 22: the music comes in before the picture; 13 > 7
+e 897 18610 | like 0.6 0.45   # note 22: words before the cut, so the fade lies after it; 8.5 > 6.6
+b 899 19079 | like 0.5 0.5    # note 28: long fade, loud > quiet; 16 > 11
+b 903 27770 | like 0.5 0.5    # note 40: long fade in the smoke; 10 > 7, dub 14 > 8
+b 905 33204 | like 0.6 0.6    # note 47: the blow rings out; 9 > 4, dub 10 > 4
+j 906 17618 | like 0.5 0.45   # note 49: long fade, no words near; 22 > 12

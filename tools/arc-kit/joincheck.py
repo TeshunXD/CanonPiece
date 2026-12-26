@@ -1,4 +1,5 @@
 """joincheck.py BUILD_MODULE [NOTES.txt]: faults a viewer sees at joins, measured from the pictures, sound and speech. Run before every encode; look at every flag (seams.py), repair or be able to say why it stays.
+flash  1 or 2 frames of the neighbouring shot are left
 stray  a few frames of another shot are left at the edge (looks like a flash)      mid    leaves a shot in the middle while something moves (chopped kick, slash, run)
 start  enters a shot in the middle while something moves                           short  a kept piece under 2.5 s between two cuts
 jump   same scene and same framing on both sides, a bit further on (jump cut)       music  loud sound on both sides that is not the same music
@@ -20,6 +21,10 @@ def faults(p, s):
     out, inn = v - CU[e], CU[g] - a; o = out[out >= -1].min() if (out >= -1).any() else 999; q = -out[out < 0].max() if (out < 0).any() else 999; i = inn[inn >= -1]; i = i.min() if len(i) else 999; r = -inn[inn < 0].max() if (inn < 0).any() else 999
     if 2 <= o <= 14: R['stray'] = int(o)
     if 2 <= i <= 14: R['stray'] = int(min(i, R.get('stray', 99)))
+    dv, dg = np.abs(np.diff(fp(e)[v - 12:v + 3], axis=0)).mean(1), np.abs(np.diff(fp(g)[a - 3:a + 12], axis=0)).mean(1)   # 1 or 2 frames of the neighbouring shot, on the encoder's own frame count
+    for D, I in ((dv, (9, 10)), (dg, (3, 4))):   # dv[k] = change into frame v-11+k: 10 -> only frame v-1 is the new shot; dg[3] -> only frame a is the old one
+        for k in I:
+            if D[k] > 9 and D[k] >= D.max() - .01 and D[k] > 1.6 * np.median(D): R['flash'] = 11 - k if D is dv else k - 2
     if o > 14 and q > 2 and (m := max(mv(e, v - 6, v), mv(e, v, v + 6))) > 2.2: R['mid'] = round(m, 1)
     if r > 2 and i > 14 and (m := mv(g, a, a + 6)) > 2.2: R['start'] = round(m, 1)
     if b - a < 60: R['short'] = round((b - a) * F, 1)
@@ -38,7 +43,7 @@ if __name__ == '__main__':
     S = [s for s in B.SEGS]; st = list(B.starts()); T = [x * F for x in st]; hms = lambda t: f'{int(t//3600)}:{int(t%3600//60):02d}:{t%60:04.1f}'; Q = [(T[i + 1], S[i], S[i + 1], faults(S[i], S[i + 1])) for i in range(len(S) - 1) if not (S[i][0] == S[i + 1][0] and abs(S[i][2] - S[i + 1][1]) < 2)]
     if len(sys.argv) > 2:
         N = [sum(int(x) * 60 ** k for k, x in enumerate(reversed(l.split()[0].split(':')))) for l in open(sys.argv[2]) if l.strip()]; hit = [any(n - 2.6 <= t <= n + 3.1 for n in N) for t, *_ in Q]; h = sum(hit); print(len(Q), 'joins', h, 'under a note')
-        for k in ('stray', 'mid', 'start', 'short', 'jump', 'music', 'word'): a = sum(k in r[3] and x for r, x in zip(Q, hit)); b = sum(k in r[3] and not x for r, x in zip(Q, hit)); print(f'{k:6} under notes {a:3} = {100*a/h:.0f}%   elsewhere {b:3} = {100*b/(len(Q)-h):.0f}%')
+        for k in ('flash', 'stray', 'mid', 'start', 'short', 'jump', 'music', 'word'): a = sum(k in r[3] and x for r, x in zip(Q, hit)); b = sum(k in r[3] and not x for r, x in zip(Q, hit)); print(f'{k:6} under notes {a:3} = {100*a/h:.0f}%   elsewhere {b:3} = {100*b/(len(Q)-h):.0f}%')
         for m in (1, 2, 3): print(f'{m}+ faults: under notes', sum(len(r[3]) >= m and x for r, x in zip(Q, hit)), 'elsewhere', sum(len(r[3]) >= m and not x for r, x in zip(Q, hit)))
     else:
         for k, t, p, s, r in sorted(((risk(p, s), t, p, s, r) for t, p, s, r in Q), key=lambda q: -q[0]): print(f'{k:+.2f}', hms(t), f'{p[0]}:{p[2]} -> {s[0]}:{s[1]}', r or '')
