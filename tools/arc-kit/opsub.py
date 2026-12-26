@@ -1,7 +1,7 @@
 """opsub.py BUILD_MODULE CONFIG.json: subtitles in the One Pace look for a cut of ours (their files are free to use, credit asked: github.com/one-pace/one-pace-public-subtitles).
 Writes W/sub<ep>.ass (Sub: dialogue + translated on-screen text) and W/sign<ep>.ass (Dub: only the on-screen text, opening lyrics and lines nobody speaks in English).
 Their lines are moved onto the source episode with the distances opref.py finds, refined to the frame; lines of ours they left out keep the episode's own text in the same look.
-CONFIG: {"files": [ass...], "opening": {"file": ass, "ep": n, "shift": s (match the karaoke syllable starts to the sound), "end": s, "signs_end": frame}, "names": {"Cat Viper": "Nekomamushi"}, "drop": [regex], "signs": [[ep, first, last, text, x, y]...], "skip": [[ep, first, last, regex]...], "stretch": [[ep, their last frame, ours]...], "restyle": {style: [style, tags, tags]}, "top": [[ep, first, last]...] (talk goes to the top there)}"""
+CONFIG: {"files": [ass...], "opening": {"file": ass, "ep": n, "shift": s (match the karaoke syllable starts to the sound), "end": s, "signs_end": frame}, "names": {"Cat Viper": "Nekomamushi"}, "drop": [regex], "signs": [[ep, first, last, text, x, y]...], "skip": [[ep, first, last, regex]...] (signs), "fix": [[ep, frame, regex] (drop a spoken line) or [ep, frame, regex, start s, end s, new text]...], "stretch": [[ep, their last frame, ours]...], "restyle": {style: [style, tags, tags]}, "top": [[ep, first, last]...] (talk goes to the top there)}"""
 import collections, importlib, json, re, sys
 import numpy as np
 sys.path[:0] = ['.', __file__.rsplit('/', 1)[0]]; C = json.load(open(sys.argv[2])); sys.argv = ['x', sys.argv[1], '/dev/null']; import opref as R; B = R.B; F = 1001 / 24000; T = R.T; LATE = B.LATE
@@ -86,6 +86,9 @@ def main():
             if st in C.get('restyle', {}): st, u, v = C['restyle'][st]; t = u + t.replace('\\N', '\\N' + v, 1)   # [style, tags for the name, tags for the lines under it]
             a -= LATE * F; b -= LATE * F; tx = re.sub(r'\{.*?\}', '', t)
             if any(k[0] == ep and k[1] <= a / F <= k[2] and re.search(k[3], tx) for k in C.get('skip', [])) and not talk: continue
+            fx = next((k for k in C.get('fix', []) if talk and k[0] == ep and abs(a / F - k[1]) < 8 and re.search(k[2], tx)), None)
+            if fx and len(fx) == 3: continue
+            if fx: a, b, t = fx[3], fx[4], t.replace(tx, fx[5]) if len(fx) > 5 else t
             if talk and '\\an' not in t and any(k[0] == ep and a / F < k[2] and b / F > k[1] for k in C.get('top', [])): t = '{\\an8}' + t
             for k in C.get('stretch', []):   # a card our cut shows longer than theirs: hold the last state
                 if k[0] == ep and not talk and abs(b / F - k[1]) < 2.5: b = k[2] * F

@@ -35,6 +35,9 @@ Learned from 54 notes on Wano Part 1. No single measurement separates a bad join
 | drags | `pace.py drag`, `pace.py trims` |
 | subtitles in the One Pace look | `opsub.py BUILD CONFIG.json` (config example: `tools/wano-act1/opsub.json`) |
 | subtitle faults / signs on their pictures | `subcheck.py BUILD` / `signlook.py BUILD OUT FONTS sign` |
+| lines sitting on the wrong moment, or with nobody speaking | `subvoice.py BUILD` - run **before** encoding, and look at the end card; drop or move lines with `fix` in the opsub config |
+| subtitle text changed after the encode | `subpatch.py BUILD sub 8,61 OLD_ASS_DIR` - remakes only the blocks touched |
+| stills by exact frame number / steady picture shift per episode | `exact.py` / `ptsmap.py` |
 | encode, verify | `dual.py BUILD encode sub\|dub N`, `dual.py BUILD verify sub\|dub` |
 
 Newest full example: `tools/wano-act1/` (`build_wn1.py`, `mix.py`, `check.py`, `sound.py`). The older 720p H.264 arcs (Orange Town) are not a model any more.
