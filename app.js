@@ -1,8 +1,8 @@
-import { arcs, sagas } from './catalog.js?v=48';
-import { createPlayer } from './player.js?v=48';
-import { arrowNav, format, press } from './ui.js?v=48';
-import { getLastPlayed, prefs } from './watch-library.js?v=48';
-import { artHTML, esc, findArc, metaParts, runtime, status } from './cards.js?v=48';
+import { arcs, sagas } from './catalog.js?v=49';
+import { createPlayer } from './player.js?v=49';
+import { arrowNav, format, press } from './ui.js?v=49';
+import { getLastPlayed, prefs } from './watch-library.js?v=49';
+import { artHTML, esc, findArc, metaParts, runtime, status } from './cards.js?v=49';
 
 const $ = id => document.getElementById(id);
 const nextOf = arc => arcs[arcs.indexOf(arc) + 1] || null;

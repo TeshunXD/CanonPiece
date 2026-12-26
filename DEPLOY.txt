@@ -18,6 +18,8 @@ Files currently in the bucket root and used by catalog.js:
    CanonPiece_Reverie_English_Dubbed.mp4 (same cut in English)
    CanonPiece_Wano_Act_1_Part_1_English_Subbed.mp4 (2:59:30, AV1 1080p, ch. 909-918, replaces the 692 MB file; use rclone)
    CanonPiece_Wano_Act_1_Part_1_English_Dubbed.mp4 (same cut in English; use rclone)
+   CanonPiece_Wano_Act_1_Part_2_English_Subbed.mp4 (1:27:35, AV1 1080p, ch. 919-924; use rclone)
+   CanonPiece_Wano_Act_1_Part_2_English_Dubbed.mp4 (same cut in English; use rclone)
 
 HLS releases made with tools/build-arc.sh go in the bucket under hls/<release-id>/ and are
 served by the worker at /media/hls/<release-id>/… (add `hls:` to that release in catalog.js).
