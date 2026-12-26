@@ -24,3 +24,6 @@ served by the worker at /media/hls/<release-id>/… (add `hls:` to that release 
 1. Upload the site folder (or canonpiece.zip) as a Production deployment of the Cloudflare Pages project.
 2. Settings → Bindings: R2 bucket, variable name MEDIA, bucket anchorline-media (Production). Redeploy after changing it.
 3. MP4 routes fall back to the public R2 URL if the binding is missing; HLS routes need the binding.
+
+The bot/ folder is the Discord bot, not part of the site. Leave it out when you upload the site folder: a bot/.env file in there
+would put the bot's token on the public web.

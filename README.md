@@ -10,6 +10,7 @@ with a small worker (`_worker.js`) that streams videos from R2. No build step.
 - `fonts/` — self-hosted fonts · `thumbs/` — small copies of the release art · `_headers` — font caching
 - `tools/build-arc.sh` — joins episode files into one HLS release with chapters, subtitles and preview thumbnails
 - `DEPLOY.txt` — how to deploy
+- `bot/` — the Discord bot (its own README; not part of the site)
 
 ## Player
 MP4 or HLS (with quality menu), chapter-split timeline with hover previews, soft subtitles drawn above the controls,
