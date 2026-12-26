@@ -1,12 +1,12 @@
-"""mix.py: the Japanese master. The picture cut stays exact; only the point where the SOUND changes over may move up to 0.6 s to the place
-where both sides are wordless and sound most alike, with a crossfade there. A word running over a cut may finish. Prints every join: mix.txt."""
+"""mix.py [jpn|eng]: the Japanese (or English) master. The picture cut stays exact; only the point where the SOUND changes over may move up to 0.6 s to the place
+where both sides are wordless and sound most alike, with a crossfade there. A word running over a cut may finish. Prints every join: mix.txt / mix_eng.txt."""
 import sys, subprocess, numpy as np
 import build_wn1 as B
-SR, SPF, W = 48000, 2002, B.W; DIP = .35; L8 = int(.02 * SR)
+SR, SPF, W = 48000, 2002, B.W; DIP = .35; L8 = int(.02 * SR); LG = sys.argv[1] if len(sys.argv) > 1 else 'jpn'; K = LG[0]
 off = lambda e: B.LATE * SPF + round(B.OFF.get(e, 0) * 48)
 X, V, FT = {}, {}, {}
-def x(e): return X.setdefault(e, np.load(f'{W}/s_jpn{e}.npy', mmap_mode='r'))
-def v(e): return V.setdefault(e, np.load(f'{W}/vj{e}.npy'))
+def x(e): return X.setdefault(e, np.load(f'{W}/s_{LG}{e}.npy', mmap_mode='r'))
+def v(e): return V.setdefault(e, np.load(f'{W}/v{K}{e}.npy'))
 def raw(e, n0, n1):
     n0 += off(e); n1 += off(e); s = x(e); a, b = max(n0, 0), min(n1, len(s)); y = np.zeros((n1 - n0, 2), np.float32)
     if b > a: y[a - n0:b - n0] = s[a:b]
@@ -14,7 +14,7 @@ def raw(e, n0, n1):
 def talk(e, t0, t1):   # speech share of a stretch in seconds of the episode
     if t1 <= t0: return 0.
     k = v(e); o = off(e) / SR; i, j = int((t0 + o) / .032), int((t1 + o) / .032) + 1; k = k[max(i, 0):j]; return float((k > .5).mean() * (t1 - t0)) if len(k) else 0.
-def gain(i): return 10 ** (B.GAIN['j']['op' if i == 0 else B.SEGS[i][0]] / 20)
+def gain(i): return 10 ** (B.GAIN[K]['op' if i == 0 else B.SEGS[i][0]] / 20)
 db = lambda y: 20 * np.log10(np.sqrt((np.asarray(y, np.float64) ** 2).mean()) + 1e-6)
 ED = np.geomspace(80, 12000, 25)
 def bands(y, n=2048, hop=960):   # log band levels every 20 ms
@@ -71,8 +71,8 @@ def main():
         c = st[i + 1] * SPF + int(p.get('c', 0) * SR); u, w = db(out[c - 14400:c - 1440]), db(out[c + 1440:c + 14400]); J.append((i, u, w))
         A, C = B.SEGS[i], B.SEGS[i + 1]; t = st[i + 1] * F
         P[i]['row'] = f"{int(t//3600)}:{int(t%3600//60):02d}:{t%60:05.2f} #{i+1} {A[0]} {A[2]} | {C[0]} {C[1]} {p['kind']} at {p.get('c',0):+.2f} width {2*p.get('h',0):.2f} level {u:.0f} > {w:.0f} alike {p.get('alike',1):.2f} bad {p.get('bad',0):.1f} run {p.get('run',0):.2f} pre {p.get('pre',0):.2f}"
-    open(f'{W}/mix.txt', 'w').write('\n'.join(p['row'] for p in P) + '\n'); print('peak', 20 * np.log10(np.abs(out).max()), 'joins', len(P))
-    pr = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', '48000', '-ac', '2', '-i', '-', '-c:a', 'pcm_f32le', '-rf64', 'auto', f'{W}/master_jpn.wav'], stdin=subprocess.PIPE)
+    open(f'{W}/mix{"" if K == "j" else "_eng"}.txt', 'w').write('\n'.join(p['row'] for p in P) + '\n'); print('peak', 20 * np.log10(np.abs(out).max()), 'joins', len(P))
+    pr = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', '48000', '-ac', '2', '-i', '-', '-c:a', 'pcm_f32le', '-rf64', 'auto', f'{W}/master_{LG}.wav'], stdin=subprocess.PIPE)
     for k in range(0, N, 1 << 22): pr.stdin.write(out[k:k + (1 << 22)].tobytes())
     pr.stdin.close(); pr.wait()
 if __name__ == '__main__': main()

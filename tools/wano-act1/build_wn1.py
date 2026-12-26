@@ -1,8 +1,9 @@
 """Wano Act 1, Part 1 = manga ch. 909 to 918, from anime eps 890-894, 897-906, 908. Sub only (../arc-kit/dual.py).
 Each block is one run of footage and the pieces trimmed out of it (decoded frames). A trim marked 'd' dips the picture and sound for a moment (an eyecatch or a change of place was there)."""
-W = '/home/user/work/wn'; NAME = 'CanonPiece_Wano_Act_1_Part_1'; TITLE = 'CanonPiece Wano Act 1 Part 1'; CROP = 'null'; LATE = 1; OFF = {}; LANGS = 'j'
+W = '/home/user/work/wn'; NAME = 'CanonPiece_Wano_Act_1_Part_1'; TITLE = 'CanonPiece Wano Act 1 Part 1'; CROP = 'null'; LATE = 1; OFF = {}; LANGS = 'je'
 EPS = [890, 891, 892, 893, 894, 897, 898, 899, 900, 901, 902, 903, 904, 905, 906, 908]; SRCS = {e: f'{W}/src/{e}.mkv' for e in EPS}; SUBS = {e: f'{W}/subs/{e}.ass' for e in EPS}
 RMS = {890: -21.0, 891: -21.61, 892: -22.22, 893: -21.15, 894: -22.86, 897: -20.86, 898: -19.57, 899: -21.69, 900: -24.35, 901: -21.36, 902: -20.99, 903: -20.73, 904: -22.02, 905: -21.15, 906: -20.1, 908: -22.35}
+RMSE = {890: -24.94, 891: -22.67, 892: -28.83, 893: -26.68, 894: -29.65, 897: -29.02, 898: -26.93, 899: -27.18, 900: -28.6, 901: -28.08, 902: -28.48, 903: -26.8, 904: -27.6, 905: -25.71, 906: -26.0, 908: -29.14}   # English track
 CARD = (908, 33317, 33389); HOLD = 48; I, O = .3, .15; D = .35
 BLOCKS = [   # ep, start, end, label, fade in, fade out, cuts
  (890, 5380, 32630, '909 Marco and Nekomamushi, Weevil', D, D, '5530-5968 6563-6773 7800-7905 8143-8256 8975-9022 9737-10030 10725-24278d 25164-25248 27481-27879 28016-28355 30462-31054'),
@@ -52,7 +53,7 @@ for ep, a, b, lab, fi, fo, cuts in BLOCKS:
         end = y is None; assert x > prev, (ep, x, prev)
         SEGS.append((ep, prev, x, lab, 0 if f else I, 0 if (fo if end else d) else O, f, fo if end else D * d)); prev, f = y, D * bool(d)
 SEGS.append((*CARD, 'To Be Continued', 0, 0, 0, 0))
-GAIN = {'j': {**{e: round(-24.4 - v, 1) for e, v in RMS.items()}, 'op': -3.0}}
+GAIN = {'j': {**{e: round(-24.4 - v, 1) for e, v in RMS.items()}, 'op': -3.0}, 'e': {**{e: round(-24.4 - v, 1) for e, v in RMSE.items()}, 'op': 1.6}}
 FR = sum(s[2] - s[1] for s in SEGS) + HOLD
 def starts():
     p = 0
